@@ -1,18 +1,26 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { CartItem, MenuItem } from "../types";
 
-function getCartFromLocalStorage() {
+export interface CartState {
+  cart: CartItem[];
+  items: MenuItem[];
+  totalQuantity: number;
+  totalPrice: number;
+}
+
+function getCartFromLocalStorage(): CartItem[] {
   if (typeof window === "undefined") {
     return [];
   }
   try {
     const storedCart = window.localStorage.getItem("cart");
-    return storedCart ? JSON.parse(storedCart) : [];
+    return storedCart ? (JSON.parse(storedCart) as CartItem[]) : [];
   } catch {
     return [];
   }
 }
 
-function saveCartToLocalStorage(cart) {
+function saveCartToLocalStorage(cart: CartItem[]): void {
   if (typeof window === "undefined") {
     return;
   }
@@ -23,7 +31,7 @@ function saveCartToLocalStorage(cart) {
   }
 }
 
-const initialState = {
+const initialState: CartState = {
   cart: [],
   items: [],
   totalQuantity: 0,
@@ -38,7 +46,7 @@ const cartSlice = createSlice({
       state.cart = getCartFromLocalStorage();
     },
 
-    addToCart: (state, action) => {
+    addToCart: (state, action: PayloadAction<MenuItem>) => {
       const { _id } = action.payload;
       const existingItem = state.cart.find((item) => item._id === _id);
 
@@ -52,48 +60,42 @@ const cartSlice = createSlice({
     },
 
     getCartTotal: (state) => {
-      let { totalQuantity, totalPrice } = state.cart.reduce(
+      const { totalQuantity, totalPrice } = state.cart.reduce(
         (cartTotal, cartItem) => {
-          const { price, quantity } = cartItem;
-          const numericPrice = parseFloat(String(price).replace("$", ""));
-          const itemTotal = numericPrice * quantity;
+          const numericPrice = parseFloat(String(cartItem.price).replace("$", ""));
+          const itemTotal = numericPrice * cartItem.quantity;
 
           cartTotal.totalPrice += itemTotal;
-          cartTotal.totalQuantity += quantity;
+          cartTotal.totalQuantity += cartItem.quantity;
           return cartTotal;
         },
-        {
-          totalQuantity: 0,
-          totalPrice: 0,
-        }
+        { totalQuantity: 0, totalPrice: 0 }
       );
 
       state.totalPrice = Math.ceil(parseFloat(totalPrice.toFixed(2)));
       state.totalQuantity = totalQuantity;
     },
 
-    removeItem: (state, action) => {
+    removeItem: (state, action: PayloadAction<string>) => {
       state.cart = state.cart.filter((item) => item._id !== action.payload);
       saveCartToLocalStorage(state.cart);
     },
 
-    increaseItemQuantity: (state, action) => {
-      state.cart = state.cart.map((item) => {
-        if (item._id === action.payload) {
-          return { ...item, quantity: item.quantity + 1 };
-        }
-        return item;
-      });
+    increaseItemQuantity: (state, action: PayloadAction<string>) => {
+      state.cart = state.cart.map((item) =>
+        item._id === action.payload
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      );
       saveCartToLocalStorage(state.cart);
     },
 
-    decreaseItemQuantity: (state, action) => {
-      state.cart = state.cart.map((item) => {
-        if (item._id === action.payload && item.quantity > 0) {
-          return { ...item, quantity: item.quantity - 1 };
-        }
-        return item;
-      });
+    decreaseItemQuantity: (state, action: PayloadAction<string>) => {
+      state.cart = state.cart.map((item) =>
+        item._id === action.payload && item.quantity > 0
+          ? { ...item, quantity: item.quantity - 1 }
+          : item
+      );
       saveCartToLocalStorage(state.cart);
     },
   },
