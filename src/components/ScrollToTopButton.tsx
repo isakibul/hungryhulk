@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FaArrowTurnUp } from "react-icons/fa6";
 
-const ScrollToTopButton = () => {
-  const [visible, setVisible] = useState(false);
+const ScrollToTopButton = (): React.JSX.Element | null => {
+  const [visible, setVisible] = useState<boolean>(false);
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 300);
