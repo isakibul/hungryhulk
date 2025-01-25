@@ -1,4 +1,3 @@
-import logo from "../../assets/images/site-logo.png";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { FaFacebookF } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
@@ -37,7 +36,7 @@ const Footer = () => {
     return (
         <div className="bg-stone">
             <div className="py-14 ml-4 md:mx-20 font-rubik">
-                <img src={logo} alt="logo" className="w-40 mb-2" />
+                <img src="/assets/images/site-logo.png" alt="logo" className="w-40 mb-2" />
 
                 <hr className="border-gray mb-12" />
 

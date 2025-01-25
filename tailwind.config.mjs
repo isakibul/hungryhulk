@@ -1,11 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {},
     fontFamily: {
-      rubik: ["Rubik"],
-      righteous: ["Righteous"],
+      rubik: ["var(--font-rubik)", "Rubik", "sans-serif"],
+      righteous: ["var(--font-righteous)", "Righteous", "cursive"],
     },
     colors: {
       yellow: "#facc15",

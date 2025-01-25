@@ -1,3 +1,5 @@
+"use client";
+
 import Marquee from "react-fast-marquee";
 import useReview from "../../../hooks/useReview";
 import Skeleton from 'react-loading-skeleton'
