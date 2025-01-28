@@ -1,19 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSelector } from "react-redux";
+import { RootState } from "../../store/store";
 import navContent from "./NavbarContext";
 import { FaShoppingBasket } from "react-icons/fa";
 import { IoMdMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
 
-const Navbar = () => {
-  const [scrolling, setScrolling] = useState(false);
-  const [navOpen, setNavOpen] = useState(false);
+const Navbar = (): React.JSX.Element => {
+  const [scrolling, setScrolling] = useState<boolean>(false);
+  const [navOpen, setNavOpen] = useState<boolean>(false);
   const pathname = usePathname();
-  const cart = useSelector((state) => state.allCart.cart);
+  const cart = useSelector((state: RootState) => state.allCart.cart);
 
   const totalQuantity = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
 
