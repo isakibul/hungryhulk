@@ -1,8 +1,9 @@
+import React from "react";
 import Link from "next/link";
 import { BsCashCoin } from "react-icons/bs";
 import { IoFastFoodOutline } from "react-icons/io5";
 
-const About = () => {
+const About = (): React.JSX.Element => {
   return (
     <div className="relative h-screen my-28">
       <video
