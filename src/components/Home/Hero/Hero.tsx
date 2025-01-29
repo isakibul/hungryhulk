@@ -1,8 +1,9 @@
+import React from "react";
 import Slider from "./Slider";
 import Link from "next/link";
 import { FaArrowRightLong } from "react-icons/fa6";
 
-const Hero = () => {
+const Hero = (): React.JSX.Element => {
   return (
     <div className="px-6 pt-2 flex flex-col items-center justify-center xl:gap-20 text-center md:flex-row md:items-start md:justify-between lg:text-start">
       <div className="lg:w-2/4">
