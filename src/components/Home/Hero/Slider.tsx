@@ -1,15 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 
-const sliderItems = [
+const sliderItems: string[] = [
   "/assets/images/hero/slider/item1.png",
   "/assets/images/hero/slider/item2.png",
   "/assets/images/hero/slider/item3.png",
 ];
 
-const Slider = () => {
-  const [currentItem, setCurrentItem] = useState(0);
+const Slider = (): React.JSX.Element => {
+  const [currentItem, setCurrentItem] = useState<number>(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
