@@ -1,4 +1,6 @@
-const Reservation = () => {
+import React from "react";
+
+const Reservation = (): React.JSX.Element => {
   return (
     <div className="relative h-screen my-28">
       <video
