@@ -1,6 +1,7 @@
+import React from "react";
 import { FaApple } from "react-icons/fa";
 
-const MobileApp = () => {
+const MobileApp = (): React.JSX.Element => {
   return (
     <div className="mx-2 p-2 md:px-4 lg:px-8 md:mx-8 lg:mx-14 bg-[#fcfae3] flex flex-col gap-5 items-center justify-center lg:flex-row lg:gap-32 rounded-lg lg:rounded-xl">
       <div className="flex flex-col items-center text-center lg:items-start lg:text-start lg:w-2/5">
