@@ -1,8 +1,11 @@
-export const metadata = {
+import React from "react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
   title: "About | HungryHulk",
 };
 
-export default function AboutPage() {
+export default function AboutPage(): React.JSX.Element {
   return (
     <div className="bg-stone font-rubik py-20 px-6 md:px-32 lg:px-40 xl:px-72 text-justify text-sm">
       <div>
