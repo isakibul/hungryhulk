@@ -1,13 +1,14 @@
 "use client";
 
+import React from "react";
 import { useParams } from "next/navigation";
 import useBlog from "../../../hooks/useBlog";
 import Spinner from "../../../components/Spinner";
 
-export default function BlogDetailsPage() {
+export default function BlogDetailsPage(): React.JSX.Element {
   const blogs = useBlog();
-  const { blogId } = useParams();
-  const blog = blogs.find((item) => item._id === blogId);
+  const params = useParams<{ blogId: string }>();
+  const blog = blogs.find((item) => item._id === params.blogId);
 
   if (!blog) {
     return (
