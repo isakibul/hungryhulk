@@ -1,11 +1,12 @@
 "use client";
 
+import React from "react";
 import Link from "next/link";
 import { FaArrowRightLong } from "react-icons/fa6";
 import useBlog from "../../hooks/useBlog";
 import Spinner from "../../components/Spinner";
 
-export default function BlogsPage() {
+export default function BlogsPage(): React.JSX.Element {
   const blogs = useBlog();
 
   return (
