@@ -1,20 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { MdStarRate } from "react-icons/md";
 import Tags from "../../assets/data/menu/menuTags";
 import { useDispatch } from "react-redux";
 import { addToCart } from "../../store/cartSlice";
+import { AppDispatch } from "../../store/store";
+import { MenuItem } from "../../types";
 import { toast } from "react-toastify";
 import useMenu from "../../hooks/useMenu";
 import Spinner from "../../components/Spinner";
 
-export default function MenuPage() {
+export default function MenuPage(): React.JSX.Element {
   const menuItems = useMenu();
-  const dispatch = useDispatch();
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const dispatch = useDispatch<AppDispatch>();
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
-  const handleTagClick = (category) => {
+  const handleTagClick = (category: string) => {
     setSelectedCategory(category);
   };
 
@@ -23,7 +25,7 @@ export default function MenuPage() {
       ? menuItems
       : menuItems.filter((item) => item.category === selectedCategory);
 
-  const handleAddToCart = (dish) => {
+  const handleAddToCart = (dish: MenuItem) => {
     dispatch(addToCart(dish));
     toast.success(`${dish.title} added to Cart!`, {
       position: "top-right",
