@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import {
   getCartTotal,
@@ -8,12 +8,15 @@ import {
   decreaseItemQuantity,
   increaseItemQuantity,
 } from "../../store/cartSlice";
+import { AppDispatch, RootState } from "../../store/store";
 import { IoClose } from "react-icons/io5";
 import { FaPlus, FaMinus } from "react-icons/fa";
 
-export default function CartPage() {
-  const { cart, totalQuantity, totalPrice } = useSelector((state) => state.allCart);
-  const dispatch = useDispatch();
+export default function CartPage(): React.JSX.Element {
+  const { cart, totalQuantity, totalPrice } = useSelector(
+    (state: RootState) => state.allCart
+  );
+  const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
     dispatch(getCartTotal());
@@ -31,7 +34,7 @@ export default function CartPage() {
           </tr>
         </thead>
         <tbody>
-          {cart?.map((menu) => (
+          {cart.map((menu) => (
             <tr key={menu._id} className="border-t border-gray">
               <td className="py-4 px-1 md:px-6">
                 <div className="flex items-center">
