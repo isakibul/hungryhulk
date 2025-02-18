@@ -19,105 +19,139 @@ const Navbar = (): React.JSX.Element => {
   const totalQuantity = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolling(window.scrollY > 0);
-    };
+    const handleScroll = () => setScrolling(window.scrollY > 10);
     window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    const body = document.body;
-    body.style.overflow = navOpen ? "hidden" : "visible";
+    document.body.style.overflow = navOpen ? "hidden" : "visible";
     return () => {
-      body.style.overflow = "visible";
+      document.body.style.overflow = "visible";
     };
   }, [navOpen]);
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 767) {
-        setNavOpen(false);
-      }
+      if (window.innerWidth > 767) setNavOpen(false);
     };
     window.addEventListener("resize", handleResize);
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return (
     <nav
-      className={`font-rubik z-10 ${scrolling ? "bg-white fixed top-0 left-0 right-0" : "bg-stone"}`}
+      className={`font-rubik z-30 transition-all duration-300 ${
+        scrolling
+          ? "bg-white/95 backdrop-blur-md shadow-md fixed top-0 left-0 right-0"
+          : "bg-stone"
+      }`}
     >
       <div
-        className={`flex justify-between items-center px-6 ${scrolling ? "py-4" : "py-6"} ease-in duration-500`}
+        className={`max-w-7xl mx-auto flex justify-between items-center px-6 transition-all duration-300 ${
+          scrolling ? "py-3" : "py-5"
+        }`}
       >
-        <div>
-          <Link href="/">
-            <img className="w-44" src="/assets/images/site-logo.png" alt="HungryHulk logo" />
-          </Link>
-        </div>
+        <Link href="/" className="flex items-center">
+          <img className="w-40 md:w-44" src="/assets/images/site-logo.png" alt="HungryHulk logo" />
+        </Link>
+
         <div className="md:hidden">
           <button
-            className="text-2xl text-amber outline outline-offset-0.5 outline-1 outline-yellow p-3 rounded-full hover:outline-white hover:bg-yellow ease-out duration-300"
+            type="button"
+            aria-label="Open menu"
+            className="text-2xl text-amber border border-yellow p-2.5 rounded-full hover:bg-yellow hover:text-black transition duration-300"
             onClick={() => setNavOpen(!navOpen)}
           >
             <IoMdMenu />
           </button>
         </div>
+
         <div className="hidden md:flex gap-6 items-center">
-          <ul className="hidden lg:flex gap-8 mr-4 text-xl font-semibold">
-            {navContent.map((item, idx) => (
-              <li
-                key={idx}
-                className={`ease-in duration-200 cursor-pointer ${pathname === item.path ? "text-amber" : "text-gray hover:text-black"}`}
-              >
-                <Link href={item.path}>{item.title}</Link>
-              </li>
-            ))}
+          <ul className="hidden lg:flex gap-8 mr-4 text-lg font-semibold">
+            {navContent.map((item, idx) => {
+              const isActive = pathname === item.path;
+              return (
+                <li key={idx}>
+                  <Link
+                    href={item.path}
+                    className={`pb-1 transition duration-200 ${
+                      isActive
+                        ? "text-amber border-b-2 border-yellow"
+                        : "text-gray hover:text-black"
+                    }`}
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
-          <Link href="/cart">
-            <button className="relative p-3 text-2xl text-amber outline outline-yellow outline-2 rounded-full hover:bg-yellow hover:outline-white">
+          <Link href="/cart" aria-label="View shopping cart">
+            <button
+              type="button"
+              className="relative p-3 text-xl text-amber border-2 border-yellow rounded-full hover:bg-yellow hover:text-black transition duration-200"
+            >
               <FaShoppingBasket />
-              <span className="absolute text-xs -top-1 -right-1 bg-amber text-white px-2 py-1 rounded-full">
-                {totalQuantity > 0 ? totalQuantity : 0}
+              <span className="absolute text-xs font-bold -top-1.5 -right-1.5 bg-amber text-white min-w-[22px] h-[22px] flex items-center justify-center rounded-full px-1 shadow">
+                {totalQuantity}
               </span>
             </button>
           </Link>
-          <button className="py-3 px-6 bg-yellow text-black">Reserve Table</button>
+          <Link href="/contact">
+            <button
+              type="button"
+              className="py-2.5 px-6 bg-yellow text-black font-semibold rounded-full shadow-sm hover:shadow-md hover:opacity-95 transition duration-200"
+            >
+              Reserve Table
+            </button>
+          </Link>
         </div>
       </div>
 
       {navOpen && (
-        <div className="text-2xl flex flex-col gap-8 justify-center items-center text-center fixed top-0 left-0 right-0 bottom-0 bg-white z-50">
-          <ul className="flex flex-col gap-8 text-xl font-semibold">
+        <div className="text-2xl flex flex-col gap-8 justify-center items-center text-center fixed inset-0 bg-white/95 backdrop-blur-md z-50">
+          <ul className="flex flex-col gap-6 text-xl font-semibold">
             {navContent.map((item, idx) => (
-              <li
-                key={idx}
-                className={`ease-in duration-200 cursor-pointer ${pathname === item.path ? "text-amber" : "text-gray hover:text-black"}`}
-              >
-                <Link href={item.path} onClick={() => setNavOpen(false)}>
+              <li key={idx}>
+                <Link
+                  href={item.path}
+                  onClick={() => setNavOpen(false)}
+                  className={`transition duration-200 ${
+                    pathname === item.path ? "text-amber underline decoration-yellow underline-offset-4" : "text-gray hover:text-black"
+                  }`}
+                >
                   {item.title}
                 </Link>
               </li>
             ))}
           </ul>
           <Link href="/cart" onClick={() => setNavOpen(false)}>
-            <button className="relative p-3 text-2xl text-amber outline outline-yellow outline-2 rounded-full hover:bg-yellow hover:outline-white">
+            <button
+              type="button"
+              className="relative p-3.5 text-2xl text-amber border-2 border-yellow rounded-full hover:bg-yellow hover:text-black transition"
+            >
               <FaShoppingBasket />
-              <span className="absolute text-xs -top-1 -right-1 bg-amber text-white px-2 py-1 rounded-full">
-                {totalQuantity > 0 ? totalQuantity : 0}
+              <span className="absolute text-xs font-bold -top-1.5 -right-1.5 bg-amber text-white min-w-[22px] h-[22px] flex items-center justify-center rounded-full px-1">
+                {totalQuantity}
               </span>
             </button>
           </Link>
-          <button className="py-3 px-7 bg-yellow text-xl text-black">
-            Reserve Table
-          </button>
+          <Link href="/contact" onClick={() => setNavOpen(false)}>
+            <button
+              type="button"
+              className="py-3 px-8 bg-yellow text-lg font-semibold text-black rounded-full shadow"
+            >
+              Reserve Table
+            </button>
+          </Link>
 
-          <button className="text-3xl" onClick={() => setNavOpen(false)}>
+          <button
+            type="button"
+            aria-label="Close menu"
+            className="text-3xl p-2 rounded-full border border-gray/30 hover:bg-stone transition"
+            onClick={() => setNavOpen(false)}
+          >
             <IoClose />
           </button>
         </div>
