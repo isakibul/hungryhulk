@@ -5,33 +5,47 @@ import { FaArrowRightLong } from "react-icons/fa6";
 
 const Hero = (): React.JSX.Element => {
   return (
-    <div className="px-6 pt-2 flex flex-col items-center justify-center xl:gap-20 text-center md:flex-row md:items-start md:justify-between lg:text-start">
-      <div className="lg:w-2/4">
-        <img className="hidden lg:block" src="/assets/images/hero/pattern.svg" alt="" />
-        <p className="font-righteous text-4xl font-bold lg:text-6xl mt-8">
+    <section className="max-w-7xl mx-auto px-6 pt-6 pb-10 flex flex-col items-center justify-center xl:gap-16 text-center md:flex-row md:items-center md:justify-between lg:text-start">
+      <div className="lg:w-1/2">
+        <img className="hidden lg:block mb-4" src="/assets/images/hero/pattern.svg" alt="" />
+        <span className="inline-block bg-yellow/20 text-amber text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+          Fresh Ingredients • Fast Delivery
+        </span>
+        <h1 className="font-righteous text-4xl font-bold lg:text-6xl leading-tight">
           Unleashing the Flavors of Freshness, Served Daily Here
+        </h1>
+        <p className="text-sm md:text-base text-center lg:text-start font-medium my-7 text-gray leading-relaxed">
+          This is a type of restaurant which typically serves fresh food and drinks, in addition to light refreshments such as baked goods or snacks. Crafted with passion for every craving.
         </p>
-        <p className="text-xs md:text-base text-center lg:text-start font-semibold my-7 text-gray">
-          This is a type of restaurant which typical serves food and drinks, in addition to light refreshment such as baked good or snacks. The term comes from the french word meaning food.
-        </p>
-        <div className="flex justify-center lg:justify-start">
+        <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
           <Link href="/menu">
-            <button className="flex items-center gap-2 bg-yellow py-2 px-4 md:py-3 md:px-8 outline outline-yellow outline-1 hover:outline-white ease-in duration-300">
+            <button
+              type="button"
+              className="flex items-center gap-2 bg-yellow text-black font-semibold py-3 px-7 rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition duration-200"
+            >
               Explore Our Food Now
               <FaArrowRightLong />
             </button>
           </Link>
+          <Link href="/about">
+            <button
+              type="button"
+              className="py-3 px-7 rounded-full border-2 border-amber text-amber font-semibold hover:bg-amber hover:text-white transition duration-200"
+            >
+              Our Story
+            </button>
+          </Link>
         </div>
       </div>
-      <div className="block md:hidden lg:block">
+      <div className="block md:hidden lg:block mt-8 lg:mt-0">
         <Slider />
         <img
-          className="hidden lg:block ml-auto -mt-24 -mr-6"
+          className="hidden lg:block ml-auto -mt-20 -mr-4"
           src="/assets/images/hero/pattern-right.svg"
           alt=""
         />
       </div>
-    </div>
+    </section>
   );
 };
 

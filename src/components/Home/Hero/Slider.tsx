@@ -14,17 +14,36 @@ const Slider = (): React.JSX.Element => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentItem((prevItem) => (prevItem + 1) % sliderItems.length);
-    }, 3000);
+    }, 3500);
 
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <div
-      className="mt-5 bg-cover bg-center bg-no-repeat min-h-full"
-      style={{ backgroundImage: "url(/assets/images/hero/slider/slider-bg.png)" }}
-    >
-      <img src={sliderItems[currentItem]} className="p-6 lg:p-20" alt="Featured dish" />
+    <div className="flex flex-col items-center">
+      <div
+        className="mt-5 bg-cover bg-center bg-no-repeat min-h-full rounded-2xl"
+        style={{ backgroundImage: "url(/assets/images/hero/slider/slider-bg.png)" }}
+      >
+        <img
+          src={sliderItems[currentItem]}
+          className="p-6 lg:p-16 transition-all duration-500"
+          alt={`Featured dish ${currentItem + 1}`}
+        />
+      </div>
+      <div className="flex gap-2 mt-4">
+        {sliderItems.map((_, idx) => (
+          <button
+            key={idx}
+            type="button"
+            aria-label={`Show dish ${idx + 1}`}
+            onClick={() => setCurrentItem(idx)}
+            className={`h-2.5 rounded-full transition-all duration-300 ${
+              idx === currentItem ? "w-8 bg-yellow" : "w-2.5 bg-gray/40 hover:bg-amber"
+            }`}
+          />
+        ))}
+      </div>
     </div>
   );
 };
