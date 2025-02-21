@@ -20,60 +20,72 @@ const PopularMenu = (): React.JSX.Element => {
   const popularMenu = usePopularMenu();
   const carouselRef = useRef<Carousel | null>(null);
 
-  const handlePreviousClick = () => {
-    carouselRef.current?.previous(1);
-  };
-
-  const handleNextClick = () => {
-    carouselRef.current?.next(1);
-  };
-
   return (
-    <div className="mt-20">
-      <div className="flex justify-between mb-10 px-6">
-        <p className="font-righteous text-2xl md:text-5xl font-bold">Popular Menu</p>
-        <div className="flex gap-4 items-center lg:mr-10">
+    <section className="max-w-7xl mx-auto mt-20 px-4">
+      <div className="flex justify-between items-center mb-10 px-2">
+        <div>
+          <p className="text-xs uppercase tracking-widest font-semibold text-amber mb-1">
+            Chef&apos;s Selection
+          </p>
+          <h2 className="font-righteous text-2xl md:text-5xl font-bold">Popular Menu</h2>
+        </div>
+        <div className="flex gap-3 items-center">
           <button
-            className="text-2xl md:text-4xl text-amber outline outline-yellow outline-2 rounded-full p-1 hover:bg-yellow hover:outline-white hover:p-.5 ease-in duration-300"
-            onClick={handlePreviousClick}
+            type="button"
+            aria-label="Previous dishes"
+            className="text-2xl md:text-3xl text-amber border-2 border-yellow rounded-full p-2 hover:bg-yellow hover:text-black transition duration-200"
+            onClick={() => carouselRef.current?.previous(1)}
           >
             <IoIosArrowRoundBack />
           </button>
           <button
-            className="text-2xl md:text-4xl text-amber outline outline-yellow outline-2 rounded-full p-1 hover:bg-yellow hover:outline-white hover:p-.5 ease-in duration-300"
-            onClick={handleNextClick}
+            type="button"
+            aria-label="Next dishes"
+            className="text-2xl md:text-3xl text-amber border-2 border-yellow rounded-full p-2 hover:bg-yellow hover:text-black transition duration-200"
+            onClick={() => carouselRef.current?.next(1)}
           >
             <IoIosArrowRoundForward />
           </button>
         </div>
       </div>
 
-      <div className="ml-1">
+      <div>
         {popularMenu.length !== 0 ? (
-          <Carousel ref={carouselRef} arrows={false} responsive={responsive} itemClass="carousel-item">
+          <Carousel ref={carouselRef} arrows={false} responsive={responsive} itemClass="px-2 pb-4">
             {popularMenu.map((menu, index) => (
-              <div key={menu._id || index} className="bg-white mx-2 flex flex-col gap-5 text-center py-5 shadow-sm rounded-sm">
-                <img src={menu.imageUrl} alt={menu.title} />
-                <p className="font-righteous text-2xl xl:text-3xl">{menu.title}</p>
-                <div className="flex justify-center text-3xl text-yellow">
+              <div
+                key={menu._id || index}
+                className="bg-white rounded-xl overflow-hidden flex flex-col gap-4 text-center p-5 shadow-md hover:shadow-xl transition duration-300 h-full"
+              >
+                <div className="overflow-hidden rounded-lg">
+                  <img
+                    src={menu.imageUrl}
+                    alt={menu.title}
+                    className="w-full h-48 object-cover hover:scale-105 transition duration-300"
+                  />
+                </div>
+                <p className="font-righteous text-2xl">{menu.title}</p>
+                <div className="flex justify-center text-2xl text-yellow">
                   {Array.from({ length: menu.ratings }, (_, idx) => (
-                    <div key={idx}>
-                      <MdStarRate />
-                    </div>
+                    <MdStarRate key={idx} />
                   ))}
                 </div>
               </div>
             ))}
           </Carousel>
         ) : (
-          <div className="mx-2">
-            <Skeleton width="100%" height="160px" />
-            <Skeleton width="100%" height="50px" />
-            <Skeleton width="100%" height="50px" />
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            {[0, 1, 2, 3].map((n) => (
+              <div key={n} className="bg-white p-4 rounded-xl shadow-sm">
+                <Skeleton height="160px" />
+                <Skeleton height="28px" className="mt-4" />
+                <Skeleton height="20px" className="mt-2" />
+              </div>
+            ))}
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 };
 
