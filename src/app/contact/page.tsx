@@ -1,25 +1,85 @@
-import React from "react";
-import type { Metadata } from "next";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Contact | HungryHulk",
-};
+import React, { FormEvent, useState } from "react";
+import { toast } from "react-toastify";
 
 export default function ContactPage(): React.JSX.Element {
+  const [name, setName] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
+  const [message, setMessage] = useState<string>("");
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      toast.error("Please fill out all fields.");
+      return;
+    }
+    toast.success("Message sent! We will get back to you shortly.");
+    setName("");
+    setEmail("");
+    setMessage("");
+  };
+
   return (
-    <div className="bg-stone font-rubik py-2 px-6 md:px-32 lg:px-40 xl:px-72">
-      <p className="text-center font-righteous mt-20 mb-10 text-2xl md:text-4xl font-bold">
-        Get In Touch
-      </p>
-      <div className="flex flex-col gap-5 font-semibold">
-        <label>Name:</label>
-        <input type="text" className="w-full py-1 px-3 focus:outline-none" />
-        <label>Email:</label>
-        <input type="text" className="w-full py-1 px-3 focus:outline-none" />
-        <label>Message:</label>
-        <textarea rows={5} className="w-full py-1 px-3 focus:outline-none" />
-        <button className="py-2 mt-4 bg-yellow">Submit</button>
+    <section className="bg-stone font-rubik py-16 px-6 md:px-20 lg:px-40 xl:px-72">
+      <div className="bg-white rounded-2xl shadow-md p-8 md:p-12">
+        <div className="text-center mb-8">
+          <p className="text-xs uppercase tracking-widest font-semibold text-amber mb-2">
+            Reservations &amp; Inquiries
+          </p>
+          <h1 className="font-righteous text-3xl md:text-4xl font-bold">
+            Get In Touch
+          </h1>
+        </div>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          <div>
+            <label className="block text-sm font-semibold mb-1.5" htmlFor="contact-name">
+              Name
+            </label>
+            <input
+              id="contact-name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Your full name"
+              className="w-full py-2.5 px-4 rounded-lg border border-gray/30 bg-stone/30 focus:outline-none focus:border-yellow"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-1.5" htmlFor="contact-email">
+              Email
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="w-full py-2.5 px-4 rounded-lg border border-gray/30 bg-stone/30 focus:outline-none focus:border-yellow"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-1.5" htmlFor="contact-message">
+              Message
+            </label>
+            <textarea
+              id="contact-message"
+              rows={5}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Tell us about your reservation or question..."
+              className="w-full py-2.5 px-4 rounded-lg border border-gray/30 bg-stone/30 focus:outline-none focus:border-yellow"
+            />
+          </div>
+          <button
+            type="submit"
+            className="py-3 px-8 mt-2 bg-yellow text-black font-semibold rounded-full shadow-sm hover:shadow-md transition self-start"
+          >
+            Send Message
+          </button>
+        </form>
       </div>
-    </div>
+    </section>
   );
 }
