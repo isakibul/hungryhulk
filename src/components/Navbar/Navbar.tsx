@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store/store";
 import navContent from "./NavbarContext";
+import BrandLogo from "../BrandLogo";
 import { FaShoppingBasket } from "react-icons/fa";
 import { IoMdMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
@@ -48,12 +49,8 @@ const Navbar = (): React.JSX.Element => {
       }`}
     >
       <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
-        <Link href="/" className="flex items-center gap-2 group">
-          <img
-            className="w-36 md:w-40 transition-transform duration-200 group-hover:scale-[1.02]"
-            src="/assets/images/site-logo.png"
-            alt="HungryHulk logo"
-          />
+        <Link href="/" className="flex items-center" aria-label="HungryHulk Home">
+          <BrandLogo variant="dark" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1 bg-white/80 border border-black/5 rounded-full px-2 py-1.5 shadow-sm">
@@ -123,7 +120,7 @@ const Navbar = (): React.JSX.Element => {
       {navOpen && (
         <div className="fixed inset-0 bg-espresso/95 backdrop-blur-lg z-50 flex flex-col justify-between p-8 text-white">
           <div className="flex justify-between items-center">
-            <span className="font-display text-2xl font-bold text-yellow">HungryHulk</span>
+            <BrandLogo variant="light" size="sm" showTagline={false} />
             <button
               type="button"
               aria-label="Close menu"

@@ -7,6 +7,7 @@ import { IoIosArrowRoundForward } from "react-icons/io";
 import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
 import { services, quickLinks, about, helps } from "./footerData";
 import api from "../../lib/api";
+import BrandLogo from "../BrandLogo";
 
 interface SocialIcon {
   id: number;
@@ -64,10 +65,8 @@ const Footer = (): React.JSX.Element => {
       <div className="max-w-7xl mx-auto py-16 px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 pb-12 border-b border-white/10">
           <div className="lg:col-span-2">
-            <Link href="/" className="inline-block mb-4">
-              <span className="font-display text-3xl font-bold text-white">
-                Hungry<span className="text-yellow">Hulk</span>
-              </span>
+            <Link href="/" className="inline-block mb-5" aria-label="HungryHulk Home">
+              <BrandLogo variant="light" />
             </Link>
             <p className="text-sm text-white/60 leading-relaxed max-w-sm mb-6">
               Crafted dishes made from seasonal ingredients, delivered hot to your doorstep or served warm at our table.
