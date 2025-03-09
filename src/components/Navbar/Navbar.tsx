@@ -120,7 +120,7 @@ const Navbar = (): React.JSX.Element => {
       {navOpen && (
         <div className="fixed inset-0 bg-espresso/95 backdrop-blur-lg z-50 flex flex-col justify-between p-8 text-white">
           <div className="flex justify-between items-center">
-            <BrandLogo variant="light" size="sm" showTagline={false} />
+            <BrandLogo variant="light" size="sm" />
             <button
               type="button"
               aria-label="Close menu"
