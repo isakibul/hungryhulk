@@ -8,9 +8,9 @@ interface LayoutProps {
 
 const Layout = ({ children }: LayoutProps): React.JSX.Element => {
   return (
-    <div>
+    <div className="min-h-screen flex flex-col bg-cream">
       <Navbar />
-      {children}
+      <main className="flex-1">{children}</main>
       <Footer />
     </div>
   );
