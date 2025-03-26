@@ -1,49 +1,64 @@
 import React from "react";
 import Slider from "./Slider";
 import Link from "next/link";
-import { FaArrowRightLong } from "react-icons/fa6";
+import { FaArrowRightLong, FaStar } from "react-icons/fa6";
+import Badge from "../../Badge";
 
 const Hero = (): React.JSX.Element => {
   return (
-    <section className="max-w-7xl mx-auto px-6 pt-6 pb-10 flex flex-col items-center justify-center xl:gap-16 text-center md:flex-row md:items-center md:justify-between lg:text-start">
-      <div className="lg:w-1/2">
-        <img className="hidden lg:block mb-4" src="/assets/images/hero/pattern.svg" alt="" />
-        <span className="inline-block bg-yellow/20 text-amber text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
-          Fresh Ingredients • Fast Delivery
-        </span>
-        <h1 className="font-righteous text-4xl font-bold lg:text-6xl leading-tight">
-          Unleashing the Flavors of Freshness, Served Daily Here
+    <section className="max-w-7xl mx-auto px-6 pt-10 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="lg:col-span-6 text-center lg:text-left">
+        <Badge variant="accent">
+          <FaStar className="text-yellow" /> Rated 4.9/5 by 10,000+ Food Lovers
+        </Badge>
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-espresso leading-[1.1] mt-6">
+          Unleashing the Flavors of{" "}
+          <span className="text-amber italic">Freshness</span>, Served Daily
         </h1>
-        <p className="text-sm md:text-base text-center lg:text-start font-medium my-7 text-gray leading-relaxed">
-          This is a type of restaurant which typically serves fresh food and drinks, in addition to light refreshments such as baked goods or snacks. Crafted with passion for every craving.
+        <p className="text-sm sm:text-base text-gray leading-relaxed my-7 max-w-xl mx-auto lg:mx-0">
+          Experience handcrafted culinary creations made with locally sourced produce, artisanal spices, and chef-curated recipes—delivered piping hot or enjoyed in our warm dining room.
         </p>
+
         <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
           <Link href="/menu">
             <button
               type="button"
-              className="flex items-center gap-2 bg-yellow text-black font-semibold py-3 px-7 rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition duration-200"
+              className="inline-flex items-center gap-2.5 bg-espresso text-white font-semibold py-3.5 px-8 rounded-full shadow-elevated hover:bg-amber hover:-translate-y-0.5 transition-all duration-200"
             >
-              Explore Our Food Now
+              Explore Our Menu
               <FaArrowRightLong />
             </button>
           </Link>
-          <Link href="/about">
+          <Link href="/contact">
             <button
               type="button"
-              className="py-3 px-7 rounded-full border-2 border-amber text-amber font-semibold hover:bg-amber hover:text-white transition duration-200"
+              className="py-3.5 px-8 rounded-full bg-white border border-black/10 text-espresso font-semibold shadow-soft hover:border-yellow hover:bg-yellow/10 transition-all duration-200"
             >
-              Our Story
+              Book a Table
             </button>
           </Link>
         </div>
+
+        <div className="mt-10 pt-8 border-t border-black/10 flex items-center justify-center lg:justify-start gap-8 text-left">
+          <div>
+            <p className="font-display text-2xl font-bold text-espresso">30 min</p>
+            <p className="text-xs text-gray">Average Delivery</p>
+          </div>
+          <div className="h-8 w-px bg-black/10" />
+          <div>
+            <p className="font-display text-2xl font-bold text-espresso">100%</p>
+            <p className="text-xs text-gray">Fresh Ingredients</p>
+          </div>
+          <div className="h-8 w-px bg-black/10" />
+          <div>
+            <p className="font-display text-2xl font-bold text-espresso">50+</p>
+            <p className="text-xs text-gray">Signature Dishes</p>
+          </div>
+        </div>
       </div>
-      <div className="block md:hidden lg:block mt-8 lg:mt-0">
+
+      <div className="lg:col-span-6 flex justify-center">
         <Slider />
-        <img
-          className="hidden lg:block ml-auto -mt-20 -mr-4"
-          src="/assets/images/hero/pattern-right.svg"
-          alt=""
-        />
       </div>
     </section>
   );
