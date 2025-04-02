@@ -1,31 +1,42 @@
 import React from "react";
+import Link from "next/link";
+import { FaArrowRightLong } from "react-icons/fa6";
 
 const Reservation = (): React.JSX.Element => {
   return (
-    <div className="relative h-screen my-28">
-      <video
-        src="/assets/images/reservation/reservation-video.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="object-cover w-full h-full absolute top-0 left-0 backdrop-blur-[4px]"
-      />
+    <section className="max-w-7xl mx-auto px-6 my-24">
+      <div className="relative rounded-3xl overflow-hidden shadow-elevated min-h-[460px] flex items-center justify-center">
+        <video
+          src="/assets/images/reservation/reservation-video.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="object-cover w-full h-full absolute inset-0"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-espresso/90 via-espresso/75 to-espresso/60 backdrop-blur-[2px]" />
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center backdrop-blur-[3px]">
-        <div className="flex flex-col items-center justify-center w-4/5 md:w-3/5 p-8 bg-black bg-opacity-50 rounded-md">
-          <p className="font-righteous text-base md:text-4xl lg:text-5xl font-bold my-5">
-            Do You Have Any Dinner Plan Today? <br /> Reserve Your Table!
+        <div className="relative z-10 max-w-2xl mx-auto px-6 py-16 text-center text-white">
+          <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-yellow bg-white/10 border border-white/15 px-4 py-1.5 rounded-full mb-5">
+            Table Reservations
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-5">
+            Planning Dinner Tonight? Reserve Your Table!
+          </h2>
+          <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-8">
+            Skip the wait and enjoy curated seasonal menus, cozy ambiance, and attentive hospitality with instant table booking.
           </p>
-          <p className="text-xs lg:text-base text-gray-800">
-            Make online reservations, read restaurant reviews from diners, and earn points towards free meals. OpenTable is a real-time online reservation.
-          </p>
-          <button className="py-3 mt-5 px-5 md:px-20 text-sm md:text-base bg-yellow text-black rounded-sm hover:bg-transparent hover:text-gray transition duration-300 ease-in">
-            Make Reservation
-          </button>
+          <Link href="/contact">
+            <button
+              type="button"
+              className="inline-flex items-center gap-2.5 py-3.5 px-10 text-sm font-bold bg-yellow text-espresso rounded-full shadow-lg hover:bg-white transition duration-200"
+            >
+              Make a Reservation <FaArrowRightLong />
+            </button>
+          </Link>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
