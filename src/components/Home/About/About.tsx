@@ -5,48 +5,53 @@ import { IoFastFoodOutline } from "react-icons/io5";
 
 const About = (): React.JSX.Element => {
   return (
-    <div className="relative h-screen my-28">
-      <video
-        src="/assets/images/about/about-video.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="object-cover w-full h-full absolute top-0 left-0"
-      />
+    <section className="max-w-7xl mx-auto px-6 my-24">
+      <div className="relative rounded-3xl overflow-hidden shadow-elevated min-h-[540px] flex items-center justify-center">
+        <video
+          src="/assets/images/about/about-video.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="object-cover w-full h-full absolute inset-0"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/65 to-espresso/50 backdrop-blur-[2px]" />
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center backdrop-blur-[4px]">
-        <div className="flex flex-col items-center justify-center w-4/5 md:w-3/5 p-8 bg-black bg-opacity-50 rounded-md">
-          <p className="font-righteous text-base md:text-4xl lg:text-5xl font-bold my-5">
-            Here We Are More Than <br /> Many Service
-          </p>
-          <p className="text-xs lg:text-base text-gray-800">
-            Welcome to a distinctive establishment where culinary delights intertwine with an array of beverages, complemented by an assortment of delectable baked goods and savory snacks. This unique dining experience transcends the ordinary, drawing inspiration from the rich French culinary heritage, as the term itself originates from the elegant French word synonymous with the art of nourishment.
+        <div className="relative z-10 max-w-3xl mx-auto px-6 py-16 text-center text-white">
+          <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-yellow bg-white/10 border border-white/15 px-4 py-1.5 rounded-full mb-5">
+            Our Craft
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-5">
+            More Than a Meal — An Everyday Culinary Experience
+          </h2>
+          <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl mx-auto">
+            From hand-selected farm ingredients to bold spices and artisanal sauces, every dish leaving our kitchen is crafted to deliver warmth, freshness, and unforgettable flavor.
           </p>
 
-          <div className="hidden md:flex gap-4 mt-5 justify-center items-center lg:items-start lg:justify-start">
-            <div className="flex items-center justify-center gap-2">
-              <div className="flex items-center justify-center border-2 border-white p-3 rounded-full text-xl">
-                <IoFastFoodOutline />
-              </div>
-              <p className="font-righteous text-white">Online Order</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto mt-8">
+            <div className="flex items-center justify-center gap-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-3.5">
+              <IoFastFoodOutline className="text-2xl text-yellow" />
+              <span className="font-semibold text-sm">Seamless Online Order</span>
             </div>
-            <div className="flex items-center justify-center gap-2">
-              <div className="flex items-center justify-center border-2 border-white p-3 rounded-full text-xl">
-                <BsCashCoin />
-              </div>
-              <p className="font-righteous text-white">Cash on Delivery</p>
+            <div className="flex items-center justify-center gap-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-3.5">
+              <BsCashCoin className="text-2xl text-yellow" />
+              <span className="font-semibold text-sm">Cash on Delivery</span>
             </div>
           </div>
 
-          <Link href="/about">
-            <button className="py-3 mt-5 px-10 md:px-20 text-sm md:text-base bg-yellow text-black rounded-sm hover:bg-transparent hover:text-gray transition duration-300 ease-in">
-              About Us
-            </button>
-          </Link>
+          <div className="mt-9">
+            <Link href="/about">
+              <button
+                type="button"
+                className="py-3.5 px-10 text-sm font-bold bg-yellow text-espresso rounded-full shadow-lg hover:bg-white transition duration-200"
+              >
+                Discover Our Story
+              </button>
+            </Link>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
