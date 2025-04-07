@@ -3,43 +3,60 @@ import { FaApple } from "react-icons/fa";
 
 const MobileApp = (): React.JSX.Element => {
   return (
-    <div className="mx-2 p-2 md:px-4 lg:px-8 md:mx-8 lg:mx-14 bg-[#fcfae3] flex flex-col gap-5 items-center justify-center lg:flex-row lg:gap-32 rounded-lg lg:rounded-xl">
-      <div className="flex flex-col items-center text-center lg:items-start lg:text-start lg:w-2/5">
-        <p className="font-righteous text-3xl md:text-5xl font-semibold">
-          Never Feel Hungry! Download Our Mobile App Enjoy Delicious Foods
-        </p>
-        <p className="text-sm md:text-base my-5 text-gray-800">
-          Make online reservations, read restaurant reviews from diners, and earn points towards free meals, OpenTable is a real-time online reservation.
-        </p>
-        <div className="flex items-center justify-center gap-4">
-          <div className="flex gap-1 text-black bg-yellow py-1 px-6 xl:px-8 rounded-full outline outline-yellow outline-1 cursor-pointer hover:outline-white ease-in duration-300">
-            <div className="text-2xl md:text-4xl">
-              <FaApple />
-            </div>
-            <div>
-              <a href="https://www.apple.com/app-store/" target="_blank" rel="noreferrer">
-                <p className="text-[8px] xl:text-[12px]">Download on</p>
-                <p className="text-[12px] xl:text-[16px]">App Store</p>
-              </a>
-            </div>
-          </div>
-          <div className="flex gap-1 items-center justify-center outline outline-1 text-black outline-yellow py-1 px-6 xl:px-8 rounded-full cursor-pointer hover:shadow-lg ease-in duration-300">
-            <img src="/assets/images/mobile-app/google-playstore.png" alt="Google Play" className="w-8 h-8" />
-            <div>
-              <a href="https://play.google.com/store/apps/?hl=en&gl=US" target="_blank" rel="noreferrer">
-                <p className="text-[8px] xl:text-[12px]">Download on</p>
-                <p className="text-[12px] xl:text-[16px]">Play Store</p>
-              </a>
-            </div>
+    <section className="max-w-7xl mx-auto px-6 my-16">
+      <div className="rounded-3xl bg-gradient-to-br from-[#fef3c7] via-[#fdf6e3] to-white border border-yellow/25 p-8 md:p-14 shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="lg:col-span-6 text-center lg:text-left">
+          <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-amber bg-white/80 px-3.5 py-1 rounded-full mb-4">
+            Order On The Go
+          </span>
+          <h2 className="font-display text-3xl md:text-5xl font-bold text-espresso leading-tight">
+            Never Feel Hungry! Get the HungryHulk App
+          </h2>
+          <p className="text-sm md:text-base my-6 text-gray leading-relaxed">
+            Track deliveries in real time, unlock exclusive app-only deals, and reorder your favorite dishes in seconds.
+          </p>
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <a
+              href="https://www.apple.com/app-store/"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 bg-espresso text-white py-3 px-6 rounded-2xl shadow-md hover:bg-amber transition duration-200"
+            >
+              <FaApple className="text-3xl" />
+              <div className="text-left leading-tight">
+                <p className="text-[10px] uppercase tracking-wider text-white/70">Download on</p>
+                <p className="text-sm font-bold">App Store</p>
+              </div>
+            </a>
+            <a
+              href="https://play.google.com/store/apps/?hl=en&gl=US"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 bg-white text-espresso border border-black/10 py-3 px-6 rounded-2xl shadow-soft hover:border-yellow transition duration-200"
+            >
+              <img src="/assets/images/mobile-app/google-playstore.png" alt="Google Play" className="w-7 h-7" />
+              <div className="text-left leading-tight">
+                <p className="text-[10px] uppercase tracking-wider text-gray">Get it on</p>
+                <p className="text-sm font-bold">Google Play</p>
+              </div>
+            </a>
           </div>
         </div>
-      </div>
 
-      <div className="mt-5 lg:mt-0 flex lg:gap-10">
-        <img src="/assets/images/mobile-app/mobile-app.png" alt="Mobile App" className="lg:w-2/4" />
-        <img src="/assets/images/mobile-app/set-menu.png" alt="Set Menu" className="hidden lg:block w-30 h-30 mt-auto" />
+        <div className="lg:col-span-6 flex items-end justify-center gap-6">
+          <img
+            src="/assets/images/mobile-app/mobile-app.png"
+            alt="HungryHulk Mobile App"
+            className="w-56 sm:w-64 drop-shadow-xl"
+          />
+          <img
+            src="/assets/images/mobile-app/set-menu.png"
+            alt="Curated Set Menu"
+            className="hidden sm:block w-40 drop-shadow-lg"
+          />
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
