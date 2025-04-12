@@ -5,57 +5,91 @@ import Link from "next/link";
 import { FaArrowRightLong } from "react-icons/fa6";
 import useBlog from "../../hooks/useBlog";
 import Spinner from "../../components/Spinner";
+import SectionHeading from "../../components/SectionHeading";
 
 export default function BlogsPage(): React.JSX.Element {
   const blogs = useBlog();
+  const [featured, ...rest] = blogs;
 
   return (
-    <section className="bg-stone font-rubik py-16 px-6 md:px-16 lg:px-28 xl:px-44">
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <p className="text-xs uppercase tracking-widest font-semibold text-amber mb-2">
-          Culinary Journal
-        </p>
-        <h1 className="font-righteous text-3xl md:text-5xl font-bold">
-          All About Foods
-        </h1>
-        <p className="mt-3 text-sm md:text-base text-gray">
-          Stories, recipes, and culinary inspiration from the HungryHulk kitchen.
-        </p>
+    <section className="max-w-7xl mx-auto py-16 px-6">
+      <div className="mb-14">
+        <SectionHeading
+          eyebrow="Culinary Journal"
+          title="Stories & Flavors from Our Kitchen"
+          subtitle="Behind-the-scenes recipes, seasonal ingredient guides, and food stories curated by our chefs."
+        />
       </div>
+
       {blogs.length !== 0 ? (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {blogs.map((blog) => (
-            <article
-              className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 flex flex-col justify-between"
-              key={blog._id}
-            >
-              <div>
-                <div className="overflow-hidden">
-                  <img
-                    src={blog.blogImageUrl}
-                    alt={blog.title}
-                    className="w-full h-60 object-cover hover:scale-105 transition duration-300"
-                  />
-                </div>
-                <div className="p-6">
-                  <h2 className="font-righteous text-2xl mb-3">{blog.title}</h2>
-                  <p className="text-sm text-gray leading-relaxed mb-5">
-                    {blog.subDescription}
-                  </p>
-                </div>
+        <div className="space-y-12">
+          {featured && (
+            <article className="group bg-white rounded-3xl overflow-hidden shadow-soft border border-black/5 grid grid-cols-1 lg:grid-cols-12 hover:shadow-elevated transition duration-300">
+              <div className="lg:col-span-7 overflow-hidden">
+                <img
+                  src={featured.blogImageUrl}
+                  alt={featured.title}
+                  className="w-full h-72 lg:h-full object-cover group-hover:scale-105 transition duration-500"
+                />
               </div>
-              <div className="px-6 pb-6">
-                <Link href={`/blogs/${blog._id}`}>
+              <div className="lg:col-span-5 p-8 md:p-10 flex flex-col justify-center">
+                <span className="inline-block w-fit text-xs font-bold uppercase tracking-widest text-amber bg-yellow/20 px-3 py-1 rounded-full mb-4">
+                  Featured Story
+                </span>
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-espresso mb-4 leading-snug">
+                  {featured.title}
+                </h2>
+                <p className="text-sm text-gray leading-relaxed mb-6">
+                  {featured.subDescription}
+                </p>
+                <Link href={`/blogs/${featured._id}`}>
                   <button
                     type="button"
-                    className="inline-flex items-center gap-2 py-2.5 px-6 rounded-full bg-yellow text-black font-semibold text-sm shadow-sm hover:shadow-md transition"
+                    className="inline-flex items-center gap-2 py-3 px-6 rounded-full bg-espresso text-white font-semibold text-sm hover:bg-amber transition"
                   >
-                    Read More <FaArrowRightLong />
+                    Read Full Article <FaArrowRightLong />
                   </button>
                 </Link>
               </div>
             </article>
-          ))}
+          )}
+
+          {rest.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {rest.map((blog) => (
+                <article
+                  className="group bg-white rounded-2xl overflow-hidden shadow-soft border border-black/5 hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                  key={blog._id}
+                >
+                  <div>
+                    <div className="overflow-hidden">
+                      <img
+                        src={blog.blogImageUrl}
+                        alt={blog.title}
+                        className="w-full h-52 object-cover group-hover:scale-105 transition duration-500"
+                      />
+                    </div>
+                    <div className="p-6">
+                      <h3 className="font-display text-xl font-bold text-espresso mb-3 leading-snug">
+                        {blog.title}
+                      </h3>
+                      <p className="text-sm text-gray leading-relaxed">
+                        {blog.subDescription}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="px-6 pb-6">
+                    <Link
+                      href={`/blogs/${blog._id}`}
+                      className="inline-flex items-center gap-2 text-sm font-bold text-amber hover:text-espresso transition"
+                    >
+                      Read More <FaArrowRightLong />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       ) : (
         <Spinner />
