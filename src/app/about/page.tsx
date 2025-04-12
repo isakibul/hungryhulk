@@ -1,51 +1,107 @@
 import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import SectionHeading from "../../components/SectionHeading";
 
 export const metadata: Metadata = {
   title: "About | HungryHulk",
 };
 
+const values = [
+  {
+    title: "Farm-to-Table Freshness",
+    desc: "We partner with local growers every morning so every plate bursts with peak-season flavor.",
+  },
+  {
+    title: "Crafted by Passionate Chefs",
+    desc: "Our culinary team blends global inspiration with comforting classics perfected over years.",
+  },
+  {
+    title: "Warm Hospitality",
+    desc: "Whether dining in or ordering home, every guest receives attentive, memorable service.",
+  },
+];
+
 export default function AboutPage(): React.JSX.Element {
   return (
-    <div className="bg-stone font-rubik py-20 px-6 md:px-32 lg:px-40 xl:px-72 text-justify text-sm">
-      <div>
-        <p className="font-righteous text-2xl lg:text-4xl font-bold text-center">
-          We Are Doing More Than <br /> You Expect
-        </p>
-        <p className="mt-10">
-          Welcome to the culinary haven that is HungryHulk - an extraordinary gastronomic escape that transcends the ordinary! Strategically located in the bustling heart of the city, HungryHulk isn&apos;t just a restaurant; it&apos;s a grandiose tapestry of flavors, an opulent symphony for the senses. The moment you step through our welcoming doors, the air becomes infused with the tantalizing aroma of culinary magic, setting the stage for an unparalleled dining spectacle. Diversity is our strength, and our menu reflects that philosophy. Whether you&apos;re a fervent food enthusiast with an adventurous palate or someone seeking the comforting embrace of familiar flavors, HungryHulk caters to all tastes. Our culinary journey spans continents, offering a global fusion of tastes that promises to satisfy even the most discerning palates.
-          <br />
-          <br />
-          HungryHulk boasts a vibrant and inviting atmosphere, a carefully curated ambiance that seamlessly blends sophistication with a dash of whimsy. Our space is a celebration of culinary craftsmanship, where every detail is meticulously designed to ensure a memorable experience for our cherished guests.
-        </p>
-        <img src="/assets/images/about-page/serve.jpg" alt="Serving dishes" className="rounded-sm my-10" />
-        <p>
-          At the heart of HungryHulk lies an exceptional team of culinary virtuosos, masters of their craft, who have meticulously crafted a menu that elevates the art of gastronomy to new heights. From the first bite of our mouthwatering appetizers to the last indulgent taste of our hearty main courses, every dish is a revelation, a testament to the passion and creativity that define HungryHulk&apos;s culinary identity. Whether you&apos;re a fervent food enthusiast with an adventurous palate or someone seeking the comforting embrace of familiar flavors, HungryHulk caters to all tastes. Our culinary journey spans continents, offering a global fusion of tastes that promises to satisfy even the most discerning palates.
-        </p>
-      </div>
+    <div className="bg-cream py-16 px-6">
+      <div className="max-w-6xl mx-auto space-y-20">
+        <SectionHeading
+          eyebrow="Our Story"
+          title="We Craft More Than You Expect"
+          subtitle="Located in the heart of the city, HungryHulk brings together vibrant global flavors, artisanal ingredients, and an unforgettable dining atmosphere."
+        />
 
-      <div>
-        <p className="font-righteous text-2xl lg:text-4xl font-bold mt-20 mb-10 text-center">
-          Our History
-        </p>
-        <div>
-          <img src="/assets/images/about-page/restaurant.jpg" alt="HungryHulk restaurant" className="rounded-sm mb-10" />
-          <p>
-            Diversity is our strength, and our extensive menu reflects that philosophy. Whether you&apos;re a fervent food enthusiast with an adventurous palate or someone seeking the comforting embrace of familiar flavors, HungryHulk caters to all tastes. Our culinary journey spans continents, offering a global fusion of tastes that promises to satisfy even the most discerning palates.
-            <br />
-            <br />
-            HungryHulk is more than just a restaurant; it&apos;s an immersive dining adventure, a destination where every bite tells a story of unparalleled culinary excellence. Join us in embracing the extraordinary, where indulgence knows no bounds and the pursuit of flavor becomes a grand spectacle. At HungryHulk, we invite you to savor the extraordinary and revel in the magnificence of culinary artistry!
-          </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white rounded-3xl p-8 md:p-12 shadow-soft border border-black/5">
+          <div className="lg:col-span-6 overflow-hidden rounded-2xl">
+            <img
+              src="/assets/images/about-page/serve.jpg"
+              alt="Serving freshly prepared dishes"
+              className="w-full h-80 object-cover"
+            />
+          </div>
+          <div className="lg:col-span-6 space-y-4 text-sm md:text-base text-gray leading-relaxed">
+            <h3 className="font-display text-2xl md:text-3xl font-bold text-espresso">
+              A Symphony of Bold Flavors
+            </h3>
+            <p>
+              From the moment you step through our doors, the aroma of freshly ground spices and hearth-baked bread sets the tone for a memorable culinary journey.
+            </p>
+            <p>
+              Diversity is our strength—whether you crave comforting classics or adventurous chef specials, our menu caters to every palate with uncompromising quality.
+            </p>
+          </div>
         </div>
-        <p className="mt-10">
-          We are firm believers in acknowledging and giving credit where it&apos;s due. With that, we&apos;d like to let our utmost gratitude be known to those who&apos;ve helped us along the way:
-        </p>
-        <ul className="mt-2 flex flex-col gap-1 list-disc pl-5">
-          <li>CulinaryCanvas Creations &amp; Bistro | Epicurean Avenue, Culinary City</li>
-          <li>Catoe &amp; Son Plumbing | Flameguard Fire Equipment | LifeSafety Management</li>
-          <li>Chip Brown of AMJ | Challenger Operations Inc</li>
-          <li>SavorySculpture Gastronomique | Gourmet Grove Street, Tastyville</li>
-        </ul>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {values.map((item, idx) => (
+            <div
+              key={idx}
+              className="bg-white rounded-2xl p-7 shadow-soft border border-black/5 hover:shadow-elevated transition"
+            >
+              <span className="font-display text-3xl font-bold text-yellow">
+                0{idx + 1}
+              </span>
+              <h3 className="font-display text-xl font-bold text-espresso mt-3 mb-2">
+                {item.title}
+              </h3>
+              <p className="text-sm text-gray leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white rounded-3xl p-8 md:p-12 shadow-soft border border-black/5">
+          <div className="lg:col-span-6 space-y-4 text-sm md:text-base text-gray leading-relaxed order-2 lg:order-1">
+            <h3 className="font-display text-2xl md:text-3xl font-bold text-espresso">
+              Our Heritage &amp; Community
+            </h3>
+            <p>
+              HungryHulk started with a simple belief: extraordinary food should be welcoming, honest, and shared with joy. Over the years, we have grown alongside the local makers and partners who make every service possible.
+            </p>
+            <ul className="space-y-1.5 text-xs md:text-sm text-espresso/80 pt-2">
+              <li>• CulinaryCanvas Creations &amp; Bistro — Epicurean Avenue</li>
+              <li>• Catoe &amp; Son Plumbing • Flameguard Fire Equipment</li>
+              <li>• SavorySculpture Gastronomique — Gourmet Grove Street</li>
+            </ul>
+            <div className="pt-4">
+              <Link href="/menu">
+                <button
+                  type="button"
+                  className="py-3 px-7 rounded-full bg-espresso text-white text-sm font-semibold hover:bg-amber transition"
+                >
+                  Explore Our Menu
+                </button>
+              </Link>
+            </div>
+          </div>
+          <div className="lg:col-span-6 overflow-hidden rounded-2xl order-1 lg:order-2">
+            <img
+              src="/assets/images/about-page/restaurant.jpg"
+              alt="HungryHulk dining space"
+              className="w-full h-80 object-cover"
+            />
+          </div>
+        </div>
       </div>
     </div>
   );
