@@ -26,7 +26,12 @@ export default function Providers({ children }: ProvidersProps): React.JSX.Eleme
   return (
     <Provider store={store}>
       <CartHydrator />
-      <ToastContainer />
+      <ToastContainer
+        position="top-right"
+        autoClose={2500}
+        theme="dark"
+        toastClassName="!rounded-xl !font-sans !text-sm"
+      />
       {children}
       <ScrollToTopButton />
     </Provider>
