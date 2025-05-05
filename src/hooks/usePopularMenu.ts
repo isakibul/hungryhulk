@@ -1,29 +1,45 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../lib/api";
 import { MenuItem } from "../types";
+
+const POPULAR_MENU_CACHE_KEY = "popularMenuData";
 
 const usePopularMenu = (): MenuItem[] => {
   const [popularMenu, setPopularMenu] = useState<MenuItem[]>([]);
 
   useEffect(() => {
+    let isMounted = true;
+
+    const cachedData = localStorage.getItem(POPULAR_MENU_CACHE_KEY);
+    if (cachedData) {
+      try {
+        setPopularMenu(JSON.parse(cachedData) as MenuItem[]);
+      } catch {
+        localStorage.removeItem(POPULAR_MENU_CACHE_KEY);
+      }
+    }
+
     const fetchData = async () => {
       try {
-        const cachedData = localStorage.getItem("popularMenuData");
-        if (cachedData) {
-          setPopularMenu(JSON.parse(cachedData) as MenuItem[]);
-        } else {
-          const response = await axios.get<{ data: MenuItem[] }>(
-            "https://hungryhulk-server.onrender.com/api/popularmenu"
+        const response = await api.get<{ data: MenuItem[] }>("/api/popularmenu");
+        const responseData = response.data.data ?? [];
+        if (isMounted) {
+          localStorage.setItem(
+            POPULAR_MENU_CACHE_KEY,
+            JSON.stringify(responseData)
           );
-          const responseData = response.data.data;
-          localStorage.setItem("popularMenuData", JSON.stringify(responseData));
           setPopularMenu(responseData);
         }
       } catch (error) {
-        console.error("Error fetching data:", error);
+        console.error("Error fetching popular menu data:", error);
       }
     };
+
     fetchData();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   return popularMenu;
