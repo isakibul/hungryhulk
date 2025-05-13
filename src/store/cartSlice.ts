@@ -98,6 +98,13 @@ const cartSlice = createSlice({
       );
       saveCartToLocalStorage(state.cart);
     },
+
+    clearCart: (state) => {
+      state.cart = [];
+      state.totalQuantity = 0;
+      state.totalPrice = 0;
+      saveCartToLocalStorage([]);
+    },
   },
 });
 
@@ -108,6 +115,7 @@ export const {
   removeItem,
   increaseItemQuantity,
   decreaseItemQuantity,
+  clearCart,
 } = cartSlice.actions;
 
 export default cartSlice.reducer;
