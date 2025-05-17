@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSelector, useDispatch } from "react-redux";
 import { toast } from "react-toastify";
@@ -9,24 +9,75 @@ import {
   removeItem,
   decreaseItemQuantity,
   increaseItemQuantity,
+  clearCart,
 } from "../../store/cartSlice";
 import { AppDispatch, RootState } from "../../store/store";
-import { IoClose } from "react-icons/io5";
+import api from "../../lib/api";
+import { IoClose, IoCheckmarkCircleOutline } from "react-icons/io5";
 import { FaPlus, FaMinus, FaShoppingBasket } from "react-icons/fa";
 import SectionHeading from "../../components/SectionHeading";
+
+interface PlacedOrder {
+  _id: string;
+  customerName: string;
+  totalPrice: number;
+  totalQuantity: number;
+}
 
 export default function CartPage(): React.JSX.Element {
   const { cart, totalQuantity, totalPrice } = useSelector(
     (state: RootState) => state.allCart
   );
   const dispatch = useDispatch<AppDispatch>();
+  const [customerName, setCustomerName] = useState<string>("");
+  const [customerEmail, setCustomerEmail] = useState<string>("");
+  const [deliveryAddress, setDeliveryAddress] = useState<string>("");
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [confirmedOrder, setConfirmedOrder] = useState<PlacedOrder | null>(null);
 
   useEffect(() => {
     dispatch(getCartTotal());
   }, [cart, dispatch]);
 
-  const handleCheckout = () => {
-    toast.success("Order placed! Thank you for ordering from HungryHulk.");
+  const handleCheckout = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!customerName.trim() || !customerEmail.trim() || !deliveryAddress.trim()) {
+      toast.error("Please enter your name, email, and delivery address.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await api.post<{ data: PlacedOrder; message: string }>(
+        "/api/orders",
+        {
+          customerName: customerName.trim(),
+          customerEmail: customerEmail.trim(),
+          deliveryAddress: deliveryAddress.trim(),
+          items: cart.map((item) => ({
+            _id: item._id,
+            title: item.title,
+            price: item.price,
+            quantity: item.quantity,
+            imageUrl: item.imageUrl,
+          })),
+        }
+      );
+
+      setConfirmedOrder(response.data.data);
+      dispatch(clearCart());
+      setCustomerName("");
+      setCustomerEmail("");
+      setDeliveryAddress("");
+      toast.success(
+        response.data.message || "Order placed! Thank you for ordering from HungryHulk."
+      );
+    } catch (error) {
+      console.error("Error placing order:", error);
+      toast.error("Unable to place order right now. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -39,7 +90,40 @@ export default function CartPage(): React.JSX.Element {
         />
       </div>
 
-      {cart.length === 0 ? (
+      {confirmedOrder ? (
+        <div className="bg-white rounded-3xl shadow-soft border border-black/5 p-12 text-center max-w-lg mx-auto">
+          <div className="w-16 h-16 rounded-2xl bg-yellow/20 text-amber flex items-center justify-center text-4xl mx-auto mb-5">
+            <IoCheckmarkCircleOutline />
+          </div>
+          <h3 className="font-display text-2xl font-bold text-espresso mb-2">
+            Order Confirmed!
+          </h3>
+          <p className="text-sm text-gray mb-5">
+            Thank you, <span className="font-semibold text-espresso">{confirmedOrder.customerName}</span>. Our kitchen has received your order.
+          </p>
+          <div className="bg-cream rounded-2xl p-4 text-xs text-gray space-y-1.5 mb-7">
+            <p>
+              Order ID:{" "}
+              <span className="font-mono font-semibold text-espresso">
+                {confirmedOrder._id}
+              </span>
+            </p>
+            <p>
+              Items: <span className="font-semibold text-espresso">{confirmedOrder.totalQuantity}</span> &middot; Total:{" "}
+              <span className="font-semibold text-espresso">${confirmedOrder.totalPrice}</span>
+            </p>
+          </div>
+          <Link href="/menu">
+            <button
+              type="button"
+              onClick={() => setConfirmedOrder(null)}
+              className="py-3 px-8 rounded-full bg-espresso text-white font-semibold text-sm hover:bg-amber transition"
+            >
+              Order More Dishes
+            </button>
+          </Link>
+        </div>
+      ) : cart.length === 0 ? (
         <div className="bg-white rounded-3xl shadow-soft border border-black/5 p-12 text-center max-w-lg mx-auto">
           <div className="w-16 h-16 rounded-2xl bg-yellow/20 text-amber flex items-center justify-center text-3xl mx-auto mb-5">
             <FaShoppingBasket />
@@ -124,7 +208,7 @@ export default function CartPage(): React.JSX.Element {
             <h2 className="font-display text-2xl font-bold text-espresso mb-6">
               Order Summary
             </h2>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-3 text-sm mb-6">
               <li className="flex justify-between text-gray">
                 <span>Total Items</span>
                 <span className="font-semibold text-espresso">{totalQuantity}</span>
@@ -140,13 +224,37 @@ export default function CartPage(): React.JSX.Element {
                 </span>
               </li>
             </ul>
-            <button
-              type="button"
-              onClick={handleCheckout}
-              className="w-full bg-espresso text-white py-3.5 px-6 rounded-full font-semibold text-sm mt-7 shadow-md hover:bg-amber transition"
-            >
-              Place Order
-            </button>
+
+            <form onSubmit={handleCheckout} className="space-y-3.5 pt-4 border-t border-black/10">
+              <input
+                type="text"
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                placeholder="Full Name"
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+              <input
+                type="email"
+                value={customerEmail}
+                onChange={(e) => setCustomerEmail(e.target.value)}
+                placeholder="Email Address"
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+              <textarea
+                rows={2}
+                value={deliveryAddress}
+                onChange={(e) => setDeliveryAddress(e.target.value)}
+                placeholder="Delivery Address"
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full bg-espresso text-white py-3.5 px-6 rounded-full font-semibold text-sm mt-2 shadow-md hover:bg-amber disabled:opacity-60 transition"
+              >
+                {submitting ? "Placing Order..." : "Place Order"}
+              </button>
+            </form>
           </aside>
         </div>
       )}
