@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
 import { services, quickLinks, about, helps } from "./footerData";
+import api from "../../lib/api";
 
 interface SocialIcon {
   id: number;
@@ -31,15 +32,31 @@ const quickLinkRoutes: Record<string, string> = {
 
 const Footer = (): React.JSX.Element => {
   const [newsletterEmail, setNewsletterEmail] = useState<string>("");
+  const [subscribing, setSubscribing] = useState<boolean>(false);
 
-  const handleSubscribe = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubscribe = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!newsletterEmail.trim()) {
+    const email = newsletterEmail.trim();
+    if (!email) {
       toast.error("Please enter your email address.");
       return;
     }
-    toast.success("Subscribed to HungryHulk newsletter!");
-    setNewsletterEmail("");
+
+    setSubscribing(true);
+    try {
+      const response = await api.post<{ message?: string }>("/api/newsletter", {
+        email,
+      });
+      toast.success(
+        response.data.message || "Subscribed to HungryHulk newsletter!"
+      );
+      setNewsletterEmail("");
+    } catch (error) {
+      console.error("Error subscribing to newsletter:", error);
+      toast.error("Unable to subscribe right now. Please try again.");
+    } finally {
+      setSubscribing(false);
+    }
   };
 
   return (
@@ -65,8 +82,9 @@ const Footer = (): React.JSX.Element => {
               />
               <button
                 type="submit"
+                disabled={subscribing}
                 aria-label="Subscribe"
-                className="bg-yellow text-espresso rounded-full p-2 text-xl hover:opacity-90 transition"
+                className="bg-yellow text-espresso rounded-full p-2 text-xl hover:opacity-90 disabled:opacity-60 transition"
               >
                 <IoIosArrowRoundForward />
               </button>
