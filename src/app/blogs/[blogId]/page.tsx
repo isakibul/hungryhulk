@@ -1,22 +1,86 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { FaArrowLeftLong, FaRegClock } from "react-icons/fa6";
-import useBlog from "../../../hooks/useBlog";
+import api from "../../../lib/api";
+import { BlogItem } from "../../../types";
 import Spinner from "../../../components/Spinner";
 
 export default function BlogDetailsPage(): React.JSX.Element {
-  const blogs = useBlog();
   const params = useParams<{ blogId: string }>();
-  const blog = blogs.find((item) => item._id === params.blogId);
+  const [blog, setBlog] = useState<BlogItem | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [notFound, setNotFound] = useState<boolean>(false);
 
-  if (!blog) {
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchBlog = async () => {
+      if (!params?.blogId) {
+        setLoading(false);
+        setNotFound(true);
+        return;
+      }
+
+      setLoading(true);
+      setNotFound(false);
+      try {
+        const response = await api.get<{ data: BlogItem }>(
+          `/api/blog/${params.blogId}`
+        );
+        if (isMounted) {
+          setBlog(response.data.data ?? null);
+          if (!response.data.data) {
+            setNotFound(true);
+          }
+        }
+      } catch (error) {
+        console.error("Error fetching blog details:", error);
+        if (isMounted) {
+          setNotFound(true);
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchBlog();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [params?.blogId]);
+
+  if (loading) {
     return (
       <div className="bg-cream py-20">
         <Spinner />
       </div>
+    );
+  }
+
+  if (notFound || !blog) {
+    return (
+      <section className="max-w-3xl mx-auto py-20 px-6 text-center">
+        <div className="bg-white rounded-3xl shadow-soft border border-black/5 p-12">
+          <h1 className="font-display text-3xl font-bold text-espresso mb-3">
+            Article Not Found
+          </h1>
+          <p className="text-sm text-gray mb-7">
+            The journal story you are looking for may have been moved or removed.
+          </p>
+          <Link
+            href="/blogs"
+            className="inline-flex items-center gap-2 py-3 px-7 rounded-full bg-espresso text-white font-semibold text-sm hover:bg-amber transition"
+          >
+            <FaArrowLeftLong /> Back to Journal
+          </Link>
+        </div>
+      </section>
     );
   }
 
