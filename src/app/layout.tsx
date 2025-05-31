@@ -9,12 +9,14 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-jakarta",
+  display: "swap",
 });
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   variable: "--font-playfair",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -30,6 +32,12 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps): React.JSX.Element {
   return (
     <html lang="en" className={`${jakarta.variable} ${playfair.variable} scroll-smooth`}>
+      <head>
+        <style>{`html,body{background-color:#faf7f2;}body{opacity:0;}`}</style>
+        <noscript>
+          <style>{`body{opacity:1;}`}</style>
+        </noscript>
+      </head>
       <body className="font-sans bg-cream text-black antialiased selection:bg-yellow/30 selection:text-espresso">
         <Providers>
           <Layout>{children}</Layout>
