@@ -4,9 +4,9 @@ import React, { useMemo, useState } from "react";
 import { MdStarRate } from "react-icons/md";
 import { FiSearch, FiShoppingBag } from "react-icons/fi";
 import Tags from "../../assets/data/menu/menuTags";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../../store/cartSlice";
-import { AppDispatch } from "../../store/store";
+import { AppDispatch, RootState } from "../../store/store";
 import { MenuItem } from "../../types";
 import { toast } from "react-toastify";
 import useMenu from "../../hooks/useMenu";
@@ -21,9 +21,18 @@ const parsePrice = (price: string | number): number =>
 export default function MenuPage(): React.JSX.Element {
   const menuItems = useMenu();
   const dispatch = useDispatch<AppDispatch>();
+  const cart = useSelector((state: RootState) => state.allCart.cart);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortMode, setSortMode] = useState<SortMode>("default");
+
+  const cartQuantityById = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const item of cart) {
+      map[item._id] = item.quantity;
+    }
+    return map;
+  }, [cart]);
 
   const filteredMenuItems = useMemo(() => {
     const filtered = menuItems.filter((item) => {
@@ -118,45 +127,53 @@ export default function MenuPage(): React.JSX.Element {
 
           {filteredMenuItems.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {filteredMenuItems.map((menu, index) => (
-                <div
-                  key={menu._id || index}
-                  className="group bg-white rounded-2xl overflow-hidden border border-black/5 flex flex-col justify-between p-4 shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300"
-                >
-                  <div>
-                    <div className="relative overflow-hidden rounded-xl mb-4">
-                      <img
-                        src={menu.imageUrl}
-                        alt={menu.title}
-                        className="w-full h-48 object-cover group-hover:scale-105 transition duration-500"
-                      />
-                      <span className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-espresso text-xs font-bold px-2.5 py-1 rounded-full shadow flex items-center gap-1">
-                        <MdStarRate className="text-yellow text-base" />
-                        {menu.ratings}.0
-                      </span>
+              {filteredMenuItems.map((menu, index) => {
+                const inCartQty = cartQuantityById[menu._id] || 0;
+                return (
+                  <div
+                    key={menu._id || index}
+                    className="group bg-white rounded-2xl overflow-hidden border border-black/5 flex flex-col justify-between p-4 shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300"
+                  >
+                    <div>
+                      <div className="relative overflow-hidden rounded-xl mb-4">
+                        <img
+                          src={menu.imageUrl}
+                          alt={menu.title}
+                          className="w-full h-48 object-cover group-hover:scale-105 transition duration-500"
+                        />
+                        {inCartQty > 0 && (
+                          <span className="absolute top-3 left-3 bg-espresso text-yellow text-xs font-bold px-2.5 py-1 rounded-full shadow">
+                            {inCartQty} in basket
+                          </span>
+                        )}
+                        <span className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-espresso text-xs font-bold px-2.5 py-1 rounded-full shadow flex items-center gap-1">
+                          <MdStarRate className="text-yellow text-base" />
+                          {menu.ratings}.0
+                        </span>
+                      </div>
+                      <h3 className="font-display text-xl font-bold text-espresso">
+                        {menu.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-gray leading-relaxed mt-2 line-clamp-3">
+                        {menu.description}
+                      </p>
                     </div>
-                    <h3 className="font-display text-xl font-bold text-espresso">
-                      {menu.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-gray leading-relaxed mt-2 line-clamp-3">
-                      {menu.description}
-                    </p>
-                  </div>
 
-                  <div className="flex items-center justify-between mt-5 pt-4 border-t border-black/5">
-                    <p className="font-display text-2xl font-bold text-espresso">
-                      ${menu.price}
-                    </p>
-                    <button
-                      type="button"
-                      className="inline-flex items-center gap-2 rounded-full bg-yellow hover:bg-espresso hover:text-white font-semibold py-2 px-4 text-xs sm:text-sm text-espresso shadow-sm transition duration-200"
-                      onClick={() => handleAddToCart(menu)}
-                    >
-                      <FiShoppingBag /> Add
-                    </button>
+                    <div className="flex items-center justify-between mt-5 pt-4 border-t border-black/5">
+                      <p className="font-display text-2xl font-bold text-espresso">
+                        ${menu.price}
+                      </p>
+                      <button
+                        type="button"
+                        className="inline-flex items-center gap-2 rounded-full bg-yellow hover:bg-espresso hover:text-white font-semibold py-2 px-4 text-xs sm:text-sm text-espresso shadow-sm transition duration-200"
+                        onClick={() => handleAddToCart(menu)}
+                      >
+                        <FiShoppingBag /> {inCartQty > 0 ? "Add More" : "Add"}
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           ) : (
             <div className="text-center py-20 bg-white rounded-3xl shadow-soft border border-black/5">
