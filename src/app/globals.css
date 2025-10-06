@@ -12,6 +12,29 @@
     color: #171717;
     opacity: 1 !important;
   }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-espresso text-white font-semibold text-sm px-7 py-3 shadow-[0_8px_20px_-6px_rgba(28,25,23,0.45)] ring-1 ring-inset ring-white/10 hover:bg-amber hover:shadow-[0_12px_24px_-6px_rgba(146,64,14,0.45)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-55 disabled:pointer-events-none transition-[background-color,box-shadow,transform] duration-200;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white text-espresso font-semibold text-sm px-7 py-3 shadow-soft ring-1 ring-inset ring-black/10 hover:bg-yellow/10 hover:ring-yellow/70 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-55 disabled:pointer-events-none transition-[background-color,box-shadow,transform] duration-200;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-yellow text-espresso font-bold text-sm px-7 py-3 shadow-[0_8px_20px_-6px_rgba(245,158,11,0.5)] ring-1 ring-inset ring-white/30 hover:bg-white hover:text-espresso hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-55 disabled:pointer-events-none transition-[background-color,color,box-shadow,transform] duration-200;
+  }
+
+  .btn-icon {
+    @apply inline-flex items-center justify-center rounded-full bg-white text-espresso shadow-sm ring-1 ring-inset ring-black/10 hover:bg-espresso hover:text-white hover:ring-espresso active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-45 disabled:pointer-events-none transition-[background-color,color,transform] duration-200;
+  }
 }
 
 ::-webkit-scrollbar {
