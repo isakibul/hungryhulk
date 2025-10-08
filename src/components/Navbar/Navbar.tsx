@@ -111,24 +111,23 @@ const Navbar = (): React.JSX.Element => {
           )}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
-          <Link href="/cart" aria-label="View shopping cart">
-            <button
-              type="button"
-              className="relative flex items-center justify-center w-11 h-11 rounded-full bg-white border border-black/10 text-espresso hover:border-yellow hover:bg-yellow/15 transition duration-200 shadow-sm"
-            >
-              <FaShoppingBasket className="text-lg" />
-              <span className="absolute -top-1 -right-1 bg-yellow text-espresso text-[11px] font-bold min-w-[20px] h-[20px] flex items-center justify-center rounded-full px-1 shadow">
-                {totalQuantity}
-              </span>
-            </button>
+        <div className="hidden md:flex items-center gap-2.5">
+          <Link
+            href="/cart"
+            aria-label="View shopping cart"
+            className="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-white ring-1 ring-inset ring-black/10 text-espresso hover:ring-yellow hover:bg-yellow/15 active:scale-95 transition-[background-color,transform] duration-200 shadow-sm"
+          >
+            <FaShoppingBasket className="text-lg" />
+            <span className="absolute -top-1 -right-1 bg-yellow text-espresso text-[11px] font-extrabold min-w-[20px] h-[20px] flex items-center justify-center rounded-full px-1 shadow ring-2 ring-white">
+              {totalQuantity}
+            </span>
           </Link>
 
           {user ? (
             <div className="flex items-center gap-2">
               <Link
                 href={user.role === "ADMIN" ? "/admin" : "/orders"}
-                className="inline-flex items-center gap-2 py-2 px-3.5 rounded-full bg-white border border-black/10 text-xs font-semibold text-espresso hover:border-yellow transition"
+                className="inline-flex items-center gap-2 py-2.5 px-4 rounded-full bg-white ring-1 ring-inset ring-black/10 text-xs font-semibold text-espresso hover:ring-yellow hover:bg-yellow/10 transition-colors duration-200 shadow-sm"
               >
                 <FiUser className="text-amber" />
                 <span className="max-w-[110px] truncate">{user.name}</span>
@@ -138,39 +137,33 @@ const Navbar = (): React.JSX.Element => {
                 onClick={handleLogout}
                 aria-label="Sign out"
                 title="Sign out"
-                className="w-10 h-10 flex items-center justify-center rounded-full bg-white border border-black/10 text-gray hover:text-espresso hover:border-espresso transition"
+                className="btn-icon w-10 h-10 text-base"
               >
-                <FiLogOut className="text-base" />
+                <FiLogOut />
               </button>
             </div>
           ) : (
-            <Link href="/login">
-              <button
-                type="button"
-                className="py-2.5 px-6 bg-espresso text-white text-sm font-semibold rounded-full shadow-sm hover:bg-amber hover:-translate-y-0.5 transition-[background-color,transform] duration-200"
-              >
-                Sign In
-              </button>
+            <Link href="/login" className="btn-primary py-2.5 px-6">
+              Sign In
             </Link>
           )}
         </div>
 
-        <div className="flex items-center gap-3 md:hidden">
-          <Link href="/cart" aria-label="View shopping cart">
-            <button
-              type="button"
-              className="relative flex items-center justify-center w-10 h-10 rounded-full bg-white border border-black/10 text-espresso"
-            >
-              <FaShoppingBasket />
-              <span className="absolute -top-1 -right-1 bg-yellow text-espresso text-[10px] font-bold min-w-[18px] h-[18px] flex items-center justify-center rounded-full px-1">
-                {totalQuantity}
-              </span>
-            </button>
+        <div className="flex items-center gap-2.5 md:hidden">
+          <Link
+            href="/cart"
+            aria-label="View shopping cart"
+            className="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-white ring-1 ring-inset ring-black/10 text-espresso active:scale-95 transition-transform"
+          >
+            <FaShoppingBasket />
+            <span className="absolute -top-1 -right-1 bg-yellow text-espresso text-[10px] font-extrabold min-w-[18px] h-[18px] flex items-center justify-center rounded-full px-1 ring-2 ring-white">
+              {totalQuantity}
+            </span>
           </Link>
           <button
             type="button"
             aria-label="Open menu"
-            className="text-2xl text-espresso bg-white border border-black/10 p-2 rounded-full hover:bg-yellow/20 transition"
+            className="btn-icon w-10 h-10 text-2xl"
             onClick={() => setNavOpen(true)}
           >
             <IoMdMenu />
