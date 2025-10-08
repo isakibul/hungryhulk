@@ -59,26 +59,26 @@ const Navbar = (): React.JSX.Element => {
     <header
       className={`sticky top-0 z-40 transition-colors duration-300 ${
         scrolling
-          ? "bg-white/90 backdrop-blur-lg shadow-soft border-b border-black/5"
-          : "bg-cream/90 backdrop-blur-sm"
+          ? "bg-white/85 backdrop-blur-xl shadow-[0_8px_30px_-12px_rgba(28,25,23,0.12)] border-b border-black/[0.06]"
+          : "bg-cream/85 backdrop-blur-md border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-3.5">
         <Link href="/" className="flex items-center" aria-label="HungryHulk Home">
           <BrandLogo variant="dark" />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1 bg-white/80 border border-black/5 rounded-full px-2 py-1.5 shadow-sm">
+        <nav className="hidden lg:flex items-center gap-1 bg-white/90 ring-1 ring-inset ring-black/[0.07] rounded-full p-1.5 shadow-[0_4px_16px_-6px_rgba(28,25,23,0.08)]">
           {navContent.map((item, idx) => {
             const isActive = pathname === item.path;
             return (
               <Link
                 key={idx}
                 href={item.path}
-                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors duration-200 ${
+                className={`px-4 py-2 rounded-full text-[13px] font-semibold tracking-wide transition-colors duration-200 ${
                   isActive
                     ? "bg-espresso text-white shadow-sm"
-                    : "text-gray hover:text-espresso hover:bg-cream"
+                    : "text-espresso/70 hover:text-espresso hover:bg-cream"
                 }`}
               >
                 {item.title}
@@ -88,10 +88,10 @@ const Navbar = (): React.JSX.Element => {
           {user && (
             <Link
               href="/orders"
-              className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors duration-200 ${
+              className={`px-4 py-2 rounded-full text-[13px] font-semibold tracking-wide transition-colors duration-200 ${
                 pathname === "/orders"
                   ? "bg-espresso text-white shadow-sm"
-                  : "text-gray hover:text-espresso hover:bg-cream"
+                  : "text-espresso/70 hover:text-espresso hover:bg-cream"
               }`}
             >
               Orders
@@ -100,7 +100,7 @@ const Navbar = (): React.JSX.Element => {
           {user?.role === "ADMIN" && (
             <Link
               href="/admin"
-              className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors duration-200 ${
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold tracking-wide transition-colors duration-200 ${
                 pathname?.startsWith("/admin")
                   ? "bg-amber text-white shadow-sm"
                   : "text-amber hover:bg-yellow/15"
