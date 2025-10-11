@@ -19,23 +19,13 @@ const Hero = (): React.JSX.Element => {
           Experience handcrafted culinary creations made with locally sourced produce, artisanal spices, and chef-curated recipes—delivered piping hot or enjoyed in our warm dining room.
         </p>
 
-        <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
-          <Link href="/menu">
-            <button
-              type="button"
-              className="inline-flex items-center gap-2.5 bg-espresso text-white font-semibold py-3.5 px-8 rounded-full shadow-elevated hover:bg-amber hover:-translate-y-0.5 transition-[background-color,transform] duration-200"
-            >
-              Explore Our Menu
-              <FaArrowRightLong />
-            </button>
+        <div className="flex flex-wrap gap-3.5 justify-center lg:justify-start">
+          <Link href="/menu" className="btn-primary group py-3.5 px-8">
+            Explore Our Menu
+            <FaArrowRightLong className="transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
-          <Link href="/contact">
-            <button
-              type="button"
-              className="py-3.5 px-8 rounded-full bg-white border border-black/10 text-espresso font-semibold shadow-soft hover:border-yellow hover:bg-yellow/10 transition-colors duration-200"
-            >
-              Book a Table
-            </button>
+          <Link href="/contact" className="btn-secondary py-3.5 px-8">
+            Book a Table
           </Link>
         </div>
 
