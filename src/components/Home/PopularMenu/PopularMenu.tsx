@@ -43,7 +43,7 @@ const PopularMenu = (): React.JSX.Element => {
           <button
             type="button"
             aria-label="Previous dishes"
-            className="w-11 h-11 flex items-center justify-center text-2xl text-espresso bg-white border border-black/10 rounded-full hover:bg-espresso hover:text-white transition shadow-sm"
+            className="btn-icon w-11 h-11 text-2xl"
             onClick={() => carouselRef.current?.previous(1)}
           >
             <IoIosArrowRoundBack />
@@ -51,7 +51,7 @@ const PopularMenu = (): React.JSX.Element => {
           <button
             type="button"
             aria-label="Next dishes"
-            className="w-11 h-11 flex items-center justify-center text-2xl text-espresso bg-white border border-black/10 rounded-full hover:bg-espresso hover:text-white transition shadow-sm"
+            className="btn-icon w-11 h-11 text-2xl"
             onClick={() => carouselRef.current?.next(1)}
           >
             <IoIosArrowRoundForward />
