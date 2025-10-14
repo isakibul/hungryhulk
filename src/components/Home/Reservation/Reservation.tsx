@@ -26,13 +26,9 @@ const Reservation = (): React.JSX.Element => {
           <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-8">
             Skip the wait and enjoy curated seasonal menus, cozy ambiance, and attentive hospitality with instant table booking.
           </p>
-          <Link href="/contact">
-            <button
-              type="button"
-              className="inline-flex items-center gap-2.5 py-3.5 px-10 text-sm font-bold bg-yellow text-espresso rounded-full shadow-lg hover:bg-white transition duration-200"
-            >
-              Make a Reservation <FaArrowRightLong />
-            </button>
+          <Link href="/contact" className="btn-accent group py-3.5 px-10">
+            Make a Reservation
+            <FaArrowRightLong className="transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>
       </div>

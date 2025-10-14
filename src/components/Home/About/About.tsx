@@ -40,13 +40,8 @@ const About = (): React.JSX.Element => {
           </div>
 
           <div className="mt-9">
-            <Link href="/about">
-              <button
-                type="button"
-                className="py-3.5 px-10 text-sm font-bold bg-yellow text-espresso rounded-full shadow-lg hover:bg-white transition duration-200"
-              >
-                Discover Our Story
-              </button>
+            <Link href="/about" className="btn-accent py-3.5 px-10">
+              Discover Our Story
             </Link>
           </div>
         </div>
