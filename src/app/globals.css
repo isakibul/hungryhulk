@@ -21,19 +21,19 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-espresso text-white font-semibold text-sm px-7 py-3 shadow-[0_8px_20px_-6px_rgba(28,25,23,0.45)] ring-1 ring-inset ring-white/10 hover:bg-amber hover:shadow-[0_12px_24px_-6px_rgba(146,64,14,0.45)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-55 disabled:pointer-events-none transition-[background-color,box-shadow,transform] duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#2c2724] to-[#171412] text-white font-semibold text-sm tracking-[0.01em] px-6 py-3 border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_22px_-8px_rgba(28,25,23,0.55)] hover:from-[#b45309] hover:to-[#92400e] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_12px_24px_-6px_rgba(146,64,14,0.45)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-55 disabled:pointer-events-none transition-[background-color,box-shadow,transform] duration-200;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white text-espresso font-semibold text-sm px-7 py-3 shadow-soft ring-1 ring-inset ring-black/10 hover:bg-yellow/10 hover:ring-yellow/70 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-55 disabled:pointer-events-none transition-[background-color,box-shadow,transform] duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white text-espresso font-semibold text-sm tracking-[0.01em] px-6 py-3 border border-[#e5ddd0] shadow-[0_2px_8px_-2px_rgba(28,25,23,0.06)] hover:bg-[#fef7e6] hover:border-yellow/70 hover:text-amber hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-55 disabled:pointer-events-none transition-[background-color,border-color,color,box-shadow,transform] duration-200;
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-yellow text-espresso font-bold text-sm px-7 py-3 shadow-[0_8px_20px_-6px_rgba(245,158,11,0.5)] ring-1 ring-inset ring-white/30 hover:bg-white hover:text-espresso hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-55 disabled:pointer-events-none transition-[background-color,color,box-shadow,transform] duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#fbbf24] to-[#f59e0b] text-espresso font-bold text-sm tracking-[0.01em] px-6 py-3 border border-amber/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_10px_22px_-8px_rgba(245,158,11,0.55)] hover:from-[#fcd34d] hover:to-[#f59e0b] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-55 disabled:pointer-events-none transition-[box-shadow,transform] duration-200;
   }
 
   .btn-icon {
-    @apply inline-flex items-center justify-center rounded-full bg-white text-espresso shadow-sm ring-1 ring-inset ring-black/10 hover:bg-espresso hover:text-white hover:ring-espresso active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-45 disabled:pointer-events-none transition-[background-color,color,transform] duration-200;
+    @apply inline-flex items-center justify-center rounded-xl bg-white text-espresso border border-[#e5ddd0] shadow-[0_2px_8px_-2px_rgba(28,25,23,0.06)] hover:bg-espresso hover:text-yellow hover:border-espresso active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-45 disabled:pointer-events-none transition-[background-color,border-color,color,transform] duration-200;
   }
 }
 
