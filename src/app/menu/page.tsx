@@ -116,8 +116,8 @@ export default function MenuPage(): React.JSX.Element {
                 onClick={() => setSelectedCategory(tag.title)}
                 className={`py-2 px-5 rounded-full font-semibold text-sm transition-colors duration-200 ${
                   tag.title === selectedCategory
-                    ? "bg-espresso text-white shadow-soft"
-                    : "bg-white text-gray border border-black/10 hover:border-yellow hover:text-espresso"
+                    ? "bg-espresso text-white shadow-[0_6px_16px_-6px_rgba(28,25,23,0.45)]"
+                    : "bg-white text-espresso/75 ring-1 ring-inset ring-black/10 hover:ring-yellow hover:bg-yellow/10 hover:text-espresso"
                 }`}
               >
                 {tag.title}
@@ -165,7 +165,7 @@ export default function MenuPage(): React.JSX.Element {
                       </p>
                       <button
                         type="button"
-                        className="inline-flex items-center gap-2 rounded-full bg-yellow hover:bg-espresso hover:text-white font-semibold py-2 px-4 text-xs sm:text-sm text-espresso shadow-sm transition duration-200"
+                        className="inline-flex items-center gap-2 rounded-full bg-yellow text-espresso hover:bg-espresso hover:text-white font-bold py-2 px-4 text-xs sm:text-sm shadow-sm ring-1 ring-inset ring-black/5 active:scale-95 transition-[background-color,color,transform] duration-200"
                         onClick={() => handleAddToCart(menu)}
                       >
                         <FiShoppingBag /> {inCartQty > 0 ? "Add More" : "Add"}
