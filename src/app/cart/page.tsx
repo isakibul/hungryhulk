@@ -28,12 +28,20 @@ export default function CartPage(): React.JSX.Element {
   const { cart, totalQuantity, totalPrice } = useSelector(
     (state: RootState) => state.allCart
   );
+  const authUser = useSelector((state: RootState) => state.auth.user);
   const dispatch = useDispatch<AppDispatch>();
   const [customerName, setCustomerName] = useState<string>("");
   const [customerEmail, setCustomerEmail] = useState<string>("");
   const [deliveryAddress, setDeliveryAddress] = useState<string>("");
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [confirmedOrder, setConfirmedOrder] = useState<PlacedOrder | null>(null);
+
+  useEffect(() => {
+    if (authUser) {
+      setCustomerName((prev) => prev || authUser.name);
+      setCustomerEmail((prev) => prev || authUser.email);
+    }
+  }, [authUser]);
 
   useEffect(() => {
     dispatch(getCartTotal());
