@@ -42,13 +42,9 @@ export default function BlogsPage(): React.JSX.Element {
                 <p className="text-sm text-gray leading-relaxed mb-6">
                   {featured.subDescription}
                 </p>
-                <Link href={`/blogs/${featured._id}`}>
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-2 py-3 px-6 rounded-full bg-espresso text-white font-semibold text-sm hover:bg-amber transition"
-                  >
-                    Read Full Article <FaArrowRightLong />
-                  </button>
+                <Link href={`/blogs/${featured._id}`} className="btn-primary group w-fit">
+                  Read Full Article
+                  <FaArrowRightLong className="transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </div>
             </article>

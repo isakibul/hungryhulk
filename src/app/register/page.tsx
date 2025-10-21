@@ -127,7 +127,7 @@ export default function RegisterPage(): React.JSX.Element {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3.5 px-6 rounded-full bg-espresso text-white font-semibold text-sm shadow-md hover:bg-amber disabled:opacity-60 transition mt-2"
+            className="btn-primary w-full py-3.5 mt-2"
           >
             {submitting ? "Creating Account..." : "Sign Up"}
           </button>

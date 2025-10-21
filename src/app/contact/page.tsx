@@ -215,7 +215,7 @@ export default function ContactPage(): React.JSX.Element {
               <button
                 type="submit"
                 disabled={submitting}
-                className="py-3.5 px-9 bg-espresso text-white font-semibold text-sm rounded-full shadow-md hover:bg-amber disabled:opacity-60 transition"
+                className="btn-primary py-3.5 px-9"
               >
                 {submitting ? "Sending..." : "Send Message"}
               </button>
@@ -344,7 +344,7 @@ export default function ContactPage(): React.JSX.Element {
               <button
                 type="submit"
                 disabled={submitting}
-                className="py-3.5 px-9 bg-espresso text-white font-semibold text-sm rounded-full shadow-md hover:bg-amber disabled:opacity-60 transition"
+                className="btn-primary py-3.5 px-9"
               >
                 {submitting ? "Booking Table..." : "Confirm Reservation"}
               </button>

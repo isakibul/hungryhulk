@@ -258,7 +258,7 @@ export default function CartPage(): React.JSX.Element {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-espresso text-white py-3.5 px-6 rounded-full font-semibold text-sm mt-2 shadow-md hover:bg-amber disabled:opacity-60 transition"
+                className="btn-primary w-full py-3.5 mt-2"
               >
                 {submitting ? "Placing Order..." : "Place Order"}
               </button>
