@@ -57,53 +57,59 @@ const Navbar = (): React.JSX.Element => {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-300 ${
+      className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
         scrolling
-          ? "bg-white/85 backdrop-blur-xl shadow-[0_8px_30px_-12px_rgba(28,25,23,0.12)] border-b border-black/[0.06]"
-          : "bg-cream/85 backdrop-blur-md border-b border-transparent"
+          ? "bg-white/90 backdrop-blur-xl border-[#e8e0d4] shadow-[0_8px_28px_-14px_rgba(28,25,23,0.14)]"
+          : "bg-cream/85 backdrop-blur-md border-black/[0.05]"
       }`}
     >
-      <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-3.5">
+      <div className="max-w-7xl mx-auto flex justify-between items-center px-6 h-[74px]">
         <Link href="/" className="flex items-center" aria-label="HungryHulk Home">
           <BrandLogo variant="dark" />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1 bg-white/90 ring-1 ring-inset ring-black/[0.07] rounded-full p-1.5 shadow-[0_4px_16px_-6px_rgba(28,25,23,0.08)]">
+        <nav className="hidden lg:flex items-center gap-7 h-full">
           {navContent.map((item, idx) => {
             const isActive = pathname === item.path;
             return (
               <Link
                 key={idx}
                 href={item.path}
-                className={`px-4 py-2 rounded-full text-[13px] font-semibold tracking-wide transition-colors duration-200 ${
+                className={`relative h-full inline-flex items-center text-[14px] font-semibold tracking-wide transition-colors duration-200 ${
                   isActive
-                    ? "bg-espresso text-white shadow-sm"
-                    : "text-espresso/70 hover:text-espresso hover:bg-cream"
+                    ? "text-espresso"
+                    : "text-espresso/60 hover:text-espresso"
                 }`}
               >
                 {item.title}
+                {isActive && (
+                  <span className="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-gradient-to-r from-yellow to-amber" />
+                )}
               </Link>
             );
           })}
           {user && (
             <Link
               href="/orders"
-              className={`px-4 py-2 rounded-full text-[13px] font-semibold tracking-wide transition-colors duration-200 ${
+              className={`relative h-full inline-flex items-center text-[14px] font-semibold tracking-wide transition-colors duration-200 ${
                 pathname === "/orders"
-                  ? "bg-espresso text-white shadow-sm"
-                  : "text-espresso/70 hover:text-espresso hover:bg-cream"
+                  ? "text-espresso"
+                  : "text-espresso/60 hover:text-espresso"
               }`}
             >
               Orders
+              {pathname === "/orders" && (
+                <span className="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-gradient-to-r from-yellow to-amber" />
+              )}
             </Link>
           )}
           {user?.role === "ADMIN" && (
             <Link
               href="/admin"
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold tracking-wide transition-colors duration-200 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-bold transition-colors duration-200 ${
                 pathname?.startsWith("/admin")
                   ? "bg-amber text-white shadow-sm"
-                  : "text-amber hover:bg-yellow/15"
+                  : "bg-yellow/15 text-amber hover:bg-yellow/25"
               }`}
             >
               <FiShield className="text-sm" /> Admin
@@ -111,14 +117,14 @@ const Navbar = (): React.JSX.Element => {
           )}
         </nav>
 
-        <div className="hidden md:flex items-center gap-2.5">
+        <div className="hidden md:flex items-center gap-3">
           <Link
             href="/cart"
             aria-label="View shopping cart"
-            className="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-white ring-1 ring-inset ring-black/10 text-espresso hover:ring-yellow hover:bg-yellow/15 active:scale-95 transition-[background-color,transform] duration-200 shadow-sm"
+            className="inline-flex items-center gap-2.5 h-10 px-3.5 rounded-xl bg-white border border-[#e5ddd0] text-espresso hover:border-yellow hover:bg-[#fef7e6] active:scale-[0.98] transition-[background-color,border-color,transform] duration-200 shadow-[0_2px_8px_-2px_rgba(28,25,23,0.06)]"
           >
-            <FaShoppingBasket className="text-lg" />
-            <span className="absolute -top-1 -right-1 bg-yellow text-espresso text-[11px] font-extrabold min-w-[20px] h-[20px] flex items-center justify-center rounded-full px-1 shadow ring-2 ring-white">
+            <FaShoppingBasket className="text-base text-amber" />
+            <span className="text-xs font-bold tabular-nums bg-espresso text-yellow px-2 py-0.5 rounded-md">
               {totalQuantity}
             </span>
           </Link>
@@ -127,7 +133,7 @@ const Navbar = (): React.JSX.Element => {
             <div className="flex items-center gap-2">
               <Link
                 href={user.role === "ADMIN" ? "/admin" : "/orders"}
-                className="inline-flex items-center gap-2 py-2.5 px-4 rounded-full bg-white ring-1 ring-inset ring-black/10 text-xs font-semibold text-espresso hover:ring-yellow hover:bg-yellow/10 transition-colors duration-200 shadow-sm"
+                className="inline-flex items-center gap-2 h-10 px-3.5 rounded-xl bg-white border border-[#e5ddd0] text-xs font-semibold text-espresso hover:border-yellow hover:bg-[#fef7e6] transition-colors duration-200 shadow-[0_2px_8px_-2px_rgba(28,25,23,0.06)]"
               >
                 <FiUser className="text-amber" />
                 <span className="max-w-[110px] truncate">{user.name}</span>
@@ -143,7 +149,7 @@ const Navbar = (): React.JSX.Element => {
               </button>
             </div>
           ) : (
-            <Link href="/login" className="btn-primary py-2.5 px-6">
+            <Link href="/login" className="btn-primary h-10 py-0 px-5">
               Sign In
             </Link>
           )}
@@ -153,10 +159,10 @@ const Navbar = (): React.JSX.Element => {
           <Link
             href="/cart"
             aria-label="View shopping cart"
-            className="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-white ring-1 ring-inset ring-black/10 text-espresso active:scale-95 transition-transform"
+            className="inline-flex items-center gap-1.5 h-10 px-3 rounded-xl bg-white border border-[#e5ddd0] text-espresso active:scale-95 transition-transform"
           >
-            <FaShoppingBasket />
-            <span className="absolute -top-1 -right-1 bg-yellow text-espresso text-[10px] font-extrabold min-w-[18px] h-[18px] flex items-center justify-center rounded-full px-1 ring-2 ring-white">
+            <FaShoppingBasket className="text-amber" />
+            <span className="text-[11px] font-bold bg-espresso text-yellow px-1.5 py-0.5 rounded-md">
               {totalQuantity}
             </span>
           </Link>
@@ -178,7 +184,7 @@ const Navbar = (): React.JSX.Element => {
             <button
               type="button"
               aria-label="Close menu"
-              className="text-3xl p-2 rounded-full bg-white/10 hover:bg-white/20 transition"
+              className="text-3xl p-2 rounded-xl bg-white/10 hover:bg-white/20 transition"
               onClick={() => setNavOpen(false)}
             >
               <IoClose />
@@ -192,7 +198,9 @@ const Navbar = (): React.JSX.Element => {
                   href={item.path}
                   onClick={() => setNavOpen(false)}
                   className={`font-display text-3xl font-bold transition ${
-                    pathname === item.path ? "text-yellow" : "text-white/80 hover:text-white"
+                    pathname === item.path
+                      ? "text-yellow"
+                      : "text-white/80 hover:text-white"
                   }`}
                 >
                   {item.title}
@@ -227,18 +235,17 @@ const Navbar = (): React.JSX.Element => {
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full py-3.5 bg-white/15 text-white font-bold rounded-full hover:bg-white/25 transition"
+              className="w-full py-3.5 bg-white/15 text-white font-bold rounded-xl hover:bg-white/25 transition"
             >
               Sign Out ({user.name})
             </button>
           ) : (
-            <Link href="/login" onClick={() => setNavOpen(false)} className="w-full">
-              <button
-                type="button"
-                className="w-full py-3.5 bg-yellow text-espresso font-bold rounded-full shadow-lg"
-              >
-                Sign In
-              </button>
+            <Link
+              href="/login"
+              onClick={() => setNavOpen(false)}
+              className="btn-accent w-full py-3.5"
+            >
+              Sign In
             </Link>
           )}
         </div>

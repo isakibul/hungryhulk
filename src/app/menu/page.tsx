@@ -108,21 +108,23 @@ export default function MenuPage(): React.JSX.Element {
             </div>
           </div>
 
-          <div className="mb-10 flex flex-wrap items-center justify-center gap-2.5">
-            {Tags.map((tag, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setSelectedCategory(tag.title)}
-                className={`py-2 px-5 rounded-full font-semibold text-sm transition-colors duration-200 ${
-                  tag.title === selectedCategory
-                    ? "bg-espresso text-white shadow-[0_6px_16px_-6px_rgba(28,25,23,0.45)]"
-                    : "bg-white text-espresso/75 ring-1 ring-inset ring-black/10 hover:ring-yellow hover:bg-yellow/10 hover:text-espresso"
-                }`}
-              >
-                {tag.title}
-              </button>
-            ))}
+          <div className="mb-10 flex justify-center">
+            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 bg-white p-1.5 rounded-2xl border border-[#e8e0d4] shadow-soft">
+              {Tags.map((tag, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSelectedCategory(tag.title)}
+                  className={`py-2 px-5 rounded-xl font-semibold text-sm transition-colors duration-200 ${
+                    tag.title === selectedCategory
+                      ? "bg-gradient-to-b from-[#2c2724] to-[#171412] text-white shadow-sm"
+                      : "text-espresso/70 hover:text-espresso hover:bg-cream"
+                  }`}
+                >
+                  {tag.title}
+                </button>
+              ))}
+            </div>
           </div>
 
           {filteredMenuItems.length > 0 ? (
@@ -165,7 +167,7 @@ export default function MenuPage(): React.JSX.Element {
                       </p>
                       <button
                         type="button"
-                        className="inline-flex items-center gap-2 rounded-full bg-yellow text-espresso hover:bg-espresso hover:text-white font-bold py-2 px-4 text-xs sm:text-sm shadow-sm ring-1 ring-inset ring-black/5 active:scale-95 transition-[background-color,color,transform] duration-200"
+                        className="btn-accent py-2 px-4 text-xs sm:text-sm"
                         onClick={() => handleAddToCart(menu)}
                       >
                         <FiShoppingBag /> {inCartQty > 0 ? "Add More" : "Add"}
