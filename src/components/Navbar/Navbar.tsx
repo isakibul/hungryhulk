@@ -9,8 +9,7 @@ import { AppDispatch, RootState } from "../../store/store";
 import { logout } from "../../store/authSlice";
 import navContent from "./NavbarContext";
 import BrandLogo from "../BrandLogo";
-import { FaShoppingBasket } from "react-icons/fa";
-import { FiLogOut, FiShield, FiUser } from "react-icons/fi";
+import { FiLogOut, FiShield, FiShoppingBag, FiUser } from "react-icons/fi";
 import { IoMdMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
 
@@ -121,12 +120,14 @@ const Navbar = (): React.JSX.Element => {
           <Link
             href="/cart"
             aria-label="View shopping cart"
-            className="inline-flex items-center gap-2.5 h-10 px-3.5 rounded-xl bg-white border border-[#e5ddd0] text-espresso hover:border-yellow hover:bg-[#fef7e6] active:scale-[0.98] transition-[background-color,border-color,transform] duration-200 shadow-[0_2px_8px_-2px_rgba(28,25,23,0.06)]"
+            className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white border border-[#e5ddd0] text-espresso hover:border-yellow hover:bg-[#fef7e6] hover:text-amber active:scale-95 transition-[background-color,border-color,color,transform] duration-200 shadow-[0_2px_8px_-2px_rgba(28,25,23,0.06)]"
           >
-            <FaShoppingBasket className="text-base text-amber" />
-            <span className="text-xs font-bold tabular-nums bg-espresso text-yellow px-2 py-0.5 rounded-md">
-              {totalQuantity}
-            </span>
+            <FiShoppingBag className="text-[18px] stroke-[2.2]" />
+            {totalQuantity > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full bg-amber text-white text-[10px] font-bold tabular-nums ring-2 ring-cream">
+                {totalQuantity}
+              </span>
+            )}
           </Link>
 
           {user ? (
@@ -159,12 +160,14 @@ const Navbar = (): React.JSX.Element => {
           <Link
             href="/cart"
             aria-label="View shopping cart"
-            className="inline-flex items-center gap-1.5 h-10 px-3 rounded-xl bg-white border border-[#e5ddd0] text-espresso active:scale-95 transition-transform"
+            className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white border border-[#e5ddd0] text-espresso active:scale-95 transition-transform"
           >
-            <FaShoppingBasket className="text-amber" />
-            <span className="text-[11px] font-bold bg-espresso text-yellow px-1.5 py-0.5 rounded-md">
-              {totalQuantity}
-            </span>
+            <FiShoppingBag className="text-[18px] stroke-[2.2]" />
+            {totalQuantity > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full bg-amber text-white text-[10px] font-bold tabular-nums ring-2 ring-cream">
+                {totalQuantity}
+              </span>
+            )}
           </Link>
           <button
             type="button"
