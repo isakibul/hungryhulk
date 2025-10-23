@@ -14,7 +14,8 @@ import {
 import { AppDispatch, RootState } from "../../store/store";
 import api from "../../lib/api";
 import { IoClose, IoCheckmarkCircleOutline } from "react-icons/io5";
-import { FaPlus, FaMinus, FaShoppingBasket } from "react-icons/fa";
+import { FaPlus, FaMinus } from "react-icons/fa";
+import { FiShoppingBag } from "react-icons/fi";
 import SectionHeading from "../../components/SectionHeading";
 
 interface PlacedOrder {
@@ -134,7 +135,7 @@ export default function CartPage(): React.JSX.Element {
       ) : cart.length === 0 ? (
         <div className="bg-white rounded-3xl shadow-soft border border-black/5 p-12 text-center max-w-lg mx-auto">
           <div className="w-16 h-16 rounded-2xl bg-yellow/20 text-amber flex items-center justify-center text-3xl mx-auto mb-5">
-            <FaShoppingBasket />
+            <FiShoppingBag />
           </div>
           <h3 className="font-display text-2xl font-bold text-espresso mb-2">
             Your basket is empty
@@ -142,13 +143,8 @@ export default function CartPage(): React.JSX.Element {
           <p className="text-sm text-gray mb-7">
             Explore our freshly prepared dishes and add your favorites to get started.
           </p>
-          <Link href="/menu">
-            <button
-              type="button"
-              className="py-3 px-8 rounded-full bg-espresso text-white font-semibold text-sm hover:bg-amber transition"
-            >
-              Browse Menu
-            </button>
+          <Link href="/menu" className="btn-primary px-8">
+            Browse Menu
           </Link>
         </div>
       ) : (
