@@ -148,22 +148,22 @@ export default function AdminDashboardPage(): React.JSX.Element {
         <button
           type="button"
           onClick={() => void fetchAllAdminData()}
-          className="inline-flex items-center gap-2 self-start sm:self-auto py-2.5 px-5 rounded-full bg-white border border-black/10 text-sm font-semibold text-espresso hover:border-yellow transition shadow-sm"
+          className="btn-secondary self-start sm:self-auto py-2.5 px-5"
         >
           <FiRefreshCw className={loading ? "animate-spin" : ""} /> Refresh Data
         </button>
       </div>
 
-      <div className="flex flex-wrap gap-2 mb-8 bg-white p-2 rounded-2xl shadow-soft border border-black/5">
+      <div className="flex flex-wrap gap-1.5 mb-8 bg-white/95 p-1.5 rounded-2xl shadow-soft ring-1 ring-inset ring-black/[0.06]">
         {TABS.map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id)}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
+            className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors duration-200 ${
               activeTab === tab.id
                 ? "bg-espresso text-white shadow-sm"
-                : "text-gray hover:text-espresso hover:bg-cream"
+                : "text-espresso/70 hover:text-espresso hover:bg-cream"
             }`}
           >
             {tab.label}
