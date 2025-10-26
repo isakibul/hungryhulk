@@ -19,7 +19,7 @@ const ScrollToTopButton = (): React.JSX.Element | null => {
       type="button"
       aria-label="Scroll to top"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-8 right-8 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-espresso text-yellow text-lg shadow-elevated border border-yellow/40 hover:bg-yellow hover:text-espresso hover:-translate-y-1 transition-all duration-200"
+      className="fixed bottom-8 right-8 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-espresso text-yellow text-lg shadow-elevated border border-yellow/40 hover:bg-yellow hover:text-espresso hover:-translate-y-1 transition-[background-color,color,transform] duration-200"
     >
       <FaArrowTurnUp />
     </button>

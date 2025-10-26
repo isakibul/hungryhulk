@@ -23,7 +23,7 @@ const Hero = (): React.JSX.Element => {
           <Link href="/menu">
             <button
               type="button"
-              className="inline-flex items-center gap-2.5 bg-espresso text-white font-semibold py-3.5 px-8 rounded-full shadow-elevated hover:bg-amber hover:-translate-y-0.5 transition-all duration-200"
+              className="inline-flex items-center gap-2.5 bg-espresso text-white font-semibold py-3.5 px-8 rounded-full shadow-elevated hover:bg-amber hover:-translate-y-0.5 transition-[background-color,transform] duration-200"
             >
               Explore Our Menu
               <FaArrowRightLong />
@@ -32,7 +32,7 @@ const Hero = (): React.JSX.Element => {
           <Link href="/contact">
             <button
               type="button"
-              className="py-3.5 px-8 rounded-full bg-white border border-black/10 text-espresso font-semibold shadow-soft hover:border-yellow hover:bg-yellow/10 transition-all duration-200"
+              className="py-3.5 px-8 rounded-full bg-white border border-black/10 text-espresso font-semibold shadow-soft hover:border-yellow hover:bg-yellow/10 transition-colors duration-200"
             >
               Book a Table
             </button>

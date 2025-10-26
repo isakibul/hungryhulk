@@ -114,7 +114,7 @@ export default function MenuPage(): React.JSX.Element {
                 key={idx}
                 type="button"
                 onClick={() => setSelectedCategory(tag.title)}
-                className={`py-2 px-5 rounded-full font-semibold text-sm transition-all duration-200 ${
+                className={`py-2 px-5 rounded-full font-semibold text-sm transition-colors duration-200 ${
                   tag.title === selectedCategory
                     ? "bg-espresso text-white shadow-soft"
                     : "bg-white text-gray border border-black/10 hover:border-yellow hover:text-espresso"
@@ -132,7 +132,7 @@ export default function MenuPage(): React.JSX.Element {
                 return (
                   <div
                     key={menu._id || index}
-                    className="group bg-white rounded-2xl overflow-hidden border border-black/5 flex flex-col justify-between p-4 shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300"
+                    className="group bg-white rounded-2xl overflow-hidden border border-black/5 flex flex-col justify-between p-4 shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-[transform,box-shadow] duration-300"
                   >
                     <div>
                       <div className="relative overflow-hidden rounded-xl mb-4">

@@ -58,7 +58,7 @@ export default function BlogsPage(): React.JSX.Element {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {rest.map((blog) => (
                 <article
-                  className="group bg-white rounded-2xl overflow-hidden shadow-soft border border-black/5 hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                  className="group bg-white rounded-2xl overflow-hidden shadow-soft border border-black/5 hover:shadow-elevated hover:-translate-y-1 transition-[transform,box-shadow] duration-300 flex flex-col justify-between"
                   key={blog._id}
                 >
                   <div>

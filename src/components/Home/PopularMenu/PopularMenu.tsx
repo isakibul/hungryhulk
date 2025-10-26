@@ -64,7 +64,7 @@ const PopularMenu = (): React.JSX.Element => {
           {popularMenu.map((menu, index) => (
             <div
               key={menu._id || index}
-              className="group bg-white rounded-2xl overflow-hidden border border-black/5 p-4 shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 h-full flex flex-col"
+              className="group bg-white rounded-2xl overflow-hidden border border-black/5 p-4 shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-[transform,box-shadow] duration-300 h-full flex flex-col"
             >
               <div className="relative overflow-hidden rounded-xl mb-4">
                 <img

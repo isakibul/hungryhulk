@@ -55,7 +55,7 @@ const Slider = (): React.JSX.Element => {
         <div className="relative z-10 flex items-center justify-center py-4">
           <img
             src={active.image}
-            className="w-64 sm:w-80 h-64 sm:h-80 object-contain drop-shadow-xl transition-all duration-500"
+            className="w-64 sm:w-80 h-64 sm:h-80 object-contain drop-shadow-xl transition-opacity duration-300"
             alt={active.label}
           />
         </div>
@@ -69,7 +69,7 @@ const Slider = (): React.JSX.Element => {
                 type="button"
                 aria-label={`Show dish ${idx + 1}`}
                 onClick={() => setCurrentItem(idx)}
-                className={`h-2 rounded-full transition-all duration-300 ${
+                className={`h-2 rounded-full transition-[width,background-color] duration-300 ${
                   idx === currentItem ? "w-7 bg-espresso" : "w-2 bg-gray/30 hover:bg-amber"
                 }`}
               />

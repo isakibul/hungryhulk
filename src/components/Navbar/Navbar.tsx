@@ -57,7 +57,7 @@ const Navbar = (): React.JSX.Element => {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-all duration-300 ${
+      className={`sticky top-0 z-40 transition-colors duration-300 ${
         scrolling
           ? "bg-white/90 backdrop-blur-lg shadow-soft border-b border-black/5"
           : "bg-cream/90 backdrop-blur-sm"
@@ -75,7 +75,7 @@ const Navbar = (): React.JSX.Element => {
               <Link
                 key={idx}
                 href={item.path}
-                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-200 ${
+                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors duration-200 ${
                   isActive
                     ? "bg-espresso text-white shadow-sm"
                     : "text-gray hover:text-espresso hover:bg-cream"
@@ -88,7 +88,7 @@ const Navbar = (): React.JSX.Element => {
           {user && (
             <Link
               href="/orders"
-              className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-200 ${
+              className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors duration-200 ${
                 pathname === "/orders"
                   ? "bg-espresso text-white shadow-sm"
                   : "text-gray hover:text-espresso hover:bg-cream"
@@ -100,7 +100,7 @@ const Navbar = (): React.JSX.Element => {
           {user?.role === "ADMIN" && (
             <Link
               href="/admin"
-              className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold transition-all duration-200 ${
+              className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors duration-200 ${
                 pathname?.startsWith("/admin")
                   ? "bg-amber text-white shadow-sm"
                   : "text-amber hover:bg-yellow/15"
@@ -147,7 +147,7 @@ const Navbar = (): React.JSX.Element => {
             <Link href="/login">
               <button
                 type="button"
-                className="py-2.5 px-6 bg-espresso text-white text-sm font-semibold rounded-full shadow-sm hover:bg-amber hover:-translate-y-0.5 transition-all duration-200"
+                className="py-2.5 px-6 bg-espresso text-white text-sm font-semibold rounded-full shadow-sm hover:bg-amber hover:-translate-y-0.5 transition-[background-color,transform] duration-200"
               >
                 Sign In
               </button>
