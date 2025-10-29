@@ -27,7 +27,7 @@ const quickLinkRoutes: Record<string, string> = {
   Menu: "/menu",
   Reviews: "/",
   Blogs: "/blogs",
-  "Reserve Table": "/contact",
+  "Reserve Table": "/reserve",
   "Order Foods": "/menu",
 };
 

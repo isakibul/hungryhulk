@@ -24,7 +24,7 @@ const Hero = (): React.JSX.Element => {
             Explore Our Menu
             <FaArrowRightLong className="transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
-          <Link href="/contact" className="btn-secondary py-3.5 px-8">
+          <Link href="/reserve" className="btn-secondary py-3.5 px-8">
             Book a Table
           </Link>
         </div>
