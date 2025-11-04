@@ -28,13 +28,13 @@ const About = (): React.JSX.Element => {
             From hand-selected farm ingredients to bold spices and artisanal sauces, every dish leaving our kitchen is crafted to deliver warmth, freshness, and unforgettable flavor.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto mt-8">
-            <div className="flex items-center justify-center gap-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-3.5">
-              <IoFastFoodOutline className="text-2xl text-yellow" />
+          <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
+            <div className="inline-flex items-center justify-center gap-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-6 py-3.5 whitespace-nowrap">
+              <IoFastFoodOutline className="text-2xl text-yellow shrink-0" />
               <span className="font-semibold text-sm">Seamless Online Order</span>
             </div>
-            <div className="flex items-center justify-center gap-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-3.5">
-              <BsCashCoin className="text-2xl text-yellow" />
+            <div className="inline-flex items-center justify-center gap-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-6 py-3.5 whitespace-nowrap">
+              <BsCashCoin className="text-2xl text-yellow shrink-0" />
               <span className="font-semibold text-sm">Cash on Delivery</span>
             </div>
           </div>
