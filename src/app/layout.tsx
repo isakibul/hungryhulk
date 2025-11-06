@@ -1,14 +1,14 @@
 import React, { ReactNode } from "react";
 import type { Metadata } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Playfair_Display, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Providers from "../components/Providers";
 import Layout from "../Layout/Layout";
 
-const jakarta = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -31,7 +31,7 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps): React.JSX.Element {
   return (
-    <html lang="en" className={`${jakarta.variable} ${playfair.variable} scroll-smooth`}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${playfair.variable} scroll-smooth`}>
       <head>
         <style>{`html,body{background-color:#faf7f2;}body{opacity:0;}`}</style>
         <noscript>

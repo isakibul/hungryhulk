@@ -4,9 +4,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-jakarta)", "Plus Jakarta Sans", "sans-serif"],
+        sans: ["var(--font-space-grotesk)", "Space Grotesk", "sans-serif"],
         display: ["var(--font-playfair)", "Playfair Display", "serif"],
-        rubik: ["var(--font-jakarta)", "Plus Jakarta Sans", "sans-serif"],
+        rubik: ["var(--font-space-grotesk)", "Space Grotesk", "sans-serif"],
         righteous: ["var(--font-playfair)", "Playfair Display", "serif"],
       },
       colors: {
