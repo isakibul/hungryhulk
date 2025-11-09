@@ -29,7 +29,7 @@
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#fbbf24] to-[#f59e0b] text-espresso font-bold text-sm tracking-[0.01em] px-6 py-3 border border-amber/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_10px_22px_-8px_rgba(245,158,11,0.55)] hover:from-[#fcd34d] hover:to-[#f59e0b] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-55 disabled:pointer-events-none transition-[box-shadow,transform] duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#c2590a] to-[#9a3412] text-white font-semibold text-sm tracking-[0.01em] px-6 py-3 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-6px_rgba(154,52,18,0.55)] hover:from-[#d97706] hover:to-[#b45309] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_28px_-6px_rgba(180,83,9,0.55)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-55 disabled:pointer-events-none transition-[background-color,box-shadow,transform] duration-200;
   }
 
   .btn-icon {
