@@ -9,7 +9,8 @@ import { AppDispatch, RootState } from "../../store/store";
 import { logout } from "../../store/authSlice";
 import navContent from "./NavbarContext";
 import BrandLogo from "../BrandLogo";
-import { FiLogOut, FiShield, FiShoppingBag, FiUser } from "react-icons/fi";
+import ProfileDropdown from "./ProfileDropdown";
+import { FiShield, FiShoppingBag } from "react-icons/fi";
 import { IoMdMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
 
@@ -68,7 +69,7 @@ const Navbar = (): React.JSX.Element => {
           <BrandLogo variant="dark" />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7 h-full">
+        <nav className="hidden lg:flex items-center gap-8 h-full">
           {navContent.map((item, idx) => {
             const isActive = pathname === item.path;
             return (
@@ -88,33 +89,6 @@ const Navbar = (): React.JSX.Element => {
               </Link>
             );
           })}
-          {user && (
-            <Link
-              href="/orders"
-              className={`relative h-full inline-flex items-center text-[14px] font-semibold tracking-wide transition-colors duration-200 ${
-                pathname === "/orders"
-                  ? "text-espresso"
-                  : "text-espresso/60 hover:text-espresso"
-              }`}
-            >
-              Orders
-              {pathname === "/orders" && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-gradient-to-r from-yellow to-amber" />
-              )}
-            </Link>
-          )}
-          {user?.role === "ADMIN" && (
-            <Link
-              href="/admin"
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-bold transition-colors duration-200 ${
-                pathname?.startsWith("/admin")
-                  ? "bg-amber text-white shadow-sm"
-                  : "bg-yellow/15 text-amber hover:bg-yellow/25"
-              }`}
-            >
-              <FiShield className="text-sm" /> Admin
-            </Link>
-          )}
         </nav>
 
         <div className="hidden lg:flex items-center gap-3">
@@ -132,24 +106,7 @@ const Navbar = (): React.JSX.Element => {
           </Link>
 
           {user ? (
-            <div className="flex items-center gap-2">
-              <Link
-                href={user.role === "ADMIN" ? "/admin" : "/orders"}
-                className="inline-flex items-center gap-2 h-10 px-3.5 rounded-xl bg-white border border-[#e5ddd0] text-xs font-semibold text-espresso hover:border-yellow hover:bg-[#fef7e6] transition-colors duration-200 shadow-[0_2px_8px_-2px_rgba(28,25,23,0.06)]"
-              >
-                <FiUser className="text-amber" />
-                <span className="max-w-[110px] truncate">{user.name}</span>
-              </Link>
-              <button
-                type="button"
-                onClick={handleLogout}
-                aria-label="Sign out"
-                title="Sign out"
-                className="btn-icon w-10 h-10 text-base"
-              >
-                <FiLogOut />
-              </button>
-            </div>
+            <ProfileDropdown user={user} onLogout={handleLogout} />
           ) : (
             <Link href="/login" className="btn-primary h-10 py-0 px-5">
               Sign In
