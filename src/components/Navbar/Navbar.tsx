@@ -48,13 +48,14 @@ const Navbar = (): React.JSX.Element => {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 767) setNavOpen(false);
+      if (window.innerWidth >= 1024) setNavOpen(false);
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return (
+    <>
     <header
       className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
         scrolling
@@ -116,7 +117,7 @@ const Navbar = (): React.JSX.Element => {
           )}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <Link
             href="/cart"
             aria-label="View shopping cart"
@@ -156,7 +157,7 @@ const Navbar = (): React.JSX.Element => {
           )}
         </div>
 
-        <div className="flex items-center gap-2.5 md:hidden">
+        <div className="flex items-center gap-2.5 lg:hidden">
           <Link
             href="/cart"
             aria-label="View shopping cart"
@@ -179,66 +180,83 @@ const Navbar = (): React.JSX.Element => {
           </button>
         </div>
       </div>
+    </header>
 
-      {navOpen && (
-        <div className="fixed inset-0 bg-espresso/95 backdrop-blur-lg z-50 flex flex-col justify-between p-8 text-white">
-          <div className="flex justify-between items-center">
+    {navOpen && (
+      <div className="fixed inset-0 z-[60] h-dvh w-screen bg-[#1c1917] text-white flex flex-col justify-between p-6 sm:p-8 overflow-y-auto">
+        <div className="flex justify-between items-center pb-4 border-b border-white/10">
+          <Link href="/" onClick={() => setNavOpen(false)} aria-label="HungryHulk Home">
             <BrandLogo variant="light" size="sm" />
-            <button
-              type="button"
-              aria-label="Close menu"
-              className="text-3xl p-2 rounded-xl bg-white/10 hover:bg-white/20 transition"
-              onClick={() => setNavOpen(false)}
-            >
-              <IoClose />
-            </button>
-          </div>
+          </Link>
+          <button
+            type="button"
+            aria-label="Close menu"
+            className="w-10 h-10 inline-flex items-center justify-center text-2xl rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
+            onClick={() => setNavOpen(false)}
+          >
+            <IoClose />
+          </button>
+        </div>
 
-          <ul className="flex flex-col gap-5 text-center">
-            {navContent.map((item, idx) => (
+        <ul className="flex flex-col gap-2 my-6">
+          {navContent.map((item, idx) => {
+            const isActive = pathname === item.path;
+            return (
               <li key={idx}>
                 <Link
                   href={item.path}
                   onClick={() => setNavOpen(false)}
-                  className={`font-display text-3xl font-bold transition ${
-                    pathname === item.path
-                      ? "text-yellow"
-                      : "text-white/80 hover:text-white"
+                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-display text-2xl font-bold transition-colors ${
+                    isActive
+                      ? "bg-white/10 text-yellow"
+                      : "text-white/85 hover:bg-white/5 hover:text-white"
                   }`}
                 >
-                  {item.title}
+                  <span>{item.title}</span>
+                  {isActive && (
+                    <span className="w-2 h-2 rounded-full bg-yellow" />
+                  )}
                 </Link>
               </li>
-            ))}
-            {user && (
-              <li>
-                <Link
-                  href="/orders"
-                  onClick={() => setNavOpen(false)}
-                  className="font-display text-3xl font-bold text-white/80 hover:text-white transition"
-                >
-                  My Orders
-                </Link>
-              </li>
-            )}
-            {user?.role === "ADMIN" && (
-              <li>
-                <Link
-                  href="/admin"
-                  onClick={() => setNavOpen(false)}
-                  className="font-display text-3xl font-bold text-yellow hover:opacity-90 transition"
-                >
-                  Admin Dashboard
-                </Link>
-              </li>
-            )}
-          </ul>
+            );
+          })}
+          {user && (
+            <li>
+              <Link
+                href="/orders"
+                onClick={() => setNavOpen(false)}
+                className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-display text-2xl font-bold transition-colors ${
+                  pathname === "/orders"
+                    ? "bg-white/10 text-yellow"
+                    : "text-white/85 hover:bg-white/5 hover:text-white"
+                }`}
+              >
+                <span>My Orders</span>
+                {pathname === "/orders" && (
+                  <span className="w-2 h-2 rounded-full bg-yellow" />
+                )}
+              </Link>
+            </li>
+          )}
+          {user?.role === "ADMIN" && (
+            <li>
+              <Link
+                href="/admin"
+                onClick={() => setNavOpen(false)}
+                className="flex items-center gap-2.5 px-4 py-3.5 rounded-xl font-display text-2xl font-bold text-yellow bg-yellow/10 hover:bg-yellow/15 transition-colors"
+              >
+                <FiShield className="text-xl" /> Admin Dashboard
+              </Link>
+            </li>
+          )}
+        </ul>
 
+        <div className="pt-4 border-t border-white/10">
           {user ? (
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full py-3.5 bg-white/15 text-white font-bold rounded-xl hover:bg-white/25 transition"
+              className="w-full py-3.5 bg-white/10 text-white font-semibold text-sm rounded-xl hover:bg-white/20 transition-colors"
             >
               Sign Out ({user.name})
             </button>
@@ -252,8 +270,9 @@ const Navbar = (): React.JSX.Element => {
             </Link>
           )}
         </div>
-      )}
-    </header>
+      </div>
+    )}
+    </>
   );
 };
 
