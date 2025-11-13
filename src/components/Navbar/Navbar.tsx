@@ -10,7 +10,7 @@ import { logout } from "../../store/authSlice";
 import navContent from "./NavbarContext";
 import BrandLogo from "../BrandLogo";
 import ProfileDropdown from "./ProfileDropdown";
-import { FiShield, FiShoppingBag } from "react-icons/fi";
+import { FiLogOut, FiPackage, FiShield, FiShoppingBag } from "react-icons/fi";
 import { IoMdMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
 
@@ -178,31 +178,35 @@ const Navbar = (): React.JSX.Element => {
             );
           })}
           {user && (
-            <li>
+            <li className="pt-4 mt-2 border-t border-white/10">
+              <div className="px-4 py-3 rounded-xl bg-white/5 mb-2">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-sm font-bold text-white truncate">
+                    {user.name}
+                  </p>
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-yellow/20 text-yellow">
+                    {user.role}
+                  </span>
+                </div>
+                <p className="text-xs text-white/60 truncate mt-0.5">
+                  {user.email}
+                </p>
+              </div>
+              {user.role === "ADMIN" && (
+                <Link
+                  href="/admin"
+                  onClick={() => setNavOpen(false)}
+                  className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-base font-semibold text-yellow hover:bg-white/5 transition-colors"
+                >
+                  <FiShield className="text-lg" /> Admin Dashboard
+                </Link>
+              )}
               <Link
                 href="/orders"
                 onClick={() => setNavOpen(false)}
-                className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-display text-2xl font-bold transition-colors ${
-                  pathname === "/orders"
-                    ? "bg-white/10 text-yellow"
-                    : "text-white/85 hover:bg-white/5 hover:text-white"
-                }`}
+                className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-base font-semibold text-white/85 hover:bg-white/5 hover:text-white transition-colors"
               >
-                <span>My Orders</span>
-                {pathname === "/orders" && (
-                  <span className="w-2 h-2 rounded-full bg-yellow" />
-                )}
-              </Link>
-            </li>
-          )}
-          {user?.role === "ADMIN" && (
-            <li>
-              <Link
-                href="/admin"
-                onClick={() => setNavOpen(false)}
-                className="flex items-center gap-2.5 px-4 py-3.5 rounded-xl font-display text-2xl font-bold text-yellow bg-yellow/10 hover:bg-yellow/15 transition-colors"
-              >
-                <FiShield className="text-xl" /> Admin Dashboard
+                <FiPackage className="text-lg text-yellow" /> My Orders
               </Link>
             </li>
           )}
@@ -213,9 +217,9 @@ const Navbar = (): React.JSX.Element => {
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full py-3.5 bg-white/10 text-white font-semibold text-sm rounded-xl hover:bg-white/20 transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 bg-white/10 text-white font-semibold text-sm rounded-xl hover:bg-red-500/20 hover:text-red-200 transition-colors"
             >
-              Sign Out ({user.name})
+              <FiLogOut /> Sign Out
             </button>
           ) : (
             <Link
