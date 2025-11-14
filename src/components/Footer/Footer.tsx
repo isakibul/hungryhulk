@@ -83,7 +83,7 @@ const Footer = (): React.JSX.Element => {
                 type="submit"
                 disabled={subscribing}
                 aria-label="Subscribe"
-                className="bg-yellow text-espresso rounded-full p-2 text-xl hover:opacity-90 disabled:opacity-60 transition"
+                className="bg-gradient-to-b from-[#c2590a] to-[#9a3412] text-white rounded-full p-2 text-xl hover:from-[#d97706] hover:to-[#b45309] disabled:opacity-60 transition"
               >
                 <IoIosArrowRoundForward />
               </button>
@@ -96,7 +96,7 @@ const Footer = (): React.JSX.Element => {
                   target="_blank"
                   rel="noreferrer"
                   title={icon.title}
-                  className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-yellow hover:text-espresso transition duration-200"
+                  className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-[#b45309] hover:text-white transition duration-200"
                 >
                   {icon.icon}
                 </a>
