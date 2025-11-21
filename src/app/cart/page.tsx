@@ -176,7 +176,7 @@ export default function CartPage(): React.JSX.Element {
                     <button
                       type="button"
                       aria-label="Decrease quantity"
-                      className="w-7 h-7 flex items-center justify-center rounded-full bg-white text-espresso shadow-sm disabled:opacity-40 hover:bg-yellow transition"
+                      className="w-7 h-7 flex items-center justify-center rounded-lg bg-white text-espresso shadow-sm disabled:opacity-40 hover:bg-espresso hover:text-white transition-colors"
                       onClick={() => dispatch(decreaseItemQuantity(menu._id))}
                       disabled={menu.quantity <= 1}
                     >
@@ -188,7 +188,7 @@ export default function CartPage(): React.JSX.Element {
                     <button
                       type="button"
                       aria-label="Increase quantity"
-                      className="w-7 h-7 flex items-center justify-center rounded-full bg-white text-espresso shadow-sm hover:bg-yellow transition"
+                      className="w-7 h-7 flex items-center justify-center rounded-lg bg-white text-espresso shadow-sm hover:bg-espresso hover:text-white transition-colors"
                       onClick={() => dispatch(increaseItemQuantity(menu._id))}
                     >
                       <FaPlus className="text-[10px]" />
