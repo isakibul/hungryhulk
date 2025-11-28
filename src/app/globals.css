@@ -35,6 +35,21 @@
   .btn-icon {
     @apply inline-flex items-center justify-center rounded-xl bg-white text-espresso border border-[#e5ddd0] shadow-[0_2px_8px_-2px_rgba(28,25,23,0.06)] hover:bg-espresso hover:text-yellow hover:border-espresso active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 disabled:opacity-45 disabled:pointer-events-none transition-[background-color,border-color,color,transform] duration-200;
   }
+
+  .animate-dropdown {
+    animation: dropdownIn 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 ::-webkit-scrollbar {

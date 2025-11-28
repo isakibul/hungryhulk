@@ -3,7 +3,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FiChevronDown, FiLogOut, FiPackage, FiShield } from "react-icons/fi";
+import {
+  FiChevronDown,
+  FiChevronRight,
+  FiLogOut,
+  FiPackage,
+  FiShield,
+} from "react-icons/fi";
 import { AuthUser } from "../../store/authSlice";
 
 interface ProfileDropdownProps {
@@ -67,8 +73,9 @@ const ProfileDropdown = ({
             : "border-[#e5ddd0] hover:border-yellow hover:bg-[#fef7e6]"
         }`}
       >
-        <span className="w-7 h-7 rounded-lg bg-espresso text-yellow text-[11px] font-bold inline-flex items-center justify-center shrink-0">
+        <span className="relative w-7 h-7 rounded-lg bg-gradient-to-br from-[#2c2724] to-[#171412] text-yellow text-[11px] font-bold inline-flex items-center justify-center shrink-0 ring-1 ring-yellow/30">
           {getInitials(user.name)}
+          <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white" />
         </span>
         <span className="text-xs font-semibold text-espresso max-w-[96px] truncate">
           {firstName}
@@ -83,7 +90,7 @@ const ProfileDropdown = ({
       {open && (
         <div
           role="menu"
-          className="absolute right-0 mt-2.5 w-60 rounded-2xl bg-white border border-[#e8e0d4] shadow-[0_20px_44px_-12px_rgba(28,25,23,0.18)] p-2 z-50"
+          className="animate-dropdown absolute right-0 mt-2.5 w-64 rounded-2xl bg-white border border-[#e8e0d4] shadow-[0_24px_48px_-12px_rgba(28,25,23,0.2)] p-2 z-50"
         >
           <div className="px-3 py-2.5 mb-1 border-b border-black/5">
             <div className="flex items-center justify-between gap-2">
@@ -109,14 +116,17 @@ const ProfileDropdown = ({
                 href="/admin"
                 role="menuitem"
                 onClick={() => setOpen(false)}
-                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                className={`group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                   pathname?.startsWith("/admin")
                     ? "bg-amber/10 text-amber"
                     : "text-espresso hover:bg-cream"
                 }`}
               >
-                <FiShield className="text-base text-amber" />
-                Admin Dashboard
+                <span className="inline-flex items-center gap-2.5">
+                  <FiShield className="text-base text-amber" />
+                  Admin Dashboard
+                </span>
+                <FiChevronRight className="text-xs text-gray opacity-60 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             )}
 
@@ -124,14 +134,17 @@ const ProfileDropdown = ({
               href="/orders"
               role="menuitem"
               onClick={() => setOpen(false)}
-              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+              className={`group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                 pathname === "/orders"
                   ? "bg-amber/10 text-amber"
                   : "text-espresso hover:bg-cream"
               }`}
             >
-              <FiPackage className="text-base text-amber" />
-              My Orders
+              <span className="inline-flex items-center gap-2.5">
+                <FiPackage className="text-base text-amber" />
+                My Orders
+              </span>
+              <FiChevronRight className="text-xs text-gray opacity-60 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </div>
 
