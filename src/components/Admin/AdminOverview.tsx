@@ -1,6 +1,14 @@
 "use client";
 
 import React from "react";
+import {
+  FiBookOpen,
+  FiCalendar,
+  FiClock,
+  FiDollarSign,
+  FiMail,
+  FiUsers,
+} from "react-icons/fi";
 import { AdminStatsData } from "./types";
 
 interface AdminOverviewProps {
@@ -25,31 +33,37 @@ export default function AdminOverview({
       label: "Total Revenue",
       value: `$${counts.totalRevenue.toFixed(2)}`,
       sub: `${counts.totalOrders} total orders`,
+      icon: <FiDollarSign />,
     },
     {
       label: "Pending Orders",
       value: String(counts.pendingOrders),
       sub: "Awaiting kitchen action",
+      icon: <FiClock />,
     },
     {
       label: "Menu Dishes",
       value: String(counts.totalMenus),
       sub: "Active catalog items",
+      icon: <FiBookOpen />,
     },
     {
       label: "Reservations",
       value: String(counts.totalReservations),
       sub: "Table bookings",
+      icon: <FiCalendar />,
     },
     {
       label: "Registered Users",
       value: String(counts.totalUsers),
       sub: `${counts.totalSubscribers} newsletter subscribers`,
+      icon: <FiUsers />,
     },
     {
       label: "Inbox & Blogs",
       value: `${counts.totalMessages} / ${counts.totalBlogs}`,
       sub: "Messages / Journal posts",
+      icon: <FiMail />,
     },
   ];
 
@@ -59,15 +73,20 @@ export default function AdminOverview({
         {cards.map((card) => (
           <div
             key={card.label}
-            className="bg-white rounded-2xl p-6 shadow-soft border border-black/5"
+            className="bg-white rounded-2xl p-6 shadow-soft border border-[#e8e0d4]/80 hover:shadow-elevated transition-shadow duration-200 flex items-start justify-between gap-4"
           >
-            <p className="text-xs font-bold uppercase tracking-wider text-gray">
-              {card.label}
-            </p>
-            <p className="font-display text-3xl font-bold text-espresso mt-2">
-              {card.value}
-            </p>
-            <p className="text-xs text-gray mt-1">{card.sub}</p>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-gray">
+                {card.label}
+              </p>
+              <p className="font-display text-3xl font-bold text-espresso mt-2">
+                {card.value}
+              </p>
+              <p className="text-xs text-gray mt-1">{card.sub}</p>
+            </div>
+            <span className="w-11 h-11 rounded-xl bg-yellow/15 text-amber flex items-center justify-center text-xl shrink-0">
+              {card.icon}
+            </span>
           </div>
         ))}
       </div>
