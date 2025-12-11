@@ -5,9 +5,9 @@ export default {
     extend: {
       fontFamily: {
         sans: ["var(--font-space-grotesk)", "Space Grotesk", "sans-serif"],
-        display: ["var(--font-playfair)", "Playfair Display", "serif"],
+        display: ["var(--font-space-grotesk)", "Space Grotesk", "sans-serif"],
         rubik: ["var(--font-space-grotesk)", "Space Grotesk", "sans-serif"],
-        righteous: ["var(--font-playfair)", "Playfair Display", "serif"],
+        righteous: ["var(--font-space-grotesk)", "Space Grotesk", "sans-serif"],
       },
       colors: {
         yellow: "#f59e0b",
