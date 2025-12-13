@@ -10,7 +10,16 @@
   body {
     background-color: #faf7f2;
     color: #171717;
+    font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
     opacity: 1 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+    letter-spacing: -0.025em;
   }
 
   button,
