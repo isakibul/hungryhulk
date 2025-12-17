@@ -10,9 +10,30 @@ import { logout } from "../../store/authSlice";
 import navContent from "./NavbarContext";
 import BrandLogo from "../BrandLogo";
 import ProfileDropdown from "./ProfileDropdown";
-import { FiLogOut, FiPackage, FiShield, FiShoppingBag } from "react-icons/fi";
+import {
+  FiBookOpen,
+  FiCalendar,
+  FiChevronRight,
+  FiFileText,
+  FiHome,
+  FiInfo,
+  FiLogOut,
+  FiMail,
+  FiPackage,
+  FiShield,
+  FiShoppingBag,
+} from "react-icons/fi";
 import { IoMdMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
+
+const navIcons: Record<string, React.JSX.Element> = {
+  "/": <FiHome />,
+  "/menu": <FiBookOpen />,
+  "/reserve": <FiCalendar />,
+  "/about": <FiInfo />,
+  "/blogs": <FiFileText />,
+  "/contact": <FiMail />,
+};
 
 const Navbar = (): React.JSX.Element => {
   const [scrolling, setScrolling] = useState<boolean>(false);
@@ -143,97 +164,148 @@ const Navbar = (): React.JSX.Element => {
     </header>
 
     {navOpen && (
-      <div className="fixed inset-0 z-[60] h-dvh w-screen bg-[#1c1917] text-white flex flex-col justify-between p-6 sm:p-8 overflow-y-auto">
-        <div className="flex justify-between items-center pb-4 border-b border-white/10">
-          <Link href="/" onClick={() => setNavOpen(false)} aria-label="HungryHulk Home">
-            <BrandLogo variant="light" size="sm" />
-          </Link>
-          <button
-            type="button"
-            aria-label="Close menu"
-            className="w-10 h-10 inline-flex items-center justify-center text-2xl rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
-            onClick={() => setNavOpen(false)}
-          >
-            <IoClose />
-          </button>
-        </div>
+      <div className="fixed inset-0 z-[60] flex justify-end">
+        <div
+          className="fixed inset-0 bg-espresso/45 backdrop-blur-sm"
+          onClick={() => setNavOpen(false)}
+          aria-hidden="true"
+        />
 
-        <ul className="flex flex-col gap-2 my-6">
-          {navContent.map((item, idx) => {
-            const isActive = pathname === item.path;
-            return (
-              <li key={idx}>
-                <Link
-                  href={item.path}
-                  onClick={() => setNavOpen(false)}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-display text-2xl font-bold transition-colors ${
-                    isActive
-                      ? "bg-white/10 text-yellow"
-                      : "text-white/85 hover:bg-white/5 hover:text-white"
-                  }`}
-                >
-                  <span>{item.title}</span>
-                  {isActive && (
-                    <span className="w-2 h-2 rounded-full bg-yellow" />
-                  )}
-                </Link>
-              </li>
-            );
-          })}
-          {user && (
-            <li className="pt-4 mt-2 border-t border-white/10">
-              <div className="px-4 py-3 rounded-xl bg-white/5 mb-2">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-bold text-white truncate">
-                    {user.name}
-                  </p>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-yellow/20 text-yellow">
-                    {user.role}
-                  </span>
-                </div>
-                <p className="text-xs text-white/60 truncate mt-0.5">
-                  {user.email}
-                </p>
-              </div>
-              {user.role === "ADMIN" && (
-                <Link
-                  href="/admin"
-                  onClick={() => setNavOpen(false)}
-                  className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-base font-semibold text-yellow hover:bg-white/5 transition-colors"
-                >
-                  <FiShield className="text-lg" /> Admin Dashboard
-                </Link>
-              )}
+        <aside className="relative z-10 h-dvh w-[84%] max-w-[330px] bg-cream text-espresso shadow-2xl border-l border-[#e8e0d4] flex flex-col justify-between p-5 overflow-y-auto">
+          <div>
+            <div className="flex justify-between items-center pb-4 border-b border-black/[0.07]">
               <Link
-                href="/orders"
+                href="/"
                 onClick={() => setNavOpen(false)}
-                className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-base font-semibold text-white/85 hover:bg-white/5 hover:text-white transition-colors"
+                aria-label="HungryHulk Home"
               >
-                <FiPackage className="text-lg text-yellow" /> My Orders
+                <BrandLogo variant="dark" size="sm" />
               </Link>
-            </li>
-          )}
-        </ul>
+              <button
+                type="button"
+                aria-label="Close menu"
+                className="btn-icon w-9 h-9 text-xl"
+                onClick={() => setNavOpen(false)}
+              >
+                <IoClose />
+              </button>
+            </div>
 
-        <div className="pt-4 border-t border-white/10">
-          {user ? (
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 bg-white/10 text-white font-semibold text-sm rounded-xl hover:bg-red-500/20 hover:text-red-200 transition-colors"
-            >
-              <FiLogOut /> Sign Out
-            </button>
-          ) : (
-            <Link
-              href="/login"
-              onClick={() => setNavOpen(false)}
-              className="btn-accent w-full py-3.5"
-            >
-              Sign In
-            </Link>
-          )}
-        </div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray px-3 mt-5 mb-2">
+              Navigation
+            </p>
+            <ul className="space-y-1">
+              {navContent.map((item, idx) => {
+                const isActive = pathname === item.path;
+                return (
+                  <li key={idx}>
+                    <Link
+                      href={item.path}
+                      onClick={() => setNavOpen(false)}
+                      className={`group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                        isActive
+                          ? "bg-white text-espresso shadow-sm ring-1 ring-inset ring-black/[0.06]"
+                          : "text-espresso/75 hover:bg-white/70 hover:text-espresso"
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-3">
+                        <span
+                          className={`text-base ${
+                            isActive ? "text-amber" : "text-gray group-hover:text-amber"
+                          }`}
+                        >
+                          {navIcons[item.path] || <FiHome />}
+                        </span>
+                        <span>{item.title}</span>
+                      </span>
+                      {isActive ? (
+                        <span className="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#d97706] to-[#9a3412]" />
+                      ) : (
+                        <FiChevronRight className="text-xs text-gray/60" />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {user && (
+              <div className="mt-5 pt-4 border-t border-black/[0.07]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray px-3 mb-2">
+                  Account
+                </p>
+                <div className="bg-white rounded-2xl p-3 border border-[#e8e0d4] mb-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-bold text-espresso truncate">
+                      {user.name}
+                    </p>
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-espresso text-yellow shrink-0">
+                      {user.role}
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray truncate mt-0.5">
+                    {user.email}
+                  </p>
+                </div>
+
+                <div className="space-y-1">
+                  {user.role === "ADMIN" && (
+                    <Link
+                      href="/admin"
+                      onClick={() => setNavOpen(false)}
+                      className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                        pathname?.startsWith("/admin")
+                          ? "bg-amber/10 text-amber"
+                          : "text-espresso hover:bg-white/70"
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-3">
+                        <FiShield className="text-base text-amber" />
+                        Admin Dashboard
+                      </span>
+                      <FiChevronRight className="text-xs text-gray/60" />
+                    </Link>
+                  )}
+                  <Link
+                    href="/orders"
+                    onClick={() => setNavOpen(false)}
+                    className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                      pathname === "/orders"
+                        ? "bg-amber/10 text-amber"
+                        : "text-espresso hover:bg-white/70"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-3">
+                      <FiPackage className="text-base text-amber" />
+                      My Orders
+                    </span>
+                    <FiChevronRight className="text-xs text-gray/60" />
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="pt-4 mt-5 border-t border-black/[0.07]">
+            {user ? (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white border border-red-200 text-red-600 font-semibold text-sm hover:bg-red-50 transition-colors"
+              >
+                <FiLogOut /> Sign Out
+              </button>
+            ) : (
+              <Link
+                href="/login"
+                onClick={() => setNavOpen(false)}
+                className="btn-primary w-full py-3"
+              >
+                Sign In
+              </Link>
+            )}
+          </div>
+        </aside>
       </div>
     )}
     </>
