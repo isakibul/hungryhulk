@@ -7,13 +7,15 @@ import { toast } from "react-toastify";
 import { FiRefreshCw, FiShield } from "react-icons/fi";
 import { RootState } from "../../store/store";
 import api from "../../lib/api";
-import { BlogItem, MenuItem } from "../../types";
+import { BlogItem, MenuItem, ReviewItem } from "../../types";
 import Spinner from "../../components/Spinner";
 import AdminOverview from "../../components/Admin/AdminOverview";
 import MenuManager from "../../components/Admin/MenuManager";
+import PopularMenuManager from "../../components/Admin/PopularMenuManager";
 import OrdersManager from "../../components/Admin/OrdersManager";
 import ReservationsManager from "../../components/Admin/ReservationsManager";
 import BlogsManager from "../../components/Admin/BlogsManager";
+import ReviewsManager from "../../components/Admin/ReviewsManager";
 import UsersInboxManager from "../../components/Admin/UsersInboxManager";
 import {
   AdminContactMessage,
@@ -27,17 +29,21 @@ import {
 type AdminTab =
   | "overview"
   | "menu"
+  | "popular"
   | "orders"
   | "reservations"
   | "blogs"
+  | "reviews"
   | "users";
 
 const TABS: { id: AdminTab; label: string }[] = [
   { id: "overview", label: "Overview" },
   { id: "menu", label: "Menu Catalog" },
+  { id: "popular", label: "Popular Dishes" },
   { id: "orders", label: "Orders" },
   { id: "reservations", label: "Reservations" },
   { id: "blogs", label: "Blogs" },
+  { id: "reviews", label: "Reviews" },
   { id: "users", label: "Users & Inbox" },
 ];
 
@@ -47,9 +53,11 @@ export default function AdminDashboardPage(): React.JSX.Element {
   const [loading, setLoading] = useState<boolean>(true);
   const [stats, setStats] = useState<AdminStatsData | null>(null);
   const [menus, setMenus] = useState<MenuItem[]>([]);
+  const [popularMenus, setPopularMenus] = useState<MenuItem[]>([]);
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [reservations, setReservations] = useState<AdminReservation[]>([]);
   const [blogs, setBlogs] = useState<BlogItem[]>([]);
+  const [reviews, setReviews] = useState<ReviewItem[]>([]);
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [messages, setMessages] = useState<AdminContactMessage[]>([]);
   const [subscribers, setSubscribers] = useState<AdminNewsletterSubscriber[]>([]);
@@ -60,18 +68,22 @@ export default function AdminDashboardPage(): React.JSX.Element {
       const [
         statsRes,
         menuRes,
+        popularRes,
         ordersRes,
         reservationsRes,
         blogsRes,
+        reviewsRes,
         usersRes,
         messagesRes,
         subscribersRes,
       ] = await Promise.all([
         api.get<{ data: AdminStatsData }>("/api/admin/stats"),
         api.get<{ data: MenuItem[] }>("/api/menu"),
+        api.get<{ data: MenuItem[] }>("/api/popularmenu"),
         api.get<{ data: AdminOrder[] }>("/api/orders"),
         api.get<{ data: AdminReservation[] }>("/api/reservations"),
         api.get<{ data: BlogItem[] }>("/api/blog"),
+        api.get<{ data: ReviewItem[] }>("/api/review"),
         api.get<{ data: AdminUser[] }>("/api/admin/users"),
         api.get<{ data: AdminContactMessage[] }>("/api/contact"),
         api.get<{ data: AdminNewsletterSubscriber[] }>("/api/newsletter"),
@@ -79,9 +91,11 @@ export default function AdminDashboardPage(): React.JSX.Element {
 
       setStats(statsRes.data.data ?? null);
       setMenus(menuRes.data.data ?? []);
+      setPopularMenus(popularRes.data.data ?? []);
       setOrders(ordersRes.data.data ?? []);
       setReservations(reservationsRes.data.data ?? []);
       setBlogs(blogsRes.data.data ?? []);
+      setReviews(reviewsRes.data.data ?? []);
       setUsers(usersRes.data.data ?? []);
       setMessages(messagesRes.data.data ?? []);
       setSubscribers(subscribersRes.data.data ?? []);
@@ -123,10 +137,7 @@ export default function AdminDashboardPage(): React.JSX.Element {
             Please sign in with an administrator account to access the HungryHulk
             management dashboard.
           </p>
-          <Link
-            href="/login"
-            className="inline-block py-3 px-8 rounded-full bg-espresso text-white font-semibold text-sm hover:bg-amber transition"
-          >
+          <Link href="/login" className="btn-primary px-8">
             Go to Sign In
           </Link>
         </div>
@@ -175,6 +186,12 @@ export default function AdminDashboardPage(): React.JSX.Element {
       {activeTab === "menu" && (
         <MenuManager menus={menus} onRefresh={fetchAllAdminData} />
       )}
+      {activeTab === "popular" && (
+        <PopularMenuManager
+          items={popularMenus}
+          onRefresh={fetchAllAdminData}
+        />
+      )}
       {activeTab === "orders" && (
         <OrdersManager orders={orders} onRefresh={fetchAllAdminData} />
       )}
@@ -186,6 +203,9 @@ export default function AdminDashboardPage(): React.JSX.Element {
       )}
       {activeTab === "blogs" && (
         <BlogsManager blogs={blogs} onRefresh={fetchAllAdminData} />
+      )}
+      {activeTab === "reviews" && (
+        <ReviewsManager reviews={reviews} onRefresh={fetchAllAdminData} />
       )}
       {activeTab === "users" && (
         <UsersInboxManager
