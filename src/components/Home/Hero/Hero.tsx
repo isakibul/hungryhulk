@@ -29,19 +29,25 @@ const Hero = (): React.JSX.Element => {
           </Link>
         </div>
 
-        <div className="mt-10 pt-8 border-t border-black/10 flex items-center justify-center lg:justify-start gap-8 text-left">
+        <div className="mt-10 pt-8 border-t border-black/10 flex items-start justify-center lg:justify-start gap-5 sm:gap-8 text-left">
           <div>
-            <p className="font-display text-2xl font-bold text-espresso">30 min</p>
+            <p className="font-display text-xl sm:text-2xl font-bold text-espresso whitespace-nowrap">
+              30 min
+            </p>
             <p className="text-xs text-gray">Average Delivery</p>
           </div>
-          <div className="h-8 w-px bg-black/10" />
+          <div className="h-8 w-px bg-black/10 shrink-0 mt-1" />
           <div>
-            <p className="font-display text-2xl font-bold text-espresso">100%</p>
+            <p className="font-display text-xl sm:text-2xl font-bold text-espresso whitespace-nowrap">
+              100%
+            </p>
             <p className="text-xs text-gray">Fresh Ingredients</p>
           </div>
-          <div className="h-8 w-px bg-black/10" />
+          <div className="h-8 w-px bg-black/10 shrink-0 mt-1" />
           <div>
-            <p className="font-display text-2xl font-bold text-espresso">50+</p>
+            <p className="font-display text-xl sm:text-2xl font-bold text-espresso whitespace-nowrap">
+              50+
+            </p>
             <p className="text-xs text-gray">Signature Dishes</p>
           </div>
         </div>
