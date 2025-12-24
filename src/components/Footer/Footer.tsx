@@ -62,9 +62,9 @@ const Footer = (): React.JSX.Element => {
 
   return (
     <footer className="bg-espresso text-white/80 mt-20">
-      <div className="max-w-7xl mx-auto py-16 px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 pb-12 border-b border-white/10">
-          <div className="lg:col-span-2">
+      <div className="max-w-7xl mx-auto py-14 sm:py-16 px-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 sm:gap-10 pb-12 border-b border-white/10">
+          <div className="col-span-2 md:col-span-4 lg:col-span-2">
             <Link href="/" className="inline-block mb-5" aria-label="HungryHulk Home">
               <BrandLogo variant="light" />
             </Link>
