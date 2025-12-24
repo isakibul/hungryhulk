@@ -32,12 +32,12 @@ export default function AboutPage(): React.JSX.Element {
           subtitle="Located in the heart of the city, HungryHulk brings together vibrant global flavors, artisanal ingredients, and an unforgettable dining atmosphere."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white rounded-3xl p-8 md:p-12 shadow-soft border border-black/5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-3xl p-6 sm:p-8 md:p-12 shadow-soft border border-black/5">
           <div className="lg:col-span-6 overflow-hidden rounded-2xl">
             <img
               src="/assets/images/about-page/serve.jpg"
               alt="Serving freshly prepared dishes"
-              className="w-full h-80 object-cover"
+              className="w-full h-60 sm:h-80 object-cover"
             />
           </div>
           <div className="lg:col-span-6 space-y-4 text-sm md:text-base text-gray leading-relaxed">
@@ -70,7 +70,7 @@ export default function AboutPage(): React.JSX.Element {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white rounded-3xl p-8 md:p-12 shadow-soft border border-black/5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-3xl p-6 sm:p-8 md:p-12 shadow-soft border border-black/5">
           <div className="lg:col-span-6 space-y-4 text-sm md:text-base text-gray leading-relaxed order-2 lg:order-1">
             <h3 className="font-display text-2xl md:text-3xl font-bold text-espresso">
               Our Heritage &amp; Community
@@ -84,13 +84,8 @@ export default function AboutPage(): React.JSX.Element {
               <li>• SavorySculpture Gastronomique — Gourmet Grove Street</li>
             </ul>
             <div className="pt-4">
-              <Link href="/menu">
-                <button
-                  type="button"
-                  className="py-3 px-7 rounded-full bg-espresso text-white text-sm font-semibold hover:bg-amber transition"
-                >
-                  Explore Our Menu
-                </button>
+              <Link href="/menu" className="btn-primary px-7">
+                Explore Our Menu
               </Link>
             </div>
           </div>
@@ -98,7 +93,7 @@ export default function AboutPage(): React.JSX.Element {
             <img
               src="/assets/images/about-page/restaurant.jpg"
               alt="HungryHulk dining space"
-              className="w-full h-80 object-cover"
+              className="w-full h-60 sm:h-80 object-cover"
             />
           </div>
         </div>
