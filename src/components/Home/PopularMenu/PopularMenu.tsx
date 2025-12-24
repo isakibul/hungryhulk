@@ -33,10 +33,10 @@ const PopularMenu = (): React.JSX.Element => {
           </h2>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between sm:justify-end gap-3">
           <Link
             href="/menu"
-            className="text-sm font-semibold text-amber hover:underline mr-2"
+            className="text-sm font-semibold text-amber hover:underline mr-2 whitespace-nowrap"
           >
             View full menu
           </Link>
@@ -89,7 +89,7 @@ const PopularMenu = (): React.JSX.Element => {
           ))}
         </Carousel>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[0, 1, 2, 3].map((n) => (
             <div key={n} className="bg-white p-4 rounded-2xl shadow-soft border border-black/5">
               <Skeleton height="180px" borderRadius="0.75rem" />
