@@ -71,9 +71,12 @@ const Footer = (): React.JSX.Element => {
             <p className="text-sm text-white/60 leading-relaxed max-w-sm mb-6">
               Crafted dishes made from seasonal ingredients, delivered hot to your doorstep or served warm at our table.
             </p>
-            <form onSubmit={handleSubscribe} className="flex items-center max-w-sm bg-white/10 rounded-full p-1.5 border border-white/10 focus-within:border-yellow">
+            <form
+              onSubmit={handleSubscribe}
+              className="flex items-center gap-2 w-full max-w-sm bg-white/10 rounded-full p-1.5 border border-white/15 focus-within:border-yellow transition-colors"
+            >
               <input
-                className="bg-transparent px-4 py-1.5 text-sm text-white placeholder:text-white/40 focus:outline-none flex-1"
+                className="min-w-0 w-full flex-1 bg-transparent px-3.5 py-1.5 text-sm text-white placeholder:text-white/45 focus:outline-none"
                 type="email"
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
@@ -83,7 +86,7 @@ const Footer = (): React.JSX.Element => {
                 type="submit"
                 disabled={subscribing}
                 aria-label="Subscribe"
-                className="bg-gradient-to-b from-[#c2590a] to-[#9a3412] text-white rounded-full p-2 text-xl hover:from-[#d97706] hover:to-[#b45309] disabled:opacity-60 transition"
+                className="shrink-0 w-9 h-9 inline-flex items-center justify-center bg-gradient-to-b from-[#c2590a] to-[#9a3412] text-white rounded-full text-xl hover:from-[#d97706] hover:to-[#b45309] disabled:opacity-60 transition-colors"
               >
                 <IoIosArrowRoundForward />
               </button>
