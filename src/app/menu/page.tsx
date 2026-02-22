@@ -2,11 +2,12 @@
 
 import React, { useMemo, useState } from "react";
 import { MdStarRate } from "react-icons/md";
-import { FiSearch, FiShoppingBag } from "react-icons/fi";
+import { FiSearch, FiShoppingBag, FiX } from "react-icons/fi";
 import Tags from "../../assets/data/menu/menuTags";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../../store/cartSlice";
 import { AppDispatch, RootState } from "../../store/store";
+import { parsePrice } from "../../lib/format";
 import { MenuItem } from "../../types";
 import { toast } from "react-toastify";
 import useMenu from "../../hooks/useMenu";
@@ -14,9 +15,6 @@ import Spinner from "../../components/Spinner";
 import SectionHeading from "../../components/SectionHeading";
 
 type SortMode = "default" | "price-asc" | "price-desc" | "rating";
-
-const parsePrice = (price: string | number): number =>
-  parseFloat(String(price).replace("$", "")) || 0;
 
 export default function MenuPage(): React.JSX.Element {
   const menuItems = useMenu();
@@ -87,8 +85,19 @@ export default function MenuPage(): React.JSX.Element {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search dishes, flavors, ingredients..."
-                className="w-full pl-11 pr-4 py-2.5 rounded-xl bg-cream border border-black/5 text-sm focus:outline-none focus:border-yellow"
+                aria-label="Search menu dishes"
+                className="w-full pl-11 pr-10 py-2.5 rounded-xl bg-cream border border-black/5 text-sm focus:outline-none focus:border-yellow"
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray hover:text-espresso p-1"
+                >
+                  <FiX className="text-sm" />
+                </button>
+              )}
             </div>
 
             <div className="flex items-center gap-3 w-full md:w-auto justify-end">
@@ -141,6 +150,8 @@ export default function MenuPage(): React.JSX.Element {
                         <img
                           src={menu.imageUrl}
                           alt={menu.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-48 object-cover group-hover:scale-105 transition duration-500"
                         />
                         {inCartQty > 0 && (
