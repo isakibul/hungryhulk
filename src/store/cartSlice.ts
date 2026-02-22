@@ -1,5 +1,8 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { CartItem, MenuItem } from "../types";
+import { parsePrice } from "../lib/format";
+
+const MAX_ITEM_QUANTITY = 50;
 
 export interface CartState {
   cart: CartItem[];
@@ -51,7 +54,7 @@ const cartSlice = createSlice({
       const existingItem = state.cart.find((item) => item._id === _id);
 
       if (existingItem) {
-        existingItem.quantity += 1;
+        existingItem.quantity = Math.min(MAX_ITEM_QUANTITY, existingItem.quantity + 1);
       } else {
         state.cart.push({ ...action.payload, quantity: 1 });
       }
@@ -62,7 +65,7 @@ const cartSlice = createSlice({
     getCartTotal: (state) => {
       const { totalQuantity, totalPrice } = state.cart.reduce(
         (cartTotal, cartItem) => {
-          const numericPrice = parseFloat(String(cartItem.price).replace("$", ""));
+          const numericPrice = parsePrice(cartItem.price);
           const itemTotal = numericPrice * cartItem.quantity;
 
           cartTotal.totalPrice += itemTotal;
@@ -84,7 +87,7 @@ const cartSlice = createSlice({
     increaseItemQuantity: (state, action: PayloadAction<string>) => {
       state.cart = state.cart.map((item) =>
         item._id === action.payload
-          ? { ...item, quantity: item.quantity + 1 }
+          ? { ...item, quantity: Math.min(MAX_ITEM_QUANTITY, item.quantity + 1) }
           : item
       );
       saveCartToLocalStorage(state.cart);
@@ -92,7 +95,7 @@ const cartSlice = createSlice({
 
     decreaseItemQuantity: (state, action: PayloadAction<string>) => {
       state.cart = state.cart.map((item) =>
-        item._id === action.payload && item.quantity > 0
+        item._id === action.payload && item.quantity > 1
           ? { ...item, quantity: item.quantity - 1 }
           : item
       );
