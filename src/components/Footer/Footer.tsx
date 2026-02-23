@@ -97,7 +97,7 @@ const Footer = (): React.JSX.Element => {
                   key={icon.id}
                   href={icon.link}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   title={icon.title}
                   className="w-9 h-9 shrink-0 aspect-square inline-flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-[#b45309] hover:text-white transition-colors duration-200"
                 >

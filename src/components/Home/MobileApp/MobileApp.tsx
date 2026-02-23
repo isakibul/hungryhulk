@@ -19,7 +19,7 @@ const MobileApp = (): React.JSX.Element => {
             <a
               href="https://www.apple.com/app-store/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto flex items-center justify-center gap-3 bg-espresso text-white py-3.5 px-6 rounded-2xl shadow-[0_8px_20px_-6px_rgba(28,25,23,0.4)] ring-1 ring-inset ring-white/10 hover:bg-amber hover:-translate-y-0.5 active:scale-[0.98] transition-[background-color,transform] duration-200 whitespace-nowrap"
             >
               <FaApple className="text-3xl shrink-0" />
@@ -31,7 +31,7 @@ const MobileApp = (): React.JSX.Element => {
             <a
               href="https://play.google.com/store/apps/?hl=en&gl=US"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto flex items-center justify-center gap-3 bg-white text-espresso ring-1 ring-inset ring-black/10 py-3.5 px-6 rounded-2xl shadow-soft hover:ring-yellow hover:bg-yellow/10 hover:-translate-y-0.5 active:scale-[0.98] transition-[background-color,transform] duration-200 whitespace-nowrap"
             >
               <img src="/assets/images/mobile-app/google-playstore.png" alt="Google Play" className="w-7 h-7 shrink-0" />
