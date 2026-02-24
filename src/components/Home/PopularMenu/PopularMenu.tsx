@@ -70,6 +70,8 @@ const PopularMenu = (): React.JSX.Element => {
                 <img
                   src={menu.imageUrl}
                   alt={menu.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-48 object-cover group-hover:scale-105 transition duration-500"
                 />
                 <span className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-espresso text-xs font-bold px-2.5 py-1 rounded-full shadow flex items-center gap-1">

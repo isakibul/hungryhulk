@@ -48,6 +48,8 @@ const Reviews = (): React.JSX.Element => {
                     className="w-11 h-11 rounded-full object-cover ring-2 ring-yellow/40"
                     src={review.clientImageUrl}
                     alt={review.name}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div>
                     <p className="font-display text-base font-bold text-espresso">
