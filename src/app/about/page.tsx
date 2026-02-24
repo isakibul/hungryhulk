@@ -37,6 +37,8 @@ export default function AboutPage(): React.JSX.Element {
             <img
               src="/assets/images/about-page/serve.jpg"
               alt="Serving freshly prepared dishes"
+              loading="lazy"
+              decoding="async"
               className="w-full h-60 sm:h-80 object-cover"
             />
           </div>
@@ -93,6 +95,8 @@ export default function AboutPage(): React.JSX.Element {
             <img
               src="/assets/images/about-page/restaurant.jpg"
               alt="HungryHulk dining space"
+              loading="lazy"
+              decoding="async"
               className="w-full h-60 sm:h-80 object-cover"
             />
           </div>

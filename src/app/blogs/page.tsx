@@ -29,6 +29,8 @@ export default function BlogsPage(): React.JSX.Element {
                 <img
                   src={featured.blogImageUrl}
                   alt={featured.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-72 lg:h-full object-cover group-hover:scale-105 transition duration-500"
                 />
               </div>
@@ -62,6 +64,8 @@ export default function BlogsPage(): React.JSX.Element {
                       <img
                         src={blog.blogImageUrl}
                         alt={blog.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-52 object-cover group-hover:scale-105 transition duration-500"
                       />
                     </div>
