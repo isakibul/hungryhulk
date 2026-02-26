@@ -3,7 +3,8 @@
 import React, { FormEvent, useState } from "react";
 import { toast } from "react-toastify";
 import { FiEdit2, FiPlus, FiTrash2 } from "react-icons/fi";
-import api from "../../lib/api";
+import api, { extractApiError } from "../../lib/api";
+import { isSafeImageUrl } from "../../lib/format";
 import { MenuItem } from "../../types";
 
 interface MenuManagerProps {
@@ -37,6 +38,11 @@ export default function MenuManager({
       return;
     }
 
+    if (form.imageUrl.trim() && !isSafeImageUrl(form.imageUrl)) {
+      toast.error("Please enter a valid http(s) or relative image URL.");
+      return;
+    }
+
     setSaving(true);
     try {
       const payload = {
@@ -63,7 +69,7 @@ export default function MenuManager({
       await onRefresh();
     } catch (error) {
       console.error("Error saving menu item:", error);
-      toast.error("Failed to save dish.");
+      toast.error(extractApiError(error, "Failed to save dish."));
     } finally {
       setSaving(false);
     }
