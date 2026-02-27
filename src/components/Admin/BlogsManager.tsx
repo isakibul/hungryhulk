@@ -3,7 +3,8 @@
 import React, { FormEvent, useState } from "react";
 import { toast } from "react-toastify";
 import { FiEdit2, FiPlus, FiTrash2 } from "react-icons/fi";
-import api from "../../lib/api";
+import api, { extractApiError } from "../../lib/api";
+import { isSafeImageUrl } from "../../lib/format";
 import { BlogItem } from "../../types";
 
 interface BlogsManagerProps {
@@ -39,6 +40,11 @@ export default function BlogsManager({
       return;
     }
 
+    if (form.blogImageUrl.trim() && !isSafeImageUrl(form.blogImageUrl)) {
+      toast.error("Please enter a valid http(s) or relative cover image URL.");
+      return;
+    }
+
     setSaving(true);
     try {
       const image =
@@ -68,7 +74,7 @@ export default function BlogsManager({
       await onRefresh();
     } catch (error) {
       console.error("Error saving blog:", error);
-      toast.error("Could not save blog article.");
+      toast.error(extractApiError(error, "Could not save blog article."));
     } finally {
       setSaving(false);
     }
