@@ -38,7 +38,7 @@ const PopularMenu = (): React.JSX.Element => {
             href="/menu"
             className="text-sm font-semibold text-amber hover:underline mr-2 whitespace-nowrap"
           >
-            View full menu
+            View Full Menu
           </Link>
           <button
             type="button"
