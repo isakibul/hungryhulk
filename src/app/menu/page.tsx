@@ -2,7 +2,13 @@
 
 import React, { useMemo, useState } from "react";
 import { MdStarRate } from "react-icons/md";
-import { FiSearch, FiShoppingBag, FiX } from "react-icons/fi";
+import {
+  FiChevronDown,
+  FiSearch,
+  FiShoppingBag,
+  FiSliders,
+  FiX,
+} from "react-icons/fi";
 import Tags from "../../assets/data/menu/menuTags";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../../store/cartSlice";
@@ -77,43 +83,55 @@ export default function MenuPage(): React.JSX.Element {
 
       {menuItems.length !== 0 ? (
         <div>
-          <div className="flex flex-col md:flex-row gap-4 justify-between items-center bg-white rounded-2xl p-4 shadow-soft border border-black/5 mb-8">
-            <div className="relative w-full md:max-w-md">
-              <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray text-lg" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search dishes, flavors, ingredients..."
-                aria-label="Search menu dishes"
-                className="w-full pl-11 pr-10 py-2.5 rounded-xl bg-cream border border-black/5 text-sm focus:outline-none focus:border-yellow"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  aria-label="Clear search"
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray hover:text-espresso p-1"
-                >
-                  <FiX className="text-sm" />
-                </button>
-              )}
-            </div>
+          <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-soft border border-[#e8e0d4] mb-6 space-y-4">
+            <div className="flex flex-col md:flex-row gap-3.5 justify-between items-stretch md:items-center">
+              <div className="relative flex-1">
+                <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-amber text-base pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search dishes, flavors, ingredients..."
+                  aria-label="Search menu dishes"
+                  className="w-full h-11 pl-11 pr-10 rounded-xl bg-cream/80 border border-[#e8e0d4] text-sm text-espresso placeholder:text-gray/70 focus:outline-none focus:bg-white focus:border-yellow focus:ring-2 focus:ring-yellow/20 transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray hover:text-espresso p-1 rounded-lg hover:bg-black/5 transition-colors"
+                  >
+                    <FiX className="text-sm" />
+                  </button>
+                )}
+              </div>
 
-            <div className="flex items-center gap-3 w-full md:w-auto justify-end">
-              <span className="text-xs font-semibold text-gray uppercase tracking-wider">
-                Sort:
-              </span>
-              <select
-                value={sortMode}
-                onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="py-2.5 px-4 rounded-xl bg-cream border border-black/5 text-sm font-medium text-espresso focus:outline-none focus:border-yellow"
-              >
-                <option value="default">Featured</option>
-                <option value="rating">Top Rated</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-              </select>
+              <div className="flex items-center justify-between md:justify-end gap-3 shrink-0">
+                <span className="text-xs font-medium text-gray bg-cream/80 border border-[#e8e0d4] px-3 py-2 rounded-xl whitespace-nowrap">
+                  Showing{" "}
+                  <strong className="text-espresso">
+                    {filteredMenuItems.length}
+                  </strong>{" "}
+                  of {menuItems.length}
+                </span>
+
+                <div className="relative inline-flex items-center">
+                  <FiSliders className="absolute left-3.5 text-amber text-sm pointer-events-none" />
+                  <select
+                    aria-label="Sort menu dishes"
+                    value={sortMode}
+                    onChange={(e) => setSortMode(e.target.value as SortMode)}
+                    className="appearance-none h-11 pl-9 pr-9 rounded-xl bg-cream/80 border border-[#e8e0d4] text-sm font-semibold text-espresso hover:border-yellow/70 focus:outline-none focus:bg-white focus:border-yellow focus:ring-2 focus:ring-yellow/20 cursor-pointer transition-colors"
+                  >
+                    <option value="default">Sort: Featured</option>
+                    <option value="rating">Sort: Top Rated</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                  </select>
+                  <FiChevronDown className="absolute right-3 text-gray text-sm pointer-events-none" />
+                </div>
+              </div>
             </div>
           </div>
 
