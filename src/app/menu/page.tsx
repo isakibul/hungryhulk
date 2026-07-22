@@ -38,6 +38,15 @@ export default function MenuPage(): React.JSX.Element {
     return map;
   }, [cart]);
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: menuItems.length };
+    for (const item of menuItems) {
+      const cat = item.category || "Other";
+      counts[cat] = (counts[cat] || 0) + 1;
+    }
+    return counts;
+  }, [menuItems]);
+
   const filteredMenuItems = useMemo(() => {
     const filtered = menuItems.filter((item) => {
       const matchesCategory =
@@ -133,24 +142,35 @@ export default function MenuPage(): React.JSX.Element {
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className="mb-10 flex justify-center">
-            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 bg-white p-1.5 rounded-2xl border border-[#e8e0d4] shadow-soft">
-              {Tags.map((tag, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setSelectedCategory(tag.title)}
-                  className={`py-2 px-5 rounded-xl font-semibold text-sm transition-colors duration-200 ${
-                    tag.title === selectedCategory
-                      ? "bg-gradient-to-b from-[#2c2724] to-[#171412] text-white shadow-sm"
-                      : "text-espresso/70 hover:text-espresso hover:bg-cream"
-                  }`}
-                >
-                  {tag.title}
-                </button>
-              ))}
+            <div className="pt-3 border-t border-black/[0.06] flex items-center gap-2 overflow-x-auto pb-0.5">
+              {Tags.map((tag, idx) => {
+                const isActive = tag.title === selectedCategory;
+                const count = categoryCounts[tag.title] ?? 0;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSelectedCategory(tag.title)}
+                    className={`inline-flex items-center gap-2 py-2 px-4 rounded-xl font-semibold text-sm whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                      isActive
+                        ? "bg-gradient-to-b from-[#2c2724] to-[#171412] text-white shadow-sm"
+                        : "bg-cream/70 text-espresso/75 hover:text-espresso hover:bg-cream border border-transparent hover:border-[#e8e0d4]"
+                    }`}
+                  >
+                    <span>{tag.title}</span>
+                    <span
+                      className={`text-[11px] font-bold px-1.5 py-0.5 rounded-md tabular-nums ${
+                        isActive
+                          ? "bg-yellow/20 text-yellow"
+                          : "bg-white text-gray"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
