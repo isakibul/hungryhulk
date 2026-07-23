@@ -72,6 +72,17 @@ export default function MenuPage(): React.JSX.Element {
     return filtered;
   }, [menuItems, selectedCategory, searchQuery, sortMode]);
 
+  const hasActiveFilters =
+    selectedCategory !== "All" ||
+    searchQuery.trim().length > 0 ||
+    sortMode !== "default";
+
+  const resetFilters = () => {
+    setSelectedCategory("All");
+    setSearchQuery("");
+    setSortMode("default");
+  };
+
   const handleAddToCart = (dish: MenuItem) => {
     dispatch(addToCart(dish));
     toast.success(`${dish.title} added to your basket!`, {
@@ -171,6 +182,15 @@ export default function MenuPage(): React.JSX.Element {
                   </button>
                 );
               })}
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-amber hover:text-espresso px-3 py-2 rounded-xl hover:bg-cream whitespace-nowrap shrink-0 transition-colors"
+                >
+                  <FiX className="text-sm" /> Reset
+                </button>
+              )}
             </div>
           </div>
 
@@ -231,9 +251,18 @@ export default function MenuPage(): React.JSX.Element {
               <p className="font-display text-2xl font-bold text-espresso mb-2">
                 No matching dishes found
               </p>
-              <p className="text-sm text-gray">
+              <p className="text-sm text-gray mb-6">
                 Try clearing your search or choosing another category.
               </p>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="btn-primary px-6"
+                >
+                  Reset All Filters
+                </button>
+              )}
             </div>
           )}
         </div>
