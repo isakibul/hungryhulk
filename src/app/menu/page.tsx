@@ -9,6 +9,23 @@ import {
   FiSliders,
   FiX,
 } from "react-icons/fi";
+import {
+  IoCafeOutline,
+  IoFlameOutline,
+  IoGridOutline,
+  IoMoonOutline,
+  IoPizzaOutline,
+  IoSunnyOutline,
+} from "react-icons/io5";
+
+const categoryIcons: Record<string, React.JSX.Element> = {
+  All: <IoGridOutline />,
+  Turkish: <IoFlameOutline />,
+  Italian: <IoPizzaOutline />,
+  Breakfast: <IoCafeOutline />,
+  Lunch: <IoSunnyOutline />,
+  Dinner: <IoMoonOutline />,
+};
 import Tags from "../../assets/data/menu/menuTags";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../../store/cartSlice";
@@ -103,8 +120,8 @@ export default function MenuPage(): React.JSX.Element {
 
       {menuItems.length !== 0 ? (
         <div>
-          <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-soft border border-[#e8e0d4] mb-6 space-y-4">
-            <div className="flex flex-col md:flex-row gap-3.5 justify-between items-stretch md:items-center">
+          <div className="bg-white rounded-2xl px-4 sm:px-6 pt-4 sm:pt-5 pb-0 shadow-soft border border-[#e8e0d4] mb-8">
+            <div className="flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center pb-4">
               <div className="relative flex-1">
                 <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-amber text-base pointer-events-none" />
                 <input
@@ -113,7 +130,7 @@ export default function MenuPage(): React.JSX.Element {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search dishes, flavors, ingredients..."
                   aria-label="Search menu dishes"
-                  className="w-full h-11 pl-11 pr-10 rounded-xl bg-cream/80 border border-[#e8e0d4] text-sm text-espresso placeholder:text-gray/70 focus:outline-none focus:bg-white focus:border-yellow focus:ring-2 focus:ring-yellow/20 transition-colors"
+                  className="w-full h-11 pl-11 pr-10 rounded-xl bg-cream/75 border border-[#e8e0d4] text-sm text-espresso placeholder:text-gray/70 focus:outline-none focus:bg-white focus:border-yellow focus:ring-2 focus:ring-yellow/20 transition-colors"
                 />
                 {searchQuery && (
                   <button
@@ -127,22 +144,14 @@ export default function MenuPage(): React.JSX.Element {
                 )}
               </div>
 
-              <div className="flex items-center justify-between md:justify-end gap-3 shrink-0">
-                <span className="text-xs font-medium text-gray bg-cream/80 border border-[#e8e0d4] px-3 py-2 rounded-xl whitespace-nowrap">
-                  Showing{" "}
-                  <strong className="text-espresso">
-                    {filteredMenuItems.length}
-                  </strong>{" "}
-                  of {menuItems.length}
-                </span>
-
-                <div className="relative inline-flex items-center">
+              <div className="flex items-center justify-end gap-3 shrink-0">
+                <div className="relative inline-flex items-center w-full md:w-auto">
                   <FiSliders className="absolute left-3.5 text-amber text-sm pointer-events-none" />
                   <select
                     aria-label="Sort menu dishes"
                     value={sortMode}
                     onChange={(e) => setSortMode(e.target.value as SortMode)}
-                    className="appearance-none h-11 pl-9 pr-9 rounded-xl bg-cream/80 border border-[#e8e0d4] text-sm font-semibold text-espresso hover:border-yellow/70 focus:outline-none focus:bg-white focus:border-yellow focus:ring-2 focus:ring-yellow/20 cursor-pointer transition-colors"
+                    className="appearance-none w-full md:w-auto h-11 pl-9 pr-9 rounded-xl bg-cream/75 border border-[#e8e0d4] text-sm font-semibold text-espresso hover:border-yellow/70 focus:outline-none focus:bg-white focus:border-yellow focus:ring-2 focus:ring-yellow/20 cursor-pointer transition-colors"
                   >
                     <option value="default">Sort: Featured</option>
                     <option value="rating">Sort: Top Rated</option>
@@ -154,43 +163,64 @@ export default function MenuPage(): React.JSX.Element {
               </div>
             </div>
 
-            <div className="pt-3 border-t border-black/[0.06] flex items-center gap-2 overflow-x-auto pb-0.5">
-              {Tags.map((tag, idx) => {
-                const isActive = tag.title === selectedCategory;
-                const count = categoryCounts[tag.title] ?? 0;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setSelectedCategory(tag.title)}
-                    className={`inline-flex items-center gap-2 py-2 px-4 rounded-xl font-semibold text-sm whitespace-nowrap shrink-0 transition-colors duration-200 ${
-                      isActive
-                        ? "bg-gradient-to-b from-[#2c2724] to-[#171412] text-white shadow-sm"
-                        : "bg-cream/70 text-espresso/75 hover:text-espresso hover:bg-cream border border-transparent hover:border-[#e8e0d4]"
-                    }`}
-                  >
-                    <span>{tag.title}</span>
-                    <span
-                      className={`text-[11px] font-bold px-1.5 py-0.5 rounded-md tabular-nums ${
+            <div className="border-t border-black/[0.06] flex items-center justify-between gap-4">
+              <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto">
+                {Tags.map((tag, idx) => {
+                  const isActive = tag.title === selectedCategory;
+                  const count = categoryCounts[tag.title] ?? 0;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setSelectedCategory(tag.title)}
+                      className={`group relative inline-flex items-center gap-2 px-3.5 py-3.5 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-200 ${
                         isActive
-                          ? "bg-yellow/20 text-yellow"
-                          : "bg-white text-gray"
+                          ? "text-espresso"
+                          : "text-espresso/55 hover:text-espresso"
                       }`}
                     >
-                      {count}
-                    </span>
+                      <span
+                        className={`text-base transition-colors ${
+                          isActive
+                            ? "text-amber"
+                            : "text-gray/70 group-hover:text-amber"
+                        }`}
+                      >
+                        {categoryIcons[tag.title] || <IoGridOutline />}
+                      </span>
+                      <span>{tag.title}</span>
+                      <span
+                        className={`text-[11px] font-bold tabular-nums ${
+                          isActive ? "text-amber" : "text-gray/60"
+                        }`}
+                      >
+                        ({count})
+                      </span>
+                      {isActive && (
+                        <span className="absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full bg-gradient-to-r from-[#d97706] to-[#9a3412]" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="hidden lg:flex items-center gap-3 shrink-0 py-2">
+                <span className="text-xs font-medium text-gray whitespace-nowrap">
+                  <strong className="text-espresso">
+                    {filteredMenuItems.length}
+                  </strong>{" "}
+                  of {menuItems.length} dishes
+                </span>
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-amber hover:text-espresso px-2.5 py-1 rounded-lg hover:bg-cream whitespace-nowrap transition-colors"
+                  >
+                    <FiX className="text-sm" /> Reset
                   </button>
-                );
-              })}
-              {hasActiveFilters && (
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-amber hover:text-espresso px-3 py-2 rounded-xl hover:bg-cream whitespace-nowrap shrink-0 transition-colors"
-                >
-                  <FiX className="text-sm" /> Reset
-                </button>
-              )}
+                )}
+              </div>
             </div>
           </div>
 
