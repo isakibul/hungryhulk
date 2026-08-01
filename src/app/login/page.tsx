@@ -10,6 +10,22 @@ import api from "../../lib/api";
 import { AuthUser, setCredentials } from "../../store/authSlice";
 import { AppDispatch, RootState } from "../../store/store";
 import BrandLogo from "../../components/BrandLogo";
+import { FiShield, FiUser } from "react-icons/fi";
+
+const DEMO_ACCOUNTS = [
+  {
+    label: "Admin",
+    email: "admin@hungryhulk.kitchen",
+    password: "Admin@12345",
+    icon: <FiShield />,
+  },
+  {
+    label: "Customer",
+    email: "customer@hungryhulk.kitchen",
+    password: "Customer@12345",
+    icon: <FiUser />,
+  },
+];
 
 export default function LoginPage(): React.JSX.Element {
   const router = useRouter();
@@ -114,7 +130,7 @@ export default function LoginPage(): React.JSX.Element {
           </button>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-black/5 text-center text-xs text-gray space-y-2">
+        <div className="mt-6 pt-5 border-t border-black/5 text-center text-xs text-gray space-y-4">
           <p>
             New to HungryHulk?{" "}
             <Link
@@ -124,16 +140,55 @@ export default function LoginPage(): React.JSX.Element {
               Create an account
             </Link>
           </p>
-          <div className="bg-cream rounded-xl p-3 text-[11px] text-left space-y-1">
-            <p className="font-bold text-espresso">Demo Accounts:</p>
-            <p>
-              Admin: <span className="font-mono">admin@hungryhulk.kitchen</span> /{" "}
-              <span className="font-mono">Admin@12345</span>
+
+          <div className="bg-cream/80 border border-[#e8e0d4] rounded-2xl p-3.5 text-left">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-gray mb-2.5 text-center">
+              Quick Demo Fill
             </p>
-            <p>
-              Customer: <span className="font-mono">customer@hungryhulk.kitchen</span>{" "}
-              / <span className="font-mono">Customer@12345</span>
-            </p>
+            <div className="grid grid-cols-2 gap-2.5">
+              {DEMO_ACCOUNTS.map((acc) => {
+                const isSelected =
+                  email === acc.email && password === acc.password;
+                return (
+                  <button
+                    key={acc.label}
+                    type="button"
+                    onClick={() => {
+                      setEmail(acc.email);
+                      setPassword(acc.password);
+                      toast.info(`${acc.label} credentials filled!`);
+                    }}
+                    className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-colors duration-200 ${
+                      isSelected
+                        ? "bg-espresso text-white border-espresso shadow-sm"
+                        : "bg-white text-espresso border-[#e5ddd0] hover:border-yellow hover:bg-[#fef7e6]"
+                    }`}
+                  >
+                    <span
+                      className={`w-8 h-8 rounded-lg inline-flex items-center justify-center text-sm shrink-0 ${
+                        isSelected
+                          ? "bg-yellow/20 text-yellow"
+                          : "bg-cream text-amber"
+                      }`}
+                    >
+                      {acc.icon}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs font-bold leading-tight">
+                        {acc.label}
+                      </span>
+                      <span
+                        className={`block text-[10px] truncate mt-0.5 ${
+                          isSelected ? "text-white/70" : "text-gray"
+                        }`}
+                      >
+                        Tap to fill
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
