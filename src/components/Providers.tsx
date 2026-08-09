@@ -48,10 +48,12 @@ export default function Providers({ children }: ProvidersProps): React.JSX.Eleme
     <Provider store={store}>
       <AppHydrator />
       <ToastContainer
-        position="top-right"
+        position="top-center"
         autoClose={2500}
-        theme="dark"
-        toastClassName="!rounded-xl !font-sans !text-sm"
+        theme="colored"
+        hideProgressBar={false}
+        newestOnTop
+        toastClassName="!rounded-2xl !font-sans !text-sm !font-medium !shadow-elevated"
       />
       {children}
       <ScrollToTopButton />

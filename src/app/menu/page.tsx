@@ -103,7 +103,6 @@ export default function MenuPage(): React.JSX.Element {
   const handleAddToCart = (dish: MenuItem) => {
     dispatch(addToCart(dish));
     toast.success(`${dish.title} added to your basket!`, {
-      position: "top-right",
       autoClose: 2000,
     });
   };

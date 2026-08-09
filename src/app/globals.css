@@ -3,6 +3,14 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --toastify-color-info: #b45309;
+    --toastify-color-success: #15803d;
+    --toastify-color-warning: #d97706;
+    --toastify-color-error: #b91c1c;
+    --toastify-font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  }
+
   html {
     scroll-behavior: smooth;
   }
