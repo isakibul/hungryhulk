@@ -2,9 +2,10 @@
 
 import React, { FormEvent, useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import { FiEdit2, FiTrash2, FiX } from "react-icons/fi";
-import api from "../../lib/api";
+import { FiEdit2, FiTrash2 } from "react-icons/fi";
+import api, { extractApiError } from "../../lib/api";
 import { AdminOrder } from "./types";
+import AdminModal from "./AdminModal";
 
 interface OrdersManagerProps {
   orders: AdminOrder[];
@@ -75,7 +76,7 @@ export default function OrdersManager({
       await onRefresh();
     } catch (error) {
       console.error("Error updating order:", error);
-      toast.error("Could not update order.");
+      toast.error(extractApiError(error, "Could not update order."));
     } finally {
       setSaving(false);
     }
@@ -94,91 +95,33 @@ export default function OrdersManager({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-2">
-        {["ALL", ...ORDER_STATUSES].map((st) => (
-          <button
-            key={st}
-            type="button"
-            onClick={() => setStatusFilter(st)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-              statusFilter === st
-                ? "bg-espresso text-white"
-                : "bg-white text-espresso/70 border border-black/10 hover:text-espresso"
-            }`}
-          >
-            {st}
-          </button>
-        ))}
-      </div>
-
-      {editingOrder && (
-        <form
-          onSubmit={handleSaveEdit}
-          className="bg-white rounded-2xl p-6 shadow-soft border border-yellow/40 space-y-4"
-        >
-          <div className="flex items-center justify-between">
-            <h3 className="font-display text-lg font-bold text-espresso">
-              Edit Order #{editingOrder._id.slice(-8).toUpperCase()}
-            </h3>
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-display text-xl font-bold text-espresso">
+            Customer Orders ({filteredOrders.length})
+          </h2>
+          <p className="text-xs text-gray">
+            Filter by kitchen status, edit delivery details, or manage orders.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {["ALL", ...ORDER_STATUSES].map((st) => (
             <button
+              key={st}
               type="button"
-              onClick={() => setEditingOrder(null)}
-              className="p-1.5 rounded-lg bg-cream text-espresso hover:bg-black/10"
+              onClick={() => setStatusFilter(st)}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                statusFilter === st
+                  ? "bg-espresso text-white"
+                  : "bg-white text-espresso/70 border border-black/10 hover:text-espresso"
+              }`}
             >
-              <FiX />
+              {st}
             </button>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <input
-              type="text"
-              value={editForm.customerName}
-              onChange={(e) =>
-                setEditForm({ ...editForm, customerName: e.target.value })
-              }
-              placeholder="Customer name"
-              className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-            />
-            <input
-              type="email"
-              value={editForm.customerEmail}
-              onChange={(e) =>
-                setEditForm({ ...editForm, customerEmail: e.target.value })
-              }
-              placeholder="Customer email"
-              className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-            />
-            <select
-              value={editForm.status}
-              onChange={(e) =>
-                setEditForm({
-                  ...editForm,
-                  status: e.target.value as AdminOrder["status"],
-                })
-              }
-              className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-            >
-              {ORDER_STATUSES.map((st) => (
-                <option key={st} value={st}>
-                  {st}
-                </option>
-              ))}
-            </select>
-          </div>
-          <input
-            type="text"
-            value={editForm.deliveryAddress}
-            onChange={(e) =>
-              setEditForm({ ...editForm, deliveryAddress: e.target.value })
-            }
-            placeholder="Delivery address"
-            className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-          <button type="submit" disabled={saving} className="btn-primary py-2.5 px-6">
-            {saving ? "Saving..." : "Save Changes"}
-          </button>
-        </form>
-      )}
+          ))}
+        </div>
+      </div>
 
       {filteredOrders.length === 0 ? (
         <div className="bg-white rounded-2xl p-10 text-center text-sm text-gray shadow-soft border border-black/5">
@@ -261,6 +204,101 @@ export default function OrdersManager({
           </div>
         ))
       )}
+
+      <AdminModal
+        open={Boolean(editingOrder)}
+        title={
+          editingOrder
+            ? `Edit Order #${editingOrder._id.slice(-8).toUpperCase()}`
+            : "Edit Order"
+        }
+        subtitle="Update customer contact info, delivery address, or kitchen status."
+        onClose={() => setEditingOrder(null)}
+      >
+        <form onSubmit={handleSaveEdit} className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Customer Name
+              </label>
+              <input
+                type="text"
+                value={editForm.customerName}
+                onChange={(e) =>
+                  setEditForm({ ...editForm, customerName: e.target.value })
+                }
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Customer Email
+              </label>
+              <input
+                type="email"
+                value={editForm.customerEmail}
+                onChange={(e) =>
+                  setEditForm({ ...editForm, customerEmail: e.target.value })
+                }
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+              Status
+            </label>
+            <select
+              value={editForm.status}
+              onChange={(e) =>
+                setEditForm({
+                  ...editForm,
+                  status: e.target.value as AdminOrder["status"],
+                })
+              }
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+            >
+              {ORDER_STATUSES.map((st) => (
+                <option key={st} value={st}>
+                  {st}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+              Delivery Address
+            </label>
+            <textarea
+              rows={2}
+              value={editForm.deliveryAddress}
+              onChange={(e) =>
+                setEditForm({ ...editForm, deliveryAddress: e.target.value })
+              }
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+            />
+          </div>
+
+          <div className="flex justify-end gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={() => setEditingOrder(null)}
+              className="btn-secondary py-2.5 px-5"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="btn-primary py-2.5 px-6"
+            >
+              {saving ? "Saving..." : "Save Changes"}
+            </button>
+          </div>
+        </form>
+      </AdminModal>
     </div>
   );
 }
