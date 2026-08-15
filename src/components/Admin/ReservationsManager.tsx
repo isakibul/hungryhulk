@@ -3,8 +3,9 @@
 import React, { FormEvent, useState } from "react";
 import { toast } from "react-toastify";
 import { FiEdit2, FiPlus, FiTrash2 } from "react-icons/fi";
-import api from "../../lib/api";
+import api, { extractApiError } from "../../lib/api";
 import { AdminReservation } from "./types";
+import AdminModal from "./AdminModal";
 
 interface ReservationsManagerProps {
   reservations: AdminReservation[];
@@ -34,7 +35,35 @@ export default function ReservationsManager({
 }: ReservationsManagerProps): React.JSX.Element {
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [saving, setSaving] = useState<boolean>(false);
+
+  const openCreateModal = () => {
+    setEditingId(null);
+    setForm(emptyForm);
+    setModalOpen(true);
+  };
+
+  const openEditModal = (res: AdminReservation) => {
+    setEditingId(res._id);
+    setForm({
+      name: res.name,
+      email: res.email,
+      phone: res.phone || "",
+      guests: res.guests,
+      date: res.date,
+      time: res.time,
+      notes: res.notes || "",
+      status: res.status,
+    });
+    setModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setModalOpen(false);
+    setEditingId(null);
+    setForm(emptyForm);
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -64,29 +93,14 @@ export default function ReservationsManager({
         toast.success("Reservation created.");
       }
 
-      setForm(emptyForm);
-      setEditingId(null);
+      closeModal();
       await onRefresh();
     } catch (error) {
       console.error("Error saving reservation:", error);
-      toast.error("Failed to save reservation.");
+      toast.error(extractApiError(error, "Failed to save reservation."));
     } finally {
       setSaving(false);
     }
-  };
-
-  const handleEdit = (res: AdminReservation) => {
-    setEditingId(res._id);
-    setForm({
-      name: res.name,
-      email: res.email,
-      phone: res.phone || "",
-      guests: res.guests,
-      date: res.date,
-      time: res.time,
-      notes: res.notes || "",
-      status: res.status,
-    });
   };
 
   const handleStatusChange = async (
@@ -116,112 +130,24 @@ export default function ReservationsManager({
   };
 
   return (
-    <div className="space-y-8">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white rounded-2xl p-6 shadow-soft border border-black/5 space-y-4"
-      >
-        <div className="flex items-center justify-between">
-          <h3 className="font-display text-xl font-bold text-espresso">
-            {editingId ? "Edit Reservation" : "Add Walk-in / Phone Reservation"}
-          </h3>
-          {editingId && (
-            <button
-              type="button"
-              onClick={() => {
-                setEditingId(null);
-                setForm(emptyForm);
-              }}
-              className="text-xs font-semibold text-gray hover:text-espresso"
-            >
-              Cancel edit
-            </button>
-          )}
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-display text-xl font-bold text-espresso">
+            Table Reservations ({reservations.length})
+          </h2>
+          <p className="text-xs text-gray">
+            Book walk-in tables, confirm bookings, or update guest schedules.
+          </p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <input
-            type="text"
-            placeholder="Guest name"
-            value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-          <input
-            type="email"
-            placeholder="Guest email"
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-          <input
-            type="tel"
-            placeholder="Phone (optional)"
-            value={form.phone}
-            onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <input
-            type="date"
-            value={form.date}
-            onChange={(e) => setForm({ ...form, date: e.target.value })}
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-          <input
-            type="time"
-            value={form.time}
-            onChange={(e) => setForm({ ...form, time: e.target.value })}
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-          <input
-            type="number"
-            min={1}
-            max={20}
-            value={form.guests}
-            onChange={(e) =>
-              setForm({ ...form, guests: Number(e.target.value) || 1 })
-            }
-            placeholder="Guests"
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-          <select
-            value={form.status}
-            onChange={(e) =>
-              setForm({
-                ...form,
-                status: e.target.value as AdminReservation["status"],
-              })
-            }
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          >
-            {RESERVATION_STATUSES.map((st) => (
-              <option key={st} value={st}>
-                {st}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <input
-          type="text"
-          placeholder="Special notes (optional)"
-          value={form.notes}
-          onChange={(e) => setForm({ ...form, notes: e.target.value })}
-          className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-        />
-
-        <button type="submit" disabled={saving} className="btn-primary py-2.5 px-6">
-          <FiPlus />
-          {saving
-            ? "Saving..."
-            : editingId
-              ? "Update Reservation"
-              : "Create Reservation"}
+        <button
+          type="button"
+          onClick={openCreateModal}
+          className="btn-primary py-2.5 px-5"
+        >
+          <FiPlus /> New Reservation
         </button>
-      </form>
+      </div>
 
       <div className="bg-white rounded-2xl shadow-soft border border-black/5 overflow-hidden">
         <div className="overflow-x-auto">
@@ -275,7 +201,7 @@ export default function ReservationsManager({
                     <div className="inline-flex items-center gap-1.5">
                       <button
                         type="button"
-                        onClick={() => handleEdit(res)}
+                        onClick={() => openEditModal(res)}
                         className="p-2 rounded-lg bg-cream text-espresso hover:bg-yellow/30 transition"
                         title="Edit reservation"
                       >
@@ -304,6 +230,152 @@ export default function ReservationsManager({
           </table>
         </div>
       </div>
+
+      <AdminModal
+        open={modalOpen}
+        title={editingId ? "Edit Reservation" : "New Reservation"}
+        subtitle="Create or update a guest table reservation."
+        onClose={closeModal}
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Guest Name
+              </label>
+              <input
+                type="text"
+                placeholder="Jane Doe"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Guest Email
+              </label>
+              <input
+                type="email"
+                placeholder="guest@example.com"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Date
+              </label>
+              <input
+                type="date"
+                value={form.date}
+                onChange={(e) => setForm({ ...form, date: e.target.value })}
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Time
+              </label>
+              <input
+                type="time"
+                value={form.time}
+                onChange={(e) => setForm({ ...form, time: e.target.value })}
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Guests
+              </label>
+              <input
+                type="number"
+                min={1}
+                max={20}
+                value={form.guests}
+                onChange={(e) =>
+                  setForm({ ...form, guests: Number(e.target.value) || 1 })
+                }
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Phone
+              </label>
+              <input
+                type="tel"
+                placeholder="Optional"
+                value={form.phone}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Status
+              </label>
+              <select
+                value={form.status}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    status: e.target.value as AdminReservation["status"],
+                  })
+                }
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              >
+                {RESERVATION_STATUSES.map((st) => (
+                  <option key={st} value={st}>
+                    {st}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+              Special Notes
+            </label>
+            <textarea
+              rows={2}
+              placeholder="Window seating, birthday setup, allergies..."
+              value={form.notes}
+              onChange={(e) => setForm({ ...form, notes: e.target.value })}
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+            />
+          </div>
+
+          <div className="flex justify-end gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={closeModal}
+              className="btn-secondary py-2.5 px-5"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="btn-primary py-2.5 px-6"
+            >
+              {saving
+                ? "Saving..."
+                : editingId
+                  ? "Update Reservation"
+                  : "Create Reservation"}
+            </button>
+          </div>
+        </form>
+      </AdminModal>
     </div>
   );
 }
