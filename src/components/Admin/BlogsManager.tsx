@@ -6,6 +6,7 @@ import { FiEdit2, FiPlus, FiTrash2 } from "react-icons/fi";
 import api, { extractApiError } from "../../lib/api";
 import { isSafeImageUrl } from "../../lib/format";
 import { BlogItem } from "../../types";
+import AdminModal from "./AdminModal";
 
 interface BlogsManagerProps {
   blogs: BlogItem[];
@@ -27,7 +28,33 @@ export default function BlogsManager({
 }: BlogsManagerProps): React.JSX.Element {
   const [form, setForm] = useState(emptyBlog);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [saving, setSaving] = useState<boolean>(false);
+
+  const openCreateModal = () => {
+    setEditingId(null);
+    setForm(emptyBlog);
+    setModalOpen(true);
+  };
+
+  const openEditModal = (blog: BlogItem) => {
+    setEditingId(blog._id);
+    setForm({
+      title: blog.title || "",
+      blogImageUrl: blog.blogImageUrl || "",
+      subDescription: blog.subDescription || "",
+      description1: blog.description1 || "",
+      description2: blog.description2 || "",
+      description3: blog.description3 || "",
+    });
+    setModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setModalOpen(false);
+    setEditingId(null);
+    setForm(emptyBlog);
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -69,8 +96,7 @@ export default function BlogsManager({
         toast.success("Blog article published.");
       }
 
-      setForm(emptyBlog);
-      setEditingId(null);
+      closeModal();
       await onRefresh();
     } catch (error) {
       console.error("Error saving blog:", error);
@@ -78,18 +104,6 @@ export default function BlogsManager({
     } finally {
       setSaving(false);
     }
-  };
-
-  const handleEdit = (blog: BlogItem) => {
-    setEditingId(blog._id);
-    setForm({
-      title: blog.title || "",
-      blogImageUrl: blog.blogImageUrl || "",
-      subDescription: blog.subDescription || "",
-      description1: blog.description1 || "",
-      description2: blog.description2 || "",
-      description3: blog.description3 || "",
-    });
   };
 
   const handleDelete = async (id: string, title: string) => {
@@ -105,88 +119,24 @@ export default function BlogsManager({
   };
 
   return (
-    <div className="space-y-8">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white rounded-2xl p-6 shadow-soft border border-black/5 space-y-4"
-      >
-        <div className="flex items-center justify-between">
-          <h3 className="font-display text-xl font-bold text-espresso">
-            {editingId ? "Edit Journal Article" : "Publish New Article"}
-          </h3>
-          {editingId && (
-            <button
-              type="button"
-              onClick={() => {
-                setEditingId(null);
-                setForm(emptyBlog);
-              }}
-              className="text-xs font-semibold text-gray hover:text-espresso"
-            >
-              Cancel edit
-            </button>
-          )}
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-display text-xl font-bold text-espresso">
+            Culinary Journal ({blogs.length})
+          </h2>
+          <p className="text-xs text-gray">
+            Publish, edit, or remove stories from the HungryHulk blog.
+          </p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input
-            type="text"
-            placeholder="Article title"
-            value={form.title}
-            onChange={(e) => setForm({ ...form, title: e.target.value })}
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-          <input
-            type="url"
-            placeholder="Cover image URL (optional)"
-            value={form.blogImageUrl}
-            onChange={(e) => setForm({ ...form, blogImageUrl: e.target.value })}
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-        </div>
-
-        <input
-          type="text"
-          placeholder="Short summary"
-          value={form.subDescription}
-          onChange={(e) => setForm({ ...form, subDescription: e.target.value })}
-          className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-        />
-
-        <textarea
-          rows={3}
-          placeholder="Paragraph 1 (required)"
-          value={form.description1}
-          onChange={(e) => setForm({ ...form, description1: e.target.value })}
-          className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <textarea
-            rows={2}
-            placeholder="Paragraph 2 (optional)"
-            value={form.description2}
-            onChange={(e) => setForm({ ...form, description2: e.target.value })}
-            className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-          <textarea
-            rows={2}
-            placeholder="Paragraph 3 (optional)"
-            value={form.description3}
-            onChange={(e) => setForm({ ...form, description3: e.target.value })}
-            className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-        </div>
-
         <button
-          type="submit"
-          disabled={saving}
-          className="inline-flex items-center gap-2 py-2.5 px-6 rounded-full bg-espresso text-white text-sm font-semibold hover:bg-amber disabled:opacity-60 transition"
+          type="button"
+          onClick={openCreateModal}
+          className="btn-primary py-2.5 px-5"
         >
-          <FiPlus />
-          {saving ? "Saving..." : editingId ? "Update Article" : "Publish Article"}
+          <FiPlus /> Publish Article
         </button>
-      </form>
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {blogs.map((blog) => (
@@ -198,6 +148,8 @@ export default function BlogsManager({
               <img
                 src={blog.blogImageUrl}
                 alt={blog.title}
+                loading="lazy"
+                decoding="async"
                 className="w-20 h-20 rounded-xl object-cover shrink-0"
               />
               <div className="min-w-0">
@@ -213,7 +165,7 @@ export default function BlogsManager({
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                onClick={() => handleEdit(blog)}
+                onClick={() => openEditModal(blog)}
                 className="p-2 rounded-lg bg-cream text-espresso hover:bg-yellow/30 transition"
                 title="Edit article"
               >
@@ -230,7 +182,133 @@ export default function BlogsManager({
             </div>
           </div>
         ))}
+        {blogs.length === 0 && (
+          <div className="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-gray shadow-soft border border-black/5">
+            No journal articles found.
+          </div>
+        )}
       </div>
+
+      <AdminModal
+        open={modalOpen}
+        title={editingId ? "Edit Journal Article" : "Publish New Article"}
+        subtitle="Write or update a story for the HungryHulk Journal."
+        onClose={closeModal}
+        maxWidthClass="max-w-2xl"
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Article Title
+              </label>
+              <input
+                type="text"
+                placeholder="Article title"
+                value={form.title}
+                onChange={(e) => setForm({ ...form, title: e.target.value })}
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Cover Image URL
+              </label>
+              <input
+                type="url"
+                placeholder="https://images.unsplash.com/..."
+                value={form.blogImageUrl}
+                onChange={(e) =>
+                  setForm({ ...form, blogImageUrl: e.target.value })
+                }
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+              Short Summary
+            </label>
+            <input
+              type="text"
+              placeholder="A brief hook for the article card..."
+              value={form.subDescription}
+              onChange={(e) =>
+                setForm({ ...form, subDescription: e.target.value })
+              }
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+              Paragraph 1 (Required)
+            </label>
+            <textarea
+              rows={3}
+              placeholder="Opening paragraph..."
+              value={form.description1}
+              onChange={(e) =>
+                setForm({ ...form, description1: e.target.value })
+              }
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Paragraph 2 (Optional)
+              </label>
+              <textarea
+                rows={2}
+                placeholder="Second paragraph..."
+                value={form.description2}
+                onChange={(e) =>
+                  setForm({ ...form, description2: e.target.value })
+                }
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Paragraph 3 (Optional)
+              </label>
+              <textarea
+                rows={2}
+                placeholder="Closing paragraph..."
+                value={form.description3}
+                onChange={(e) =>
+                  setForm({ ...form, description3: e.target.value })
+                }
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={closeModal}
+              className="btn-secondary py-2.5 px-5"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="btn-primary py-2.5 px-6"
+            >
+              {saving
+                ? "Saving..."
+                : editingId
+                  ? "Update Article"
+                  : "Publish Article"}
+            </button>
+          </div>
+        </form>
+      </AdminModal>
     </div>
   );
 }
