@@ -3,8 +3,10 @@
 import React, { FormEvent, useState } from "react";
 import { toast } from "react-toastify";
 import { FiEdit2, FiPlus, FiTrash2 } from "react-icons/fi";
-import api from "../../lib/api";
+import api, { extractApiError } from "../../lib/api";
+import { isSafeImageUrl } from "../../lib/format";
 import { ReviewItem } from "../../types";
+import AdminModal from "./AdminModal";
 
 interface ReviewsManagerProps {
   reviews: ReviewItem[];
@@ -23,12 +25,40 @@ export default function ReviewsManager({
 }: ReviewsManagerProps): React.JSX.Element {
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [saving, setSaving] = useState<boolean>(false);
+
+  const openCreateModal = () => {
+    setEditingId(null);
+    setForm(emptyForm);
+    setModalOpen(true);
+  };
+
+  const openEditModal = (item: ReviewItem) => {
+    if (!item._id) return;
+    setEditingId(item._id);
+    setForm({
+      name: item.name || "",
+      review: item.review || "",
+      clientImageUrl: item.clientImageUrl || "",
+    });
+    setModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setModalOpen(false);
+    setEditingId(null);
+    setForm(emptyForm);
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!form.name.trim() || !form.review.trim()) {
       toast.error("Guest name and review text are required.");
+      return;
+    }
+    if (form.clientImageUrl.trim() && !isSafeImageUrl(form.clientImageUrl)) {
+      toast.error("Please enter a valid http(s) or relative avatar URL.");
       return;
     }
 
@@ -50,25 +80,14 @@ export default function ReviewsManager({
         toast.success("Guest review added.");
       }
 
-      setForm(emptyForm);
-      setEditingId(null);
+      closeModal();
       await onRefresh();
     } catch (error) {
       console.error("Error saving review:", error);
-      toast.error("Failed to save review.");
+      toast.error(extractApiError(error, "Failed to save review."));
     } finally {
       setSaving(false);
     }
-  };
-
-  const handleEdit = (item: ReviewItem) => {
-    if (!item._id) return;
-    setEditingId(item._id);
-    setForm({
-      name: item.name || "",
-      review: item.review || "",
-      clientImageUrl: item.clientImageUrl || "",
-    });
   };
 
   const handleDelete = async (id: string, name: string) => {
@@ -84,65 +103,24 @@ export default function ReviewsManager({
   };
 
   return (
-    <div className="space-y-8">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white rounded-2xl p-6 shadow-soft border border-black/5 space-y-4"
-      >
-        <div className="flex items-center justify-between">
-          <h3 className="font-display text-xl font-bold text-espresso">
-            {editingId ? "Edit Guest Review" : "Add Guest Review"}
-          </h3>
-          {editingId && (
-            <button
-              type="button"
-              onClick={() => {
-                setEditingId(null);
-                setForm(emptyForm);
-              }}
-              className="text-xs font-semibold text-gray hover:text-espresso"
-            >
-              Cancel edit
-            </button>
-          )}
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-display text-xl font-bold text-espresso">
+            Guest Reviews ({reviews.length})
+          </h2>
+          <p className="text-xs text-gray">
+            Manage testimonials showcased in the homepage marquee.
+          </p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input
-            type="text"
-            placeholder="Guest name"
-            value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-          <input
-            type="url"
-            placeholder="Avatar image URL (optional)"
-            value={form.clientImageUrl}
-            onChange={(e) =>
-              setForm({ ...form, clientImageUrl: e.target.value })
-            }
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-        </div>
-
-        <textarea
-          rows={3}
-          placeholder="Guest testimonial..."
-          value={form.review}
-          onChange={(e) => setForm({ ...form, review: e.target.value })}
-          className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-        />
-
         <button
-          type="submit"
-          disabled={saving}
-          className="btn-primary py-2.5 px-6"
+          type="button"
+          onClick={openCreateModal}
+          className="btn-primary py-2.5 px-5"
         >
-          <FiPlus />
-          {saving ? "Saving..." : editingId ? "Update Review" : "Add Review"}
+          <FiPlus /> Add Review
         </button>
-      </form>
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {reviews.map((item, idx) => (
@@ -158,6 +136,8 @@ export default function ReviewsManager({
                 <img
                   src={item.clientImageUrl}
                   alt={item.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-10 h-10 rounded-full object-cover shrink-0"
                 />
                 <p className="font-display text-base font-bold text-espresso truncate">
@@ -168,7 +148,7 @@ export default function ReviewsManager({
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
-                    onClick={() => handleEdit(item)}
+                    onClick={() => openEditModal(item)}
                     className="p-2 rounded-lg bg-cream text-espresso hover:bg-yellow/30 transition"
                     title="Edit review"
                   >
@@ -193,6 +173,72 @@ export default function ReviewsManager({
           </div>
         )}
       </div>
+
+      <AdminModal
+        open={modalOpen}
+        title={editingId ? "Edit Guest Review" : "Add Guest Review"}
+        subtitle="Add or update a customer testimonial."
+        onClose={closeModal}
+        maxWidthClass="max-w-md"
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+              Guest Name
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Amina Rahman"
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+              Avatar Image URL (Optional)
+            </label>
+            <input
+              type="url"
+              placeholder="https://images.unsplash.com/..."
+              value={form.clientImageUrl}
+              onChange={(e) =>
+                setForm({ ...form, clientImageUrl: e.target.value })
+              }
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+              Review Text
+            </label>
+            <textarea
+              rows={3}
+              placeholder="Share what the guest loved..."
+              value={form.review}
+              onChange={(e) => setForm({ ...form, review: e.target.value })}
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+            />
+          </div>
+
+          <div className="flex justify-end gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={closeModal}
+              className="btn-secondary py-2.5 px-5"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="btn-primary py-2.5 px-6"
+            >
+              {saving ? "Saving..." : editingId ? "Update Review" : "Add Review"}
+            </button>
+          </div>
+        </form>
+      </AdminModal>
     </div>
   );
 }
