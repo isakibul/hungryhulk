@@ -3,12 +3,13 @@
 import React, { FormEvent, useState } from "react";
 import { toast } from "react-toastify";
 import { FiEdit2, FiPlus, FiTrash2 } from "react-icons/fi";
-import api from "../../lib/api";
+import api, { extractApiError } from "../../lib/api";
 import {
   AdminContactMessage,
   AdminNewsletterSubscriber,
   AdminUser,
 } from "./types";
+import AdminModal from "./AdminModal";
 
 interface UsersInboxManagerProps {
   users: AdminUser[];
@@ -34,8 +35,35 @@ export default function UsersInboxManager({
 }: UsersInboxManagerProps): React.JSX.Element {
   const [userForm, setUserForm] = useState(emptyUserForm);
   const [editingUserId, setEditingUserId] = useState<string | null>(null);
+  const [userModalOpen, setUserModalOpen] = useState<boolean>(false);
   const [savingUser, setSavingUser] = useState<boolean>(false);
+
+  const [subModalOpen, setSubModalOpen] = useState<boolean>(false);
   const [newSubscriberEmail, setNewSubscriberEmail] = useState<string>("");
+  const [savingSub, setSavingSub] = useState<boolean>(false);
+
+  const openCreateUser = () => {
+    setEditingUserId(null);
+    setUserForm(emptyUserForm);
+    setUserModalOpen(true);
+  };
+
+  const openEditUser = (u: AdminUser) => {
+    setEditingUserId(u._id);
+    setUserForm({
+      name: u.name,
+      email: u.email,
+      password: "",
+      role: u.role,
+    });
+    setUserModalOpen(true);
+  };
+
+  const closeUserModal = () => {
+    setUserModalOpen(false);
+    setEditingUserId(null);
+    setUserForm(emptyUserForm);
+  };
 
   const handleUserSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -66,25 +94,14 @@ export default function UsersInboxManager({
         });
         toast.success("User created.");
       }
-      setUserForm(emptyUserForm);
-      setEditingUserId(null);
+      closeUserModal();
       await onRefresh();
     } catch (error) {
       console.error("Error saving user:", error);
-      toast.error("Failed to save user.");
+      toast.error(extractApiError(error, "Failed to save user."));
     } finally {
       setSavingUser(false);
     }
-  };
-
-  const handleEditUser = (u: AdminUser) => {
-    setEditingUserId(u._id);
-    setUserForm({
-      name: u.name,
-      email: u.email,
-      password: "",
-      role: u.role,
-    });
   };
 
   const handleDeleteUser = async (u: AdminUser) => {
@@ -112,15 +129,22 @@ export default function UsersInboxManager({
 
   const handleAddSubscriber = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!newSubscriberEmail.trim()) return;
+    if (!newSubscriberEmail.trim()) {
+      toast.error("Please enter an email address.");
+      return;
+    }
+    setSavingSub(true);
     try {
       await api.post("/api/newsletter", { email: newSubscriberEmail.trim() });
       toast.success("Subscriber added.");
       setNewSubscriberEmail("");
+      setSubModalOpen(false);
       await onRefresh();
     } catch (error) {
       console.error("Error adding subscriber:", error);
-      toast.error("Could not add subscriber.");
+      toast.error(extractApiError(error, "Could not add subscriber."));
+    } finally {
+      setSavingSub(false);
     }
   };
 
@@ -137,134 +161,80 @@ export default function UsersInboxManager({
 
   return (
     <div className="space-y-8">
-      <form
-        onSubmit={handleUserSubmit}
-        className="bg-white rounded-2xl p-6 shadow-soft border border-black/5 space-y-4"
-      >
-        <div className="flex items-center justify-between">
-          <h3 className="font-display text-xl font-bold text-espresso">
-            {editingUserId ? "Edit User" : "Create User Account"}
-          </h3>
-          {editingUserId && (
-            <button
-              type="button"
-              onClick={() => {
-                setEditingUserId(null);
-                setUserForm(emptyUserForm);
-              }}
-              className="text-xs font-semibold text-gray hover:text-espresso"
-            >
-              Cancel edit
-            </button>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <input
-            type="text"
-            placeholder="Full name"
-            value={userForm.name}
-            onChange={(e) => setUserForm({ ...userForm, name: e.target.value })}
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-          <input
-            type="email"
-            placeholder="Email address"
-            value={userForm.email}
-            onChange={(e) => setUserForm({ ...userForm, email: e.target.value })}
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-          />
-          {!editingUserId && (
-            <input
-              type="password"
-              placeholder="Password (min 6 chars)"
-              value={userForm.password}
-              onChange={(e) =>
-                setUserForm({ ...userForm, password: e.target.value })
-              }
-              className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-            />
-          )}
-          <select
-            value={userForm.role}
-            onChange={(e) =>
-              setUserForm({
-                ...userForm,
-                role: e.target.value as AdminUser["role"],
-              })
-            }
-            className="py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-xl font-bold text-espresso">
+              Registered Users ({users.length})
+            </h2>
+            <p className="text-xs text-gray">
+              Create accounts, edit roles, or remove users.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={openCreateUser}
+            className="btn-primary py-2.5 px-5"
           >
-            <option value="CUSTOMER">CUSTOMER</option>
-            <option value="ADMIN">ADMIN</option>
-          </select>
+            <FiPlus /> Create User
+          </button>
         </div>
 
-        <button type="submit" disabled={savingUser} className="btn-primary py-2.5 px-6">
-          <FiPlus />
-          {savingUser ? "Saving..." : editingUserId ? "Update User" : "Create User"}
-        </button>
-      </form>
-
-      <div className="bg-white rounded-2xl shadow-soft border border-black/5 overflow-hidden">
-        <div className="px-6 py-4 border-b border-black/5">
-          <h3 className="font-display text-xl font-bold text-espresso">
-            Registered Users ({users.length})
-          </h3>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-cream text-xs uppercase tracking-wider text-gray">
-              <tr>
-                <th className="py-3 px-5">Name</th>
-                <th className="py-3 px-5">Email</th>
-                <th className="py-3 px-5">Role</th>
-                <th className="py-3 px-5 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-black/5">
-              {users.map((u) => (
-                <tr key={u._id} className="hover:bg-cream/40">
-                  <td className="py-3 px-5 font-semibold text-espresso">
-                    {u.name}
-                  </td>
-                  <td className="py-3 px-5 text-gray">{u.email}</td>
-                  <td className="py-3 px-5">
-                    <span
-                      className={`text-xs font-bold px-2.5 py-1 rounded-full ${
-                        u.role === "ADMIN"
-                          ? "bg-espresso text-yellow"
-                          : "bg-cream text-espresso"
-                      }`}
-                    >
-                      {u.role}
-                    </span>
-                  </td>
-                  <td className="py-3 px-5 text-right">
-                    <div className="inline-flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => handleEditUser(u)}
-                        className="p-2 rounded-lg bg-cream text-espresso hover:bg-yellow/30 transition"
-                        title="Edit user"
-                      >
-                        <FiEdit2 />
-                      </button>
-                      <button
-                        type="button"
-                        disabled={u._id === currentUserId}
-                        onClick={() => handleDeleteUser(u)}
-                        className="p-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 disabled:opacity-40 transition"
-                        title="Delete user"
-                      >
-                        <FiTrash2 />
-                      </button>
-                    </div>
-                  </td>
+        <div className="bg-white rounded-2xl shadow-soft border border-black/5 overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-cream text-xs uppercase tracking-wider text-gray">
+                <tr>
+                  <th className="py-3 px-5">Name</th>
+                  <th className="py-3 px-5">Email</th>
+                  <th className="py-3 px-5">Role</th>
+                  <th className="py-3 px-5 text-right">Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-black/5">
+                {users.map((u) => (
+                  <tr key={u._id} className="hover:bg-cream/40">
+                    <td className="py-3 px-5 font-semibold text-espresso">
+                      {u.name}
+                    </td>
+                    <td className="py-3 px-5 text-gray">{u.email}</td>
+                    <td className="py-3 px-5">
+                      <span
+                        className={`text-xs font-bold px-2.5 py-1 rounded-full ${
+                          u.role === "ADMIN"
+                            ? "bg-espresso text-yellow"
+                            : "bg-cream text-espresso"
+                        }`}
+                      >
+                        {u.role}
+                      </span>
+                    </td>
+                    <td className="py-3 px-5 text-right">
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => openEditUser(u)}
+                          className="p-2 rounded-lg bg-cream text-espresso hover:bg-yellow/30 transition"
+                          title="Edit user"
+                        >
+                          <FiEdit2 />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={u._id === currentUserId}
+                          onClick={() => handleDeleteUser(u)}
+                          className="p-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 disabled:opacity-40 transition"
+                          title="Delete user"
+                        >
+                          <FiTrash2 />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -289,7 +259,9 @@ export default function UsersInboxManager({
                         ({msg.email})
                       </span>
                     </p>
-                    <p className="text-sm text-espresso/85 mt-1">{msg.message}</p>
+                    <p className="text-sm text-espresso/85 mt-1">
+                      {msg.message}
+                    </p>
                   </div>
                   <button
                     type="button"
@@ -306,21 +278,18 @@ export default function UsersInboxManager({
         </div>
 
         <div className="lg:col-span-5 bg-white rounded-2xl p-6 shadow-soft border border-black/5">
-          <h3 className="font-display text-xl font-bold text-espresso mb-4">
-            Newsletter ({subscribers.length})
-          </h3>
-          <form onSubmit={handleAddSubscriber} className="flex gap-2 mb-4">
-            <input
-              type="email"
-              value={newSubscriberEmail}
-              onChange={(e) => setNewSubscriberEmail(e.target.value)}
-              placeholder="Add subscriber email..."
-              className="flex-1 py-2 px-3 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
-            />
-            <button type="submit" className="btn-primary py-2 px-4 text-xs">
-              Add
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <h3 className="font-display text-xl font-bold text-espresso">
+              Newsletter ({subscribers.length})
+            </h3>
+            <button
+              type="button"
+              onClick={() => setSubModalOpen(true)}
+              className="btn-secondary py-1.5 px-3.5 text-xs"
+            >
+              <FiPlus /> Add
             </button>
-          </form>
+          </div>
           {subscribers.length === 0 ? (
             <p className="text-sm text-gray">No subscribers yet.</p>
           ) : (
@@ -345,6 +314,145 @@ export default function UsersInboxManager({
           )}
         </div>
       </div>
+
+      <AdminModal
+        open={userModalOpen}
+        title={editingUserId ? "Edit User Account" : "Create User Account"}
+        subtitle="Manage account details and access roles."
+        onClose={closeUserModal}
+        maxWidthClass="max-w-md"
+      >
+        <form onSubmit={handleUserSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+              Full Name
+            </label>
+            <input
+              type="text"
+              placeholder="Jane Doe"
+              value={userForm.name}
+              onChange={(e) =>
+                setUserForm({ ...userForm, name: e.target.value })
+              }
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+              Email Address
+            </label>
+            <input
+              type="email"
+              placeholder="user@example.com"
+              value={userForm.email}
+              onChange={(e) =>
+                setUserForm({ ...userForm, email: e.target.value })
+              }
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+            />
+          </div>
+          {!editingUserId && (
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+                Password
+              </label>
+              <input
+                type="password"
+                placeholder="At least 6 characters"
+                value={userForm.password}
+                onChange={(e) =>
+                  setUserForm({ ...userForm, password: e.target.value })
+                }
+                className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+              />
+            </div>
+          )}
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+              Role
+            </label>
+            <select
+              value={userForm.role}
+              onChange={(e) =>
+                setUserForm({
+                  ...userForm,
+                  role: e.target.value as AdminUser["role"],
+                })
+              }
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+            >
+              <option value="CUSTOMER">CUSTOMER</option>
+              <option value="ADMIN">ADMIN</option>
+            </select>
+          </div>
+
+          <div className="flex justify-end gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={closeUserModal}
+              className="btn-secondary py-2.5 px-5"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={savingUser}
+              className="btn-primary py-2.5 px-6"
+            >
+              {savingUser
+                ? "Saving..."
+                : editingUserId
+                  ? "Update User"
+                  : "Create User"}
+            </button>
+          </div>
+        </form>
+      </AdminModal>
+
+      <AdminModal
+        open={subModalOpen}
+        title="Add Newsletter Subscriber"
+        subtitle="Add an email address to the HungryHulk newsletter list."
+        onClose={() => {
+          setSubModalOpen(false);
+          setNewSubscriberEmail("");
+        }}
+        maxWidthClass="max-w-sm"
+      >
+        <form onSubmit={handleAddSubscriber} className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray mb-1.5">
+              Email Address
+            </label>
+            <input
+              type="email"
+              value={newSubscriberEmail}
+              onChange={(e) => setNewSubscriberEmail(e.target.value)}
+              placeholder="subscriber@example.com"
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 bg-cream/60 text-sm focus:outline-none focus:border-yellow"
+            />
+          </div>
+          <div className="flex justify-end gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                setSubModalOpen(false);
+                setNewSubscriberEmail("");
+              }}
+              className="btn-secondary py-2.5 px-5"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={savingSub}
+              className="btn-primary py-2.5 px-6"
+            >
+              {savingSub ? "Adding..." : "Add Subscriber"}
+            </button>
+          </div>
+        </form>
+      </AdminModal>
     </div>
   );
 }
